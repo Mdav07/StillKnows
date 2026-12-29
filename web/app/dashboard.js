@@ -20,7 +20,7 @@ export async function renderDashboard(view) {
     summary(data.skills),
     trippingSection(data.misconceptions),
     forecastSection(data),
-    calibrationSection(data.calibration),
+    calibrationSection(view, data.calibration),
     brainSection(view, data),
   ].filter(Boolean));
 }
@@ -46,7 +46,7 @@ function trippingSection(items) {
       h("p", {}, m.confrontation)))));
 }
 
-function calibrationSection(rows) {
+function calibrationSection(view, rows) {
   const bins = rows.filter((r) => r.n > 0);
   const head = [
     h("h2", {}, "How sure you felt, and how often you were right"),
@@ -54,22 +54,35 @@ function calibrationSection(rows) {
   ];
   if (!bins.length) return h("section", { class: "card" }, head, h("p", {}, "Not enough answers yet."));
 
-  const W = 420, H = 320, left = 60, right = 14, top = 12, bottom = 40;
+  const W = 420, H = 320, left = 60, right = 18, top = 12, bottom = 40;
   const x = (v) => left + v * (W - left - right);
   const y = (v) => H - bottom - v * (H - top - bottom);
   const tooltip = h("div", { class: "tooltip", hidden: true });
   const describe = (r) => `Said about ${percent(r.said_mean)} sure, right ${percent(r.right_rate)} of the time (${r.n} answer${r.n === 1 ? "" : "s"})`;
 
+  const show = (r) => {
+    tooltip.textContent = describe(r);
+    tooltip.hidden = false; // before measuring
+    const half = tooltip.offsetWidth / 2, width = tooltip.parentElement.clientWidth;
+    tooltip.style.left = `${Math.max(half, Math.min(width - half, (x(r.said_mean) / W) * width))}px`;
+    tooltip.style.top = `${(y(r.right_rate) / H) * 100}%`;
+  };
+  const hide = () => { tooltip.hidden = true; };
+  // Leaving with the mouse gives the tooltip back to a point reached by keyboard.
+  const leave = () => {
+    const focused = points.findIndex((p) => p.matches(":focus-visible"));
+    if (focused < 0) hide(); else show(bins[focused]);
+  };
+  // Touch has no hover: a tap opens a point, and a tap anywhere else closes it.
+  const hover = (fn) => (event) => { if (event.pointerType !== "touch") fn(); };
+  const outside = (event) => { if (!event.target.closest(".point")) hide(); };
+  document.addEventListener("pointerdown", outside);
+  view.onLeave(() => document.removeEventListener("pointerdown", outside));
+
   const points = bins.map((r) => {
-    const show = () => {
-      tooltip.textContent = describe(r);
-      tooltip.style.left = `${Math.min(75, Math.max(25, (x(r.said_mean) / W) * 100))}%`;
-      tooltip.style.top = `${(y(r.right_rate) / H) * 100}%`;
-      tooltip.hidden = false;
-    };
-    const hide = () => { tooltip.hidden = true; };
+    const open = () => show(r);
     return s("g", { class: "point", tabindex: 0, role: "img", "aria-label": describe(r),
-      onmouseenter: show, onmouseleave: hide, onfocus: show, onblur: hide },
+      onpointerenter: hover(open), onpointerleave: hover(leave), onclick: open, onfocus: open, onblur: hide },
     s("circle", { class: "hit", cx: x(r.said_mean), cy: y(r.right_rate), r: 16 }),
     s("circle", { class: "dot", cx: x(r.said_mean), cy: y(r.right_rate), r: 7 }));
   });

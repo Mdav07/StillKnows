@@ -6,11 +6,14 @@ const CAPTION = "Average brain from many people’s scans. This is not your brai
 const NO_SHELL = "Cerebellum and brainstem fibres are shown without an outline.";
 
 const TRACT_COLOURS = {
-  association: [0.20, 0.50, 0.95],
-  commissural: [0.50, 0.36, 0.95],
-  projection: [0.14, 0.72, 0.80],
-  cerebellum: [0.36, 0.44, 0.88],
+  association: [0.26, 0.60, 0.50],
+  commissural: [0.42, 0.62, 0.62],
+  projection: [0.52, 0.72, 0.64],
+  cerebellum: [0.34, 0.50, 0.48],
 };
+const FIBRE = { idle: 0.085, dimmed: 0.06 }; // opacity with nothing lit, and behind lit regions
+const FADE_MS = 150;
+const LABEL_TOP = 38; // clear of the page's "Average brain" tag
 const STRENGTH = { strong: 1.0, mixed: 0.8, contested: 0.62 };
 
 const FIBRE_VERT = `
@@ -101,7 +104,7 @@ function fibreGeometry(manifest, buffer) {
     const n = lengths[p];
     const h = Math.abs(Math.sin((p + 1) * 12.9898) * 43758.5453) % 1;
     let c = TRACT_COLOURS[manifest.tracts[tract[p]].category] || TRACT_COLOURS.association;
-    if (h > 0.94) c = [0.86, 0.93, 1.0];
+    if (h > 0.94) c = [0.90, 0.95, 0.91];
     const shade = 0.85 + 0.3 * ((h * 7.31) % 1);
     for (let i = 0; i < n; i++) {
       const v = start + i;
@@ -150,14 +153,13 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   // Throws if WebGL is unavailable; nothing has been added to the page yet.
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // colours are written as displayed
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(new THREE.Color().setRGB(0.020, 0.035, 0.070));
+  renderer.setClearColor(new THREE.Color().setRGB(0.055, 0.075, 0.071));
   renderer.autoClear = false;
 
   const root = el("div", "position:relative;width:100%;height:100%;min-height:240px;overflow:hidden;" +
-    "background:#050912;color:#eef2ff;font:13px/1.35 system-ui,sans-serif;");
+    "background:#0e1312;color:#edf2ee;font:13px/1.35 system-ui,sans-serif;");
   const canvas = renderer.domElement;
-  canvas.style.cssText = "display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;";
+  canvas.style.cssText = "display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab;"; // swipe up or down still scrolls the page
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label",
@@ -165,11 +167,11 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   const labelLayer = el("div", "position:absolute;inset:0;pointer-events:none;");
   labelLayer.setAttribute("data-brain-labels", ""); // lets a page hide the labels with CSS
   const notice = el("div", "position:absolute;left:0;right:0;bottom:0;padding:8px 12px;" +
-    "background:rgba(3,6,14,0.82);pointer-events:auto;");
+    "background:rgba(14,19,18,0.86);pointer-events:auto;");
   notice.setAttribute("data-brain-notice", "");
   notice.append(el("strong", "display:block;font-size:13px;", CAPTION));
-  const small = el("span", "font-size:11px;color:#a9b3cc;", `${NO_SHELL} Arrows rotate, +/− zoom, 0 resets. `);
-  const credit = el("a", "color:#a9b3cc;", "Data: HCP1065 (CC BY-SA 4.0), ENIGMA Toolbox");
+  const small = el("span", "font-size:11px;color:#a9b5af;", `${NO_SHELL} Arrows rotate, +/− zoom, 0 resets. `);
+  const credit = el("a", "color:#a9b5af;", "Data: HCP1065 (CC BY-SA 4.0), ENIGMA Toolbox");
   credit.href = base + "ATTRIBUTION.txt";
   credit.target = "_blank";
   credit.rel = "noopener";
@@ -188,7 +190,7 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   litScene.add(lit);
 
   const fibreMaterial = new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 0.085 } },
+    uniforms: { opacity: { value: FIBRE.idle } },
     vertexShader: FIBRE_VERT, fragmentShader: FIBRE_FRAG,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
@@ -196,8 +198,8 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   fibres.renderOrder = 1;
   brain.add(fibres);
 
-  const cortexMaterial = glass([0.36, 0.58, 0.98], 0.012, 0.26, 2.6);
-  const deepMaterial = glass([0.52, 0.52, 0.95], 0.0, 0.10, 2.0);
+  const cortexMaterial = glass([0.50, 0.62, 0.57], 0.012, 0.26, 2.6);
+  const deepMaterial = glass([0.52, 0.60, 0.57], 0.0, 0.10, 2.0);
   const meshes = manifest.meshes.map((m) => {
     const positions = positionsOf(surfBuf, m.positions, manifest.scale);
     const indices = view(Uint16Array, surfBuf, m.indices);
@@ -216,8 +218,10 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   const camera = new THREE.PerspectiveCamera(28, 1, 10, 3000);
 
   let azimuth = 0, elevation = 0.08, zoom = 1; // azimuth 0 = seen from the left
-  let frame = 0, disposed = false;
+  let frame = 0, last = 0, drawn = false, disposed = false;
+  let width = 0, height = 0; // 0 while the page hides the viewer
   let labels = [];
+  const regions = new Map(); // region index -> { mesh, value, target }, value eases to target
 
   function placeCamera() {
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -232,7 +236,7 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   }
 
   function placeLabels() {
-    const w = root.clientWidth, h = root.clientHeight;
+    const w = width, h = height;
     const floor = h - notice.offsetHeight;
     const placed = [];
     const items = labels.map((l) => {
@@ -242,37 +246,72 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     for (const it of items) {
       const bw = it.l.node.offsetWidth, bh = it.l.node.offsetHeight;
       const x = Math.min(Math.max(it.x - bw / 2, 4), Math.max(4, w - bw - 4));
-      let y = Math.min(Math.max(it.y - bh / 2, 4), floor - bh - 4);
+      let y = Math.max(LABEL_TOP, Math.min(it.y - bh / 2, floor - bh - 4));
       const clash = () => placed.find((o) => x < o.x + o.w && x + bw > o.x && y < o.y + o.h && y + bh > o.y);
       for (let other = clash(); other; other = clash()) y = other.y + other.h + 2;
       // ran off the bottom: search upwards instead
       if (y + bh > floor) {
         y = floor - bh - 4;
-        for (let other = clash(); other && y > 4; other = clash()) y = other.y - bh - 2;
+        for (let other = clash(); other && y > LABEL_TOP; other = clash()) y = other.y - bh - 2;
+        y = Math.max(LABEL_TOP, y);
       }
       placed.push({ x, y, w: bw, h: bh });
       it.l.node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
   }
 
-  function draw() {
+  // Moves highlights towards their targets, so a change part-way carries on from what is on screen.
+  function fade(ms) {
+    const step = ms / FADE_MS;
+    const towards = (v, target, by) => (v < target ? Math.min(target, v + by) : Math.max(target, v - by));
+    let lighting = false, moving = false;
+    for (const [i, r] of regions) {
+      r.value = towards(r.value, r.target, step);
+      if (r.target) lighting = true;
+      if (r.value !== r.target) moving = true;
+      else if (!r.target) { dropRegion(i); continue; }
+      r.mesh.material.uniforms.base.value = 0.36 * r.value;
+      r.mesh.material.uniforms.rim.value = 0.4 * r.value;
+    }
+    for (const l of labels) l.node.style.opacity = Math.min(1, l.region.value / l.region.target);
+    const opacity = fibreMaterial.uniforms.opacity;
+    const target = lighting ? FIBRE.dimmed : FIBRE.idle;
+    opacity.value = towards(opacity.value, target, step * (FIBRE.idle - FIBRE.dimmed));
+    return moving || opacity.value !== target;
+  }
+
+  function draw(stamp) {
     frame = 0;
-    if (disposed) return;
+    if (disposed || !width) return;
+    // The first picture shows its highlights at once; later changes fade.
+    const moving = fade(!drawn ? FADE_MS : last ? Math.min(50, Math.max(0, stamp - last)) : 16);
+    last = moving ? stamp : 0;
+    drawn = true;
     placeCamera();
     renderer.clear();
     renderer.render(glassScene, camera);
     renderer.clearDepth(); // highlighted regions show through the glass
     renderer.render(litScene, camera);
     placeLabels();
+    if (moving) redraw();
   }
   const redraw = () => { if (!frame && !disposed) frame = requestAnimationFrame(draw); };
 
   function resize() {
-    const w = root.clientWidth || 1, h = root.clientHeight || 1;
+    const w = root.clientWidth, h = root.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (w === width && h === height && ratio === renderer.getPixelRatio()) return;
+    width = w && h ? w : 0;
+    height = h;
+    if (!width) return;
+    if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    redraw();
+    if (!drawn) return redraw();
+    // Resizing blanks the canvas, so draw before the browser paints.
+    cancelAnimationFrame(frame);
+    draw(performance.now());
   }
   const observer = new ResizeObserver(resize);
   observer.observe(root);
@@ -289,6 +328,14 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
 
   const events = new AbortController();
   const on = (target, type, fn, opts) => target.addEventListener(type, fn, { signal: events.signal, ...opts });
+  // The pixel ratio can change with no resize, as when the window moves to another screen.
+  function watchRatio() {
+    on(window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`), "change",
+      () => { resize(); watchRatio(); }, { once: true });
+  }
+  watchRatio();
+  on(canvas, "webglcontextrestored", redraw);
+
   const STEP = Math.PI / 18;
   const KEYS = {
     ArrowLeft: () => turn(-STEP, 0), ArrowRight: () => turn(STEP, 0),
@@ -297,40 +344,50 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     "0": reset, Home: reset,
   };
   function reset() { azimuth = 0; elevation = 0.08; zoom = 1; redraw(); }
+  const ring = (show) => {
+    canvas.style.outline = show ? "3px solid var(--accent, #8cbcff)" : "none";
+    canvas.style.outlineOffset = "-3px"; // inside, because the edge is clipped
+  };
   on(canvas, "keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !KEYS[e.key]) return;
     e.preventDefault();
+    ring(true); // focus may have come from a click
     KEYS[e.key]();
   });
-  on(canvas, "focus", () => { canvas.style.outline = "2px solid #8cc8ff"; canvas.style.outlineOffset = "-2px"; });
-  on(canvas, "blur", () => { canvas.style.outline = "none"; });
+  on(canvas, "focus", () => ring(canvas.matches(":focus-visible")));
+  on(canvas, "blur", () => ring(false));
   let drag = null;
   on(canvas, "pointerdown", (e) => {
-    drag = { x: e.clientX, y: e.clientY };
+    if (drag || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = "grabbing";
   });
   on(canvas, "pointermove", (e) => {
-    if (!drag) return;
+    if (drag?.id !== e.pointerId) return;
     turn((e.clientX - drag.x) * 0.008, (e.clientY - drag.y) * 0.008);
-    drag = { x: e.clientX, y: e.clientY };
+    drag.x = e.clientX;
+    drag.y = e.clientY;
   });
-  on(canvas, "pointerup", () => { drag = null; });
-  on(canvas, "pointercancel", () => { drag = null; });
-  // Zoom with the wheel only once focused, so page scrolling is not captured.
+  const drop = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    canvas.style.cursor = "grab";
+  };
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) on(canvas, type, drop);
+  // A plain wheel always scrolls the page. Pinch, or Ctrl/Cmd and wheel, zooms once focused.
   on(canvas, "wheel", (e) => {
-    if (document.activeElement !== canvas) return;
+    if (!(e.ctrlKey || e.metaKey) || document.activeElement !== canvas) return;
     e.preventDefault();
-    scaleZoom(Math.exp(-e.deltaY * 0.001));
+    scaleZoom(Math.exp(-Math.min(25, Math.max(-25, e.deltaY)) * 0.01));
   }, { passive: false });
 
-  function clearHighlights() {
-    for (const mesh of [...lit.children]) {
-      mesh.geometry.dispose();
-      mesh.material.dispose();
-      lit.remove(mesh);
-    }
-    labelLayer.replaceChildren();
-    labels = [];
+  function dropRegion(i) {
+    const { mesh } = regions.get(i);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+    lit.remove(mesh);
+    regions.delete(i);
   }
 
   function regionGeometry(index) {
@@ -353,8 +410,8 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   }
 
   function labelNode(entries) {
-    const node = el("div", "position:absolute;left:0;top:0;max-width:240px;padding:2px 7px;border-radius:5px;" +
-      "background:rgba(5,9,20,0.8);pointer-events:auto;white-space:nowrap;text-shadow:0 1px 2px #000;");
+    const node = el("div", "position:absolute;left:0;top:0;max-width:240px;padding:2px 7px;border-radius:8px;" +
+      "border:1px solid var(--line, rgba(255,255,255,0.18));background:rgba(14,19,18,0.85);pointer-events:auto;white-space:nowrap;text-shadow:0 1px 2px #000;");
     entries.forEach((entry, i) => {
       const href = webLink(entry.evidence_url);
       const text = i === 0 ? String(entry.label || entry.region_id) : `[${i + 1}]`;
@@ -377,7 +434,8 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
 
   function highlight(items = []) {
     if (disposed) return;
-    clearHighlights();
+    labelLayer.replaceChildren();
+    labels = [];
     const byRegion = new Map();
     for (const item of items || []) {
       const i = regionIndex.get(item && item.region_id);
@@ -386,16 +444,20 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
       if (!list.some((e) => e.evidence_url === item.evidence_url)) list.push(item);
       byRegion.set(i, list);
     }
+    for (const [i, r] of regions) if (!byRegion.has(i)) r.target = 0;
     for (const [i, entries] of byRegion) {
-      const weight = Math.max(...entries.map((e) => STRENGTH[e.strength] || STRENGTH.contested));
-      const mesh = new THREE.Mesh(regionGeometry(i), glass([1.0, 0.66, 0.26], 0.36 * weight, 0.4 * weight, 1.6,
-        { depthWrite: true }));
-      lit.add(mesh);
+      if (!regions.has(i)) {
+        const mesh = new THREE.Mesh(regionGeometry(i), glass([1.0, 0.66, 0.26], 0, 0, 1.6, { depthWrite: true }));
+        lit.add(mesh);
+        regions.set(i, { mesh, value: 0, target: 0 });
+      }
+      const region = regions.get(i);
+      region.target = Math.max(...entries.map((e) => STRENGTH[e.strength] || STRENGTH.contested));
       const node = labelNode(entries);
+      node.style.opacity = Math.min(1, region.value / region.target);
       labelLayer.append(node);
-      labels.push({ node, anchor: new THREE.Vector3(...manifest.regions[i].anchor) });
+      labels.push({ node, region, anchor: new THREE.Vector3(...manifest.regions[i].anchor) });
     }
-    fibreMaterial.uniforms.opacity.value = byRegion.size ? 0.06 : 0.085;
     redraw();
   }
 
@@ -405,7 +467,7 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     cancelAnimationFrame(frame);
     observer.disconnect();
     events.abort();
-    clearHighlights();
+    for (const i of [...regions.keys()]) dropRegion(i);
     fibres.geometry.dispose();
     for (const mesh of brain.children) if (mesh.isMesh) mesh.geometry.dispose();
     for (const m of [fibreMaterial, cortexMaterial, deepMaterial]) m.dispose();

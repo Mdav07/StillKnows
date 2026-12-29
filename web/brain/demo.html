@@ -5,18 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StillKnows brain viewer demo</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #1c1216; color: #f3ece8; font: 14px system-ui, sans-serif; }
+  @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: dark; --line: rgb(160 185 255 / .14); --accent: #8cbcff; }
+  html, body { margin: 0; height: 100%; background: #04060b; color: #eef2ff; font: 14px Inter, system-ui, sans-serif; }
   body { display: flex; flex-direction: column; }
   header { padding: 8px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button {
+    font: inherit; font-weight: 500; color: inherit; cursor: pointer; min-height: 2.75rem; padding: .5rem 1.25rem;
+    background: rgb(160 185 255 / .07); border: 1px solid rgb(170 192 255 / .38); border-radius: 99px;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease-out;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  button:not(:disabled):active { background-color: rgb(160 185 255 / .22); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (hover: hover) {
+    button:not(:disabled):not(:active):hover { background-color: rgb(160 185 255 / .15); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition-property: background-color, scale; }
+    button:not(:disabled):active { scale: 0.96; }
+  }
   #viewer { flex: 1; min-height: 360px; }
 </style>
 </head>
 <body>
 <header>
   <strong>Viewer demo (sample highlights, not a student's results)</strong>
-  <button id="memory" type="button">Memory retrieval (left)</button>
-  <button id="clear" type="button">Clear</button>
-  <button id="dispose" type="button">Dispose</button>
+  <button id="memory" type="button" disabled>Memory retrieval (left)</button>
+  <button id="clear" type="button" disabled>Clear</button>
+  <button id="dispose" type="button" disabled>Dispose</button>
   <span id="status" role="status">Loading…</span>
 </header>
 <div id="viewer"></div>
@@ -31,13 +49,19 @@
     ["Lhippo", "Left hippocampus"],
   ].map(([region_id, label]) => ({ region_id, label, evidence_url: url, strength: "strong" }));
 
+  const buttons = document.querySelectorAll("header button");
   const status = document.getElementById("status");
   try {
     const viewer = await createBrainViewer(document.getElementById("viewer"), { assetsBase: "./assets/" });
     viewer.highlight(memory);
     document.getElementById("memory").onclick = () => viewer.highlight(memory);
     document.getElementById("clear").onclick = () => viewer.highlight([]);
-    document.getElementById("dispose").onclick = () => viewer.dispose();
+    document.getElementById("dispose").onclick = () => {
+      viewer.dispose();
+      buttons.forEach((b) => { b.disabled = true; });
+      status.textContent = "Disposed";
+    };
+    buttons.forEach((b) => { b.disabled = false; });
     window.brainViewer = viewer;
     status.textContent = "Ready";
   } catch (err) {

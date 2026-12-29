@@ -1,6 +1,6 @@
-// The 3D backdrop: the average brain's fibre paths, lit in additive light with a bloom pass.
-// Decorative. It is never a picture of the visitor's brain, and the page says so.
-import * as THREE from "/brain/vendor/three.module.min.js";
+// Two average brains side by side for the landing comparison: the fibre paths dim as recall falls.
+// Illustrative. It is never a picture of the visitor's brain, and the page says so.
+let THREE = null; // three.js and the brain data load only when the comparison is near
 
 const ASSETS = "/brain/assets/";
 
@@ -23,8 +23,8 @@ void main() {
   float pulse = exp(-d * 16.0) * step(0.72, fract(seed * 31.7));
   vec3 base = mix(uCool, uWarm, kind);
   base = mix(base, vec3(0.86, 0.95, 1.0), step(0.93, fract(seed * 5.91)));
-  vec3 alive = base * (0.62 + 0.38 * sin(along * 3.14159)) + vec3(0.75, 0.9, 1.0) * pulse * 3.2;
-  vec3 gone = vec3(0.16, 0.055, 0.075);
+  vec3 alive = base * (0.62 + 0.38 * sin(along * 3.14159)) + vec3(0.75, 0.9, 1.0) * pulse * 0.9;
+  vec3 gone = vec3(0.13, 0.10, 0.085);
   // nearer paths are brighter, which gives the cloud its depth
   float depth = clamp(1.6 - (-mv.z - 380.0) / 300.0, 0.35, 1.35);
   vColor = mix(gone * 0.5, alive, lit) * uAlpha * depth;
@@ -53,28 +53,6 @@ void main() {
   gl_FragColor = vec4(uTint * f * uAlpha, 1.0);
 }`;
 
-const DUST_VERT = `
-attribute float seed;
-uniform float uTime;
-uniform float uPixel;
-varying float vA;
-void main() {
-  vec3 p = position;
-  p.y += sin(uTime * 0.12 + seed * 20.0) * 14.0;
-  p.x += cos(uTime * 0.09 + seed * 33.0) * 14.0;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = uPixel * (1.0 + 2.4 * seed) * 520.0 / -mv.z;
-  vA = 0.10 + 0.35 * fract(seed * 9.0);
-  gl_Position = projectionMatrix * mv;
-}`;
-const DUST_FRAG = `
-varying float vA;
-void main() {
-  float d = length(gl_PointCoord - 0.5);
-  if (d > 0.5) discard;
-  gl_FragColor = vec4(vec3(0.55, 0.72, 1.0) * vA * smoothstep(0.5, 0.0, d), 1.0);
-}`;
-
 const QUAD_VERT = `
 varying vec2 vUv;
 void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -93,17 +71,11 @@ const MIX_FRAG = `
 uniform sampler2D tScene;
 uniform sampler2D tNear;
 uniform sampler2D tFar;
-uniform float uTime;
-uniform float uFade;
 varying vec2 vUv;
 void main() {
-  vec3 c = texture2D(tScene, vUv).rgb + texture2D(tNear, vUv).rgb * 0.45 + texture2D(tFar, vUv).rgb * 0.7;
-  c = 1.0 - exp(-c * 1.05); // soft highlight roll-off
-  vec2 q = vUv - 0.5;
-  c *= 1.0 - 0.55 * dot(q, q) * 1.6;
-  c = vec3(0.016, 0.022, 0.042) + c * uFade;
-  float grain = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 91.0, vec2(12.9898, 78.233))) * 43758.5453);
-  gl_FragColor = vec4(c + (grain - 0.5) * 0.022, 1.0);
+  vec3 c = texture2D(tScene, vUv).rgb + texture2D(tNear, vUv).rgb * 0.12 + texture2D(tFar, vUv).rgb * 0.12;
+  c = 1.0 - exp(-c * 1.25); // soft highlight roll-off
+  gl_FragColor = vec4(vec3(0.055, 0.075, 0.071) + c, 1.0);
 }`;
 
 async function get(name, type) {
@@ -159,26 +131,26 @@ function shellGeometries(manifest, buffer) {
   });
 }
 
-const additive = { transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending };
-
-/**
- * One shared stage behind the whole app.
- * set({ mode: "hero" | "compare" | "ambient", memory: [a, b], fade })
- */
+/** set({ mode: "compare" | anything else, memory: [a, b] }). It draws only in "compare". */
 function createStage() {
-  const target = { mode: "ambient", memory: [1, 1], fade: 1 };
-  const now = { split: 0, shift: 0, fade: 0, memory: [1, 1], x: 0, y: 0 };
-  const pointer = { x: 0, y: 0 };
+  const target = { mode: "off", memory: [1, 1] };
+  const memory = [1, 1];
+  const canvas = document.createElement("canvas");
+  canvas.className = "brains";
+  canvas.setAttribute("aria-hidden", "true");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const showing = () => target.mode === "compare" && canvas.isConnected && !document.hidden;
   let kick = () => {};
+  let started = false;
 
   async function start() {
-    const canvas = document.getElementById("cosmos");
-    if (!canvas) return;
+    THREE = await import("/brain/vendor/three.module.min.js");
+    const additive = { transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending };
+    // first, so a browser without WebGL never downloads the brain
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "default" });
     const [manifest, surf, fib] = await Promise.all([
       get("manifest.json", "json"), get("surfaces.bin"), get("fibres.bin"),
     ]);
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     renderer.setClearColor(0x000000, 1);
 
@@ -200,7 +172,7 @@ function createStage() {
         vertexShader: FIBRE_VERT, fragmentShader: FIBRE_FRAG, ...additive,
       });
       const shellMaterial = new THREE.ShaderMaterial({
-        uniforms: { uTint: { value: new THREE.Vector3(0.22, 0.42, 0.85) }, uAlpha: { value: 0.3 } },
+        uniforms: { uTint: { value: new THREE.Vector3(0.42, 0.50, 0.47) }, uAlpha: { value: 0.3 } },
         vertexShader: SHELL_VERT, fragmentShader: SHELL_FRAG, side: THREE.FrontSide, ...additive,
       });
       // data are MNI RAS (z up); shift to the centre, then turn upright
@@ -216,22 +188,8 @@ function createStage() {
       scene.add(spin);
       return { spin, fibreMaterial, shellMaterial };
     }
-    const brains = [brain([0.18, 0.55, 1.0], [0.62, 0.34, 1.0]), brain([0.10, 0.80, 0.86], [0.38, 0.50, 1.0])];
-
-    const count = 700;
-    const dustPos = new Float32Array(count * 3), dustSeed = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      dustSeed[i] = Math.random();
-      dustPos.set([(Math.random() - 0.5) * 1100, (Math.random() - 0.5) * 700, (Math.random() - 0.5) * 600], i * 3);
-    }
-    const dustGeometry = new THREE.BufferGeometry();
-    dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-    dustGeometry.setAttribute("seed", new THREE.BufferAttribute(dustSeed, 1));
-    const dustMaterial = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uPixel: { value: 1 } },
-      vertexShader: DUST_VERT, fragmentShader: DUST_FRAG, ...additive,
-    });
-    scene.add(new THREE.Points(dustGeometry, dustMaterial));
+    // one colour scheme for both, so the only difference is what is remembered
+    const brains = [0, 1].map(() => brain([0.36, 0.72, 0.60], [0.88, 0.80, 0.62]));
 
     // bloom: the scene, then two blurred copies at 1/4 and 1/8 size
     const rt = () => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
@@ -245,8 +203,7 @@ function createStage() {
       vertexShader: QUAD_VERT, fragmentShader: BLUR_FRAG, depthTest: false,
     });
     const combine = new THREE.ShaderMaterial({
-      uniforms: { tScene: { value: main.texture }, tNear: { value: b.texture }, tFar: { value: d.texture },
-        uTime: { value: 0 }, uFade: { value: 0 } },
+      uniforms: { tScene: { value: main.texture }, tNear: { value: b.texture }, tFar: { value: d.texture } },
       vertexShader: QUAD_VERT, fragmentShader: MIX_FRAG, depthTest: false,
     });
     function pass(material, to) {
@@ -263,8 +220,9 @@ function createStage() {
 
     let width = 1, height = 1;
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      if (!canvas.clientWidth || !canvas.clientHeight) return; // off the page
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       const ratio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.25 : 1.5);
       renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
@@ -272,56 +230,38 @@ function createStage() {
       main.setSize(w, h);
       a.setSize(w >> 2, h >> 2); b.setSize(w >> 2, h >> 2);
       c.setSize(w >> 3, h >> 3); d.setSize(w >> 3, h >> 3);
-      dustMaterial.uniforms.uPixel.value = ratio;
       camera.aspect = width / height;
       kick();
     }
 
-    let frame = 0, last = performance.now(), time = 0;
+    let frame = 0, last = performance.now(), time = 0, lost = false;
     function draw(stamp) {
       frame = 0;
       const dt = Math.min(0.05, (stamp - last) / 1000);
       last = stamp;
       const calm = still.matches;
       if (!calm) time += dt;
-      const ease = calm ? 1 : 1 - Math.exp(-dt * 4.5);
       const wide = width / height > 1.05;
-      const split = target.mode === "compare" ? 1 : 0;
-      const shift = target.mode === "hero" && wide ? 1 : 0;
-      now.split += (split - now.split) * ease;
-      now.shift += (shift - now.shift) * ease;
-      now.fade += (target.fade - now.fade) * ease;
-      now.x += (pointer.x - now.x) * ease;
-      now.y += (pointer.y - now.y) * ease;
-      for (let i = 0; i < 2; i++) now.memory[i] += (target.memory[i] - now.memory[i]) * ease;
+      const ease = calm ? 1 : 1 - Math.exp(-dt * 6);
 
-      // far enough to fit one brain, or two side by side (stacked on tall screens)
+      // far enough to fit both: side by side, or stacked beside the captions on tall screens
       const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const fit = (w, h) => Math.max(h / 2 / half, w / 2 / half / camera.aspect);
-      const one = target.mode === "hero" && !wide ? fit(190, 420) : fit(230, 215);
-      const two = wide ? fit(480, 400) : fit(300, 590);
-      const distance = one + (two - one) * now.split;
-      camera.position.set(now.x * 40, -now.y * 26, distance);
+      camera.position.set(0, 0, wide ? fit(480, 400) : fit(350, 590));
       camera.lookAt(0, 0, 0);
-      // slide the picture right of the headline on wide screens, down on tall ones
-      const dx = -width * 0.21 * now.shift - (wide ? 0 : width * 0.17 * now.split);
-      // (and up, clear of the captions, when comparing)
-      const dy = target.mode === "hero" && !wide ? height * 0.2 : wide ? height * 0.13 * now.split : 0;
-      camera.setViewOffset(width, height, dx, dy, width, height);
+      camera.setViewOffset(width, height, wide ? 0 : -width * 0.21, height * (wide ? 0.13 : 0.035), width, height);
 
       brains.forEach((br, i) => {
         const side = i === 0 ? -1 : 1;
-        br.spin.position.set(wide ? side * 118 * now.split : 0, wide ? 0 : -side * 120 * now.split, 0);
-        br.spin.rotation.y = Math.PI / 2 - 0.55 + Math.sin(time * 0.16 + i) * 0.55 + now.x * 0.25;
-        br.spin.rotation.x = 0.06 + now.y * 0.1;
+        memory[i] += (target.memory[i] - memory[i]) * ease;
+        br.spin.position.set(wide ? side * 118 : 0, wide ? 0 : -side * 120, 0);
+        br.spin.rotation.y = Math.PI / 2 - 0.55 + Math.sin(time * 0.16) * 0.3;
+        br.spin.rotation.x = 0.06;
         br.fibreMaterial.uniforms.uTime.value = time + i * 3;
-        br.fibreMaterial.uniforms.uMemory.value = now.memory[i] * 1.1 - 0.05;
-        const show = i === 0 ? 1 : now.split;
-        br.fibreMaterial.uniforms.uAlpha.value = (0.062 - 0.004 * now.split) * show;
-        br.shellMaterial.uniforms.uAlpha.value = 0.34 * show;
-        br.spin.visible = show > 0.01;
+        br.fibreMaterial.uniforms.uMemory.value = memory[i] * 1.1 - 0.05;
+        br.fibreMaterial.uniforms.uAlpha.value = 0.062;
+        br.shellMaterial.uniforms.uAlpha.value = 0.4;
       });
-      dustMaterial.uniforms.uTime.value = time;
 
       renderer.setRenderTarget(main);
       renderer.render(scene, camera);
@@ -329,35 +269,37 @@ function createStage() {
       blurPass(a, b, 0, 1.5, 0);
       blurPass(b, c, 2, 0, 0);
       blurPass(c, d, 0, 2, 0);
-      combine.uniforms.uTime.value = calm ? 0 : time;
-      combine.uniforms.uFade.value = now.fade;
       pass(combine, null);
 
-      if (!calm && !document.hidden) kick();
+      if (!calm) kick();
     }
-    kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    kick = () => { if (!frame && !lost && showing()) frame = requestAnimationFrame(draw); };
 
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", (e) => {
-      if (still.matches) return;
-      pointer.x = e.clientX / width - 0.5;
-      pointer.y = e.clientY / height - 0.5;
-    }, { passive: true });
+    new ResizeObserver(resize).observe(canvas); // also fires when the canvas joins the page
     document.addEventListener("visibilitychange", () => { last = performance.now(); kick(); });
     still.addEventListener("change", () => kick());
-    canvas.addEventListener("webglcontextlost", () => document.body.classList.add("no-3d"));
+    canvas.addEventListener("webglcontextlost", () => { lost = true; document.body.classList.add("no-3d"); });
+    // three.js restores its own state first
+    canvas.addEventListener("webglcontextrestored", () => {
+      lost = false;
+      document.body.classList.remove("no-3d");
+      resize();
+    });
     resize();
   }
 
-  // Without WebGL the page keeps its CSS background and everything still works.
-  start().catch((err) => {
-    console.warn("3D backdrop unavailable:", err);
-    document.body.classList.add("no-3d");
-  });
-
   return {
+    canvas,
     set(next) {
       Object.assign(target, next);
+      if (target.mode === "compare" && !started) {
+        started = true;
+        // Without WebGL the panel stays plain and the numbers still tell the story.
+        start().catch((err) => {
+          console.warn("3D brains unavailable:", err);
+          document.body.classList.add("no-3d");
+        });
+      }
       kick();
     },
   };

@@ -40,9 +40,9 @@ function results({ label, plan, crammed }) {
     h("p", { class: "small muted" }, `Your plan: ${plural(plan.answers, "correct answer")} on ${plural(plan.days.length, "day")}.`),
     h("dl", { class: "tiles three" }, rows.map(([name, value]) => tile(name, value(plan)))),
     h("div", { class: "chart-wrap" }, chart(plan, crammed)),
-    h("p", { class: "legend small" },
-      h("span", { class: "key", "aria-hidden": "true" }), " Your plan ",
-      h("span", { class: "key crammed", "aria-hidden": "true" }), " Same answers, one evening"),
+    h("p", { class: "legend small" }, h("span", {},
+      h("span", { class: "key", "aria-hidden": "true" }), " Your plan"), h("span", {},
+      h("span", { class: "key crammed", "aria-hidden": "true" }), " Same answers, one evening")),
     h("div", { class: "table-scroll" }, h("table", {},
       h("caption", { class: "visually-hidden" }, "Simulated results: your plan compared with the same number of answers in one evening"),
       h("thead", {}, h("tr", {}, ["Forecast", "Your plan", "Same answers, one evening"].map((t) => h("th", { scope: "col" }, t)))),
@@ -89,6 +89,7 @@ export function whatifPage(view) {
     const request = ++latest;
     const stale = () => request !== latest || !view.current();
     if (!chosen.size) {
+      output.removeAttribute("aria-busy"); // a dropped reply will not clear it
       output.replaceChildren(h("p", { class: "note" }, "Pick at least one practice day."));
       status.textContent = "Pick at least one practice day.";
       return;

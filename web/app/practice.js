@@ -2,9 +2,13 @@
 import { api } from "/api.js";
 import { h, s, announce, days, tile } from "/dom.js";
 
-const ICONS = { right: "M5 13l4 4L19 7", partly: "M6 12h12", notyet: "M12 5v9M12 18v1" };
-const verdictIcon = (tone) => s("svg", { viewBox: "0 0 24 24", width: 28, height: 28, "aria-hidden": "true" },
-  s("path", { d: ICONS[tone], fill: "none", stroke: "currentColor", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+const ICONS = { right: "M5 13l4 4L19 7", partly: "M6 12h12", notyet: "M12 5v9M12 19h.01" };
+const verdictIcon = (tone) => s("svg", { viewBox: "0 0 24 24", width: "1em", height: "1em", "aria-hidden": "true" },
+  s("path", { d: ICONS[tone], fill: "none", stroke: "currentColor", "stroke-width": 2.5, "vector-effect": "non-scaling-stroke",
+    "stroke-linecap": "round", "stroke-linejoin": "round" }));
+
+/** data-busy marks the one button that was pressed, as others may be disabled with it. */
+const busy = (button, on) => { button.disabled = on; button.toggleAttribute("data-busy", on); };
 
 const CONFIDENCE = [[0, "Pure guess"], [0.25, "Not very sure"], [0.5, "Half sure"], [0.75, "Fairly sure"], [1, "Certain"]];
 const JOL = [[0, "No"], [0.25, "Probably not"], [0.5, "Maybe"], [0.75, "Probably"], [1, "Definitely"]];
@@ -63,7 +67,7 @@ function hintControl(view, state) {
   const button = h("button", { type: "button" }, state.hints.length ? "Another hint" : "Show a hint");
   button.hidden = state.hintsLeft === 0;
   button.addEventListener("click", async () => {
-    button.disabled = true;
+    busy(button, true);
     try {
       const res = await api.hint(state.q.id);
       if (!view.current()) return;
@@ -73,9 +77,10 @@ function hintControl(view, state) {
       button.textContent = "Another hint";
       button.hidden = res.remaining <= 0;
     } catch (err) {
+      out.querySelector(".error")?.remove();
       out.append(h("p", { class: "error" }, err.message));
     } finally {
-      button.disabled = false;
+      busy(button, false);
     }
   });
   return { out, button };
@@ -110,7 +115,8 @@ function renderQuestion(view, state) {
     h("div", { class: "actions" }, submit, unsure, hint?.button));
 
   unsure.addEventListener("click", async () => {
-    unsure.disabled = submit.disabled = true;
+    busy(unsure, true);
+    submit.disabled = true;
     error.textContent = "";
     try {
       const result = await api.attempt({
@@ -120,12 +126,12 @@ function renderQuestion(view, state) {
       });
       if (view.current()) renderFeedback(view, state, result, true);
     } catch (err) {
+      busy(unsure, false);
       submit.disabled = false;
       if (err.status === 422) {
         unsure.hidden = true; // this server does not take "don't know" yet
         error.textContent = "Please give your best guess instead.";
       } else {
-        unsure.disabled = false;
         error.textContent = err.message;
       }
     }
@@ -147,7 +153,8 @@ function renderQuestion(view, state) {
       return;
     }
     error.textContent = "";
-    submit.disabled = true;
+    busy(submit, true);
+    unsure.disabled = true;
     try {
       const result = await api.attempt({
         question_id: q.id,
@@ -159,7 +166,8 @@ function renderQuestion(view, state) {
       if (view.current()) renderFeedback(view, state, result);
     } catch (err) {
       error.textContent = err.message;
-      submit.disabled = false;
+      busy(submit, false);
+      unsure.disabled = false;
     }
   });
 
@@ -184,11 +192,12 @@ function halfLifeText(result) {
   const before = result.half_life_before_days;
   const now = result.half_life_days < 1 ? "less than a day" : `about ${days(result.half_life_days)}`;
   if (before === undefined) return now;
-  return before === null ? now : `${days(before)} → ${days(result.half_life_days)}`;
+  // nothing to compare when both read the same
+  return before === null || days(before) === days(result.half_life_days) ? now : `${days(before)} → ${days(result.half_life_days)}`;
 }
 
 function renderFeedback(view, state, result, unsure = false) {
-  const next = h("button", { type: "button", class: "primary", onclick: () => view.reload() }, "Next question");
+  const next = h("button", { type: "button", class: "primary", onclick: () => { busy(next, true); view.reload(); } }, "Next question");
 
   if (state.mode !== "practice") {
     view.show(h("section", { class: "card" },
