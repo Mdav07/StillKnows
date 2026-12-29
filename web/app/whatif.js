@@ -32,13 +32,14 @@ function chart(plan, crammed) {
 
 function results({ label, plan, crammed }) {
   const rows = [
-    ["Half-life", (p) => duration(p.half_life_days)],
-    ["Recall after 7 days", (p) => percent(p.recall_7)],
-    ["Recall after 28 days", (p) => percent(p.recall_28)],
+    ["A week later", (p) => percent(p.recall_7)],
+    ["Four weeks later", (p) => percent(p.recall_28)],
+    ["Drops to 50% after", (p) => duration(p.half_life_days)],
   ];
   return [
     h("p", { class: "sim-label" }, label),
-    h("p", { class: "small muted" }, `Your plan: ${plural(plan.answers, "correct answer")} on ${plural(plan.days.length, "day")}.`),
+    h("p", {}, h("strong", {}, `A week after the last practice: ${percent(plan.recall_7)} chance of recall with your plan, ${percent(crammed.recall_7)} if the same ${plural(plan.answers, "answer")} had been given in one evening.`)),
+    h("p", {}, advice(plan, crammed)),
     h("dl", { class: "tiles three" }, rows.map(([name, value]) => tile(name, value(plan)))),
     h("div", { class: "chart-wrap" }, chart(plan, crammed)),
     h("p", { class: "legend small" },
@@ -46,10 +47,20 @@ function results({ label, plan, crammed }) {
       h("span", { class: "key crammed", "aria-hidden": "true" }), " Same answers, one evening"),
     h("div", { class: "table-scroll" }, h("table", {},
       h("caption", { class: "visually-hidden" }, "Simulated results: your plan compared with the same number of answers in one evening"),
-      h("thead", {}, h("tr", {}, ["Forecast", "Your plan", "Same answers, one evening"].map((t) => h("th", { scope: "col" }, t)))),
+      h("thead", {}, h("tr", {}, ["Chance of recall", "Your plan", "Same answers, one evening"].map((t) => h("th", { scope: "col" }, t)))),
       h("tbody", {}, rows.map(([name, value]) => h("tr", {},
         h("th", { scope: "row" }, name), h("td", {}, value(plan)), h("td", {}, value(crammed))))))),
   ];
+}
+
+/** What the simulated numbers suggest doing. Cautious wording: the model is built to reward spacing. */
+function advice(plan, crammed) {
+  if (plan.days.length === 1) {
+    return "All on one day fades fastest in this model. Move some of these answers to later days and compare.";
+  }
+  const gain = plan.recall_7 - crammed.recall_7;
+  if (gain < 0.05) return "This is about the same as one evening in this model. Try wider gaps between practice days.";
+  return "Spreading the same work out lasts longer in this model. To use it: plan your next practice for another day, not later tonight.";
 }
 
 export function whatifPage(view) {
@@ -128,17 +139,17 @@ export function whatifPage(view) {
 
   const panel = [
     h("h1", { tabindex: "-1" }, "Cram or space it?"),
-    h("p", { class: "lead" }, "Choose when a made-up learner practises one idea, and see what our memory model forecasts."),
+    h("p", { class: "lead" }, "Pick practice days and see how much a made-up learner would still know a week and a month later."),
     h("p", { class: "note" }, h("strong", {}, "This is a simulation, not student data."),
-      " Every answer is assumed right, quick and fairly sure. The model’s settings were chosen by hand, not fitted to students, and it is built to reward spacing, so this shows what it assumes, not proof that it is true."),
+      " The model is built to reward spacing and its settings were chosen by hand, so this shows what it assumes, not proof. It treats every answer as right, quick and fairly sure. For a quiz on a set date, practise again just before it."),
     h("div", { class: "actions", role: "group", "aria-label": "When to look at the brain" }, when),
     h("section", { class: "card" },
-      h("h2", {}, "Practice plan"),
+      h("h2", {}, "When would you practise?"),
       h("div", { class: "actions", role: "group", "aria-label": "Presets" }, presets),
       h("fieldset", {}, h("legend", {}, "Practice days (day 0 is the first)"),
         h("div", { class: "day-grid" }, dayButtons)),
       h("div", { class: "controls" }, h("label", { for: "per-day" }, "Right answers on each practice day"), perDay)),
-    h("section", { class: "card" }, h("h2", {}, "Forecast"), output, status),
+    h("section", { class: "card" }, h("h2", {}, "What would last?"), output, status),
     h("p", {}, h("a", { href: "#practice" }, "Back to StillKnows")),
   ];
   const layout = brainLayout(view, panel);

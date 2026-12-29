@@ -20,7 +20,7 @@ Narration is about 270 words. Speak at an easy pace.
 | 1:04–1:22 | "Delete my data", then "load a sample forecast" (cut the loading). Show "What's tripping you up" and the confidence chart | "This is a scripted sample student, not a real one. They see which wrong ideas keep coming back, and whether feeling sure matched being right." |
 | 1:22–1:36 | Press "+7 days", open Practice, show the "7-day check" banner | "A week later, new questions, with every hint and explanation switched off. That's the score that counts." |
 | 1:36–1:52 | Forecast page, 3D brain. Rotate it. Keep "Average brain, not yours" in frame | "This is an average brain, not yours. We asked whether its wiring can help the forecast. It stays switched off until it beats scrambled wiring on real data, which we haven't tested yet." |
-| 1:52–2:10 | "How we know" page, then the scheduler table in docs/EVALUATION.md | "We also stress-tested our own scheduler. In simulation it mostly loses to cramming or fixed spacing for a quiz on a set date, because it ignores that date. Fixing that is next, then real data, then real students. StillKnows: find out what you'll still know." |
+| 1:52–2:10 | "How we know" page, then the scheduler table in docs/EVALUATION.md | "We also stress-tested our own scheduler. In simulation it mostly loses to cramming or fixed spacing for a quiz on a set date, because it ignores that date. Saving one practice for quiz day helps, but not enough yet. Next: a better schedule, then real data, then real students. StillKnows: find out what you'll still know." |
 
 ## Notes
 
