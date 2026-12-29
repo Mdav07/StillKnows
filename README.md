@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File run_demo.ps1
 sh run_demo.sh
 ```
 
-Open http://127.0.0.1:8000/. Add a port if 8000 is taken (`-Port 8001`, or `sh run_demo.sh 8001`). We tested both scripts on Windows 11; `run_demo.sh` was tested in Git Bash, not on macOS or Linux.
+Open http://127.0.0.1:8000/. Add a port if 8000 is taken (`-Port 8001`, or `sh run_demo.sh 8001`). We tested both scripts on Windows 11 (`run_demo.sh` in Git Bash), and `run_demo.sh` on macOS with Python 3.14. Neither was tested on Linux.
 
 **Demo mode** (both scripts turn it on) adds buttons that move a simulated clock forward and a clearly labelled sample student ("load a sample forecast"), so you can see reviews and checks without waiting days.
 
@@ -59,7 +59,7 @@ Settings (environment variables): `STILLKNOWS_DEMO=1` demo mode; `STILLKNOWS_DB`
 Run from the repository root (Windows paths shown).
 
 ```powershell
-.venv\Scripts\python -m pytest                          # 314 passed on 28 Dec 2026
+.venv\Scripts\python -m pytest                          # 402 passed on 28 Dec 2026
 .venv\Scripts\python scripts\eval\policy_sim.py         # scheduler simulation
 .venv\Scripts\python scripts\eval_grader.py             # keyword grader
 .venv\Scripts\python scripts\brain\relatedness_check.py # do the skill tags feel the wiring?
@@ -72,9 +72,10 @@ Run from the repository root (Windows paths shown).
 
 | What | Result | What it does not show |
 | --- | --- | --- |
+| End-to-end sessions ([tests](tests/e2e)): a real server and the real content, from first answer through the 7 and 28 day checks to deletion | Pass | Browser behaviour, which was checked by hand in Chrome, or learning |
 | Real brain wiring vs 800 scrambles, predicting resting-state co-activity ([report](data/brain/wiring_check.md)) | Real beat all scrambles with the settings fixed in advance (rank correlation 0.340 on 68 regions, 0.178 on 82). With stricter length matching tried afterwards, 78 of 800 did at least as well on 68 regions | Anything about learning |
 | Skill relatedness, real vs scrambled wiring | First definition: correlation about 0.999, so wiring did not matter. Redefined on non-shared regions: 0.05 and 0.60 | That the new definition predicts anything |
-| Scheduler simulation ([report](docs/EVALUATION.md)) | Usually does not beat cramming or fixed spacing on a shared quiz date | Anything about real students |
+| Scheduler simulation ([report](docs/EVALUATION.md)) | Usually does not beat cramming or fixed spacing on a shared quiz date. Holding one practice back for quiz day helps, but still usually trails the best simple schedule (simulation only, not in the app) | Anything about real students |
 | Keyword grader | 91.7% agreement on 120 held-out answers written by AI agents | Accuracy on student answers |
 | Gate A: forecasting on public practice logs ([harness](stillknows/gates/README.md)) | **Not run** on real data | |
 | Gate B (brain scans), Gate C (student trial) | **Not run** | |

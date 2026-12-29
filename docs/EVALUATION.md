@@ -57,14 +57,38 @@ This removes the advantage of having practised recently. It asks how long the me
 
 At 28 days the lead is weaker: the scheduler is clearly ahead only for the two power-law learners, and behind for the activation, mixed exponential, no-bonus and slow-forgetter learners.
 
+## Holding one practice back for quiz day
+
+The obvious fix is to tell the scheduler the quiz date. We tried the simplest version: the same 70% rule, but the last practice waits for quiz day. We fixed that rule before running it and did not tune it. **It exists only in this simulation, not in the app.**
+
+Five practices, percent recalled **1 day / 7 days / 28 days** after the quiz:
+
+| Simulated learner | 70% scheduler | With a quiz-day practice | Best of cram, even, expanding (picked per column) |
+|---|---|---|---|
+| Follows our own model (circular; sanity check) | 6 / 3 / 1 | 16 / 2 / 1 | 34 / 4 / 2 |
+| Power-law forgetting | 28 / 24 / 17 | 62 / 32 / 17 | 64 / 30 / 16 |
+| Activation memory model (ACT-R style) | 31 / 25 / 16 | 45 / 34 / 21 | 57 / 44 / 27 |
+| Mixed students, exponential forgetting | 19 / 14 / 6 | 56 / 21 / 8 | 55 / 23 / 12 |
+| Mixed students, power-law forgetting | 31 / 27 / 20 | 61 / 35 / 21 | 64 / 35 / 19 |
+| Spacing gives no extra learning | 29 / 19 / 5 | 74 / 24 / 4 | 94 / 64 / 19 |
+| Slow forgetters | 59 / 52 / 39 | 91 / 67 / 44 | 92 / 70 / 47 |
+| Fast forgetters | 9 / 7 / 5 | 23 / 9 / 5 | 30 / 12 / 6 |
+
+- **It repairs much of the loss.** It beats the current scheduler in all eight rows one day after the quiz (by 11 to 46 points) and in seven of eight at 7 days (by 2 to 16). At 28 days the change is small: from 2 points worse to 5 better.
+- **It still usually trails the best simple schedule:** in seven of eight rows at 1 day, six at 7 days and six at 28 days. Where it leads, the lead is under 2 points.
+- **It costs some lasting memory per practice.** Counted from each schedule's own last practice, it does worse than the current scheduler in all eight rows at 7 days.
+- With 3 practices it never clearly beats the best simple schedule. With 8 it leads for the two power-law learners at 7 days, by 2 points or less.
+
+The best simple schedule differs from row to row, and nobody would know in advance which one suits a student, so that column is a hard bar.
+
 ## Other practice counts
 
-With 3 or 8 practices, the scheduler again wins no row clearly at 7 days after the quiz. At that delay it trails the best alternative by up to 18 points (3 practices) and 22 points (8 practices).
+With 3 or 8 practices, the current scheduler again wins no row clearly at 7 days after the quiz. At that delay it trails the best alternative by up to 18 points (3 practices) and 22 points (8 practices).
 
 ## What we take from this
 
 1. Do not claim the scheduler beats cramming or fixed spacing for a test on a set date.
-2. The next version should take the quiz date into account, for example by holding one review back for it. This is not built.
+2. The next version should take the quiz date into account. Holding one practice back for it helps in this simulation, but does not make the scheduler better than cramming or fixed spacing overall. The app does not do this yet.
 3. Only a trial with students can show whether any schedule helps them.
 
 **Limits:** each skill is scheduled alone, with exact review times and no dropout or session length limits. In the activation model, a wrong answer teaches as much as a right one. Rows where every score is near zero say little.
