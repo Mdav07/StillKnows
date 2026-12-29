@@ -26,7 +26,10 @@ LABEL = "SIMULATION: not student data"
 WINDOW = 14.0             # days available for practice; the quiz is at the end
 GAP = 5 / 1440            # shortest time between two practices of one skill
 HORIZONS = (1, 7, 28)     # test days, counted from the quiz
-POLICIES = ("cram", "even", "expanding", "scheduler")
+BASELINES = ("cram", "even", "expanding")
+# "reserve" is the scheduler told the quiz date: its last practice waits for quiz day.
+# That rule was fixed before its first run. It exists only here, not in the app.
+POLICIES = (*BASELINES, "scheduler", "reserve")
 SKILLS = 6
 
 
@@ -165,11 +168,14 @@ def run(policy: str, learner, draws: np.ndarray, params: Params = Params()):
     gets the same rows, so differences come from timing.
     """
     n = len(draws)
-    planned = None if policy == "scheduler" else fixed_times(policy, n)
+    adaptive = policy in ("scheduler", "reserve")
+    planned = None if adaptive else fixed_times(policy, n)
     state, t, times = None, 0.0, []
     for i, (u, z_conf, z_time) in enumerate(draws):
         if planned is not None:
             t = planned[i]
+        elif policy == "reserve" and i == n - 1:
+            t = max(t + GAP, WINDOW)
         elif state is not None:
             # Review when forecast recall hits 70%. A review due after the quiz
             # is pulled back to the quiz, so the practice count stays equal.
@@ -220,15 +226,23 @@ def simulate(scenario: Scenario, n_practices: int = 5, students: int = 500,
 def table(results: dict, horizon: int, anchor: str = "quiz") -> str:
     i = HORIZONS.index(horizon)
     lines = ["| Simulated learner | Cram | Even | Expanding | 70% scheduler | "
-             "Scheduler minus best other |", "|---|---|---|---|---|---|"]
+             "70% + quiz-day practice | Scheduler minus best baseline | "
+             "Quiz-day version minus best baseline | Quiz-day version minus scheduler |",
+             "|" + "---|" * 9]
+
+    def gap(a, b):
+        diff = a - b                            # paired by student
+        half = 1.96 * diff.std(ddof=1) / math.sqrt(len(diff))
+        return f"{100 * diff.mean():+.1f} (±{100 * half:.1f}"
+
     for name, result in results.items():
         scores = {k: result[anchor][k][:, i] for k in POLICIES}
-        best = max(POLICIES[:-1], key=lambda k: scores[k].mean())
-        diff = scores["scheduler"] - scores[best]   # paired by student
-        half = 1.96 * diff.std(ddof=1) / math.sqrt(len(diff))
+        best = max(BASELINES, key=lambda k: scores[k].mean())
         cells = " | ".join(f"{100 * scores[k].mean():.0f}" for k in POLICIES)
-        lines.append(f"| {name} | {cells} | {100 * diff.mean():+.1f} "
-                     f"(±{100 * half:.1f}, vs {best}) |")
+        lines.append(f"| {name} | {cells} | "
+                     f"{gap(scores['scheduler'], scores[best])}, vs {best}) | "
+                     f"{gap(scores['reserve'], scores[best])}, vs {best}) | "
+                     f"{gap(scores['reserve'], scores['scheduler'])}) |")
     return "\n".join(lines)
 
 
@@ -237,10 +251,12 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--students", type=int, default=500)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--practices", type=int, nargs="+", default=[5, 3, 8],
+                        help="practice counts to run; separate counts can run side by side")
     args = parser.parse_args(argv)
     print(f"{LABEL}. {args.students} simulated students, {SKILLS} skills each, "
           f"seed {args.seed}. Cells are % true recall.")
-    for n in (5, 3, 8):
+    for n in args.practices:
         results = {sc.name: simulate(sc, n, args.students, args.seed) for sc in SCENARIOS}
         for horizon in (HORIZONS if n == 5 else (7, 28)):
             print(f"\n## {n} practices, {horizon} days after the quiz\n")

@@ -202,7 +202,6 @@
      "any": [
       "keeps curving",
       "will curve",
-      "continue in a circle",
       "keeps going in a circle",
       "spiral",
       "spirals"
@@ -214,8 +213,8 @@
       "directly outward",
       "straight out from the center",
       "straight out from the centre",
-      "away from the center",
-      "away from the centre"
+      "straight outward",
+      "straight outwards"
      ],
      "misconception": "outward_or_curved_path"
     }
@@ -238,7 +237,7 @@
    {
     "id": "a",
     "text": "40 N forwards, in the direction of the push",
-    "misconception": "force_gives_speed"
+    "misconception": "applied_not_net"
    },
    {
     "id": "b",
@@ -320,12 +319,12 @@
    "wrong": [
     {
      "any": [
-      "less than 150",
       "less than the pull",
       "smaller than the pull",
-      "pull is greater than",
-      "pull is bigger than",
-      "rope pulls harder"
+      "rope pulls harder",
+      "is less than 150",
+      "must be less than 150",
+      "less than 150 n because"
      ],
      "misconception": "force_gives_speed"
     }
@@ -560,7 +559,7 @@
    {
     "id": "a",
     "text": "Stops immediately, because the forces balance",
-    "misconception": "no_forces_when_balanced"
+    "misconception": "force_gives_speed"
    },
    {
     "id": "b",
@@ -687,9 +686,9 @@
    "wrong": [
     {
      "any": [
-      "acceleration doubles",
       "acceleration will double",
-      "acceleration is doubled"
+      "acceleration is doubled",
+      "acceleration doubles because"
      ],
      "misconception": "only_force_matters"
     }
@@ -839,7 +838,9 @@
      "5ms",
      "5 meters per second",
      "5 metres per second",
-     "five"
+     "25 / 5 = 5",
+     "a = 5",
+     "acceleration is 5"
     ]
    ],
    "wrong": [
@@ -855,7 +856,8 @@
       "7 ms2",
       "7ms",
       "7 meters per second",
-      "7 metres per second"
+      "7 metres per second",
+      "35 / 5 = 7"
      ],
      "misconception": "applied_not_net"
     },
@@ -1039,10 +1041,10 @@
    "wrong": [
     {
      "any": [
-      "horse pulls harder",
-      "horse's force is bigger",
-      "horse's force is greater",
-      "horse's pull is greater than the cart's"
+      "horse's pull is greater than the cart's",
+      "horse pulls harder than the cart",
+      "horse's force is bigger than the cart's",
+      "horse's force is greater than the cart's"
      ],
      "misconception": "bigger_pushes_harder"
     },
@@ -1197,6 +1199,14 @@
   "keywords": {
    "required": [
     [
+     "zero",
+     "stationary",
+     "at rest",
+     "not moving",
+     "stopped",
+     "stops"
+    ],
+    [
      "9.8",
      "9.81",
      "10 m s",
@@ -1208,7 +1218,9 @@
      "of gravity",
      "acceleration of g",
      "acceleration is still g",
-     "accelerates at g"
+     "accelerates at g",
+     "g down",
+     "g downwards"
     ],
     [
      "down",
@@ -1310,7 +1322,6 @@
      "any": [
       "hammer lands first",
       "hammer will land first",
-      "hammer falls faster",
       "hammer hits first",
       "hammer will hit first"
      ],
@@ -1754,7 +1765,10 @@
       "friction is 50",
       "friction = 50",
       "50 n of friction",
-      "50n of friction"
+      "50n of friction",
+      "50 n opposite",
+      "50 n against",
+      "50 n backwards"
      ],
      "misconception": "static_friction_is_max"
     }
@@ -1903,8 +1917,7 @@
   "answer": "Friction from the road on the driven tyres acts forwards. The engine turns the wheels so the tyres push back on the road, and the road pushes the car forwards.",
   "rubric": [
    "Friction",
-   "Exerted by the road",
-   "Directed forwards"
+   "Exerted by the road"
   ],
   "keywords": {
    "required": [
@@ -1916,10 +1929,6 @@
      "roads",
      "ground",
      "pavement"
-    ],
-    [
-     "forward",
-     "forwards"
     ]
    ],
    "wrong": [
@@ -1927,7 +1936,8 @@
      "any": [
       "engine pushes the car",
       "force of the engine pushes",
-      "engine force pushes"
+      "engine force pushes",
+      "engine force that pushes"
      ],
      "misconception": "self_force"
     },
@@ -1938,7 +1948,7 @@
       "friction pushes it backward",
       "it acts backwards",
       "but acts backwards",
-      "engine force that pushes"
+      "friction acts backwards"
      ],
      "misconception": "friction_opposes_motion"
     }
@@ -2024,10 +2034,9 @@
    "wrong": [
     {
      "any": [
-      "32 m",
-      "32m",
-      "32 meters",
-      "32 metres"
+      "distance is 32",
+      "travels 32",
+      "8 x 4 = 32 m"
      ],
      "misconception": "value_vs_rate"
     }
@@ -2050,7 +2059,7 @@
    {
     "id": "a",
     "text": "Moving west and speeding up",
-    "misconception": null
+    "misconception": "negative_means_slowing"
    },
    {
     "id": "b",
@@ -2199,27 +2208,37 @@
      "head back"
     ],
     [
-     "zero",
-     "0",
-     "0m",
      "back where",
      "starting point",
      "where it started",
      "starting position",
      "start position",
      "ends where",
-     "ends up where"
+     "ends up where",
+     "displacement is zero",
+     "displacement of zero",
+     "displacement zero",
+     "zero displacement",
+     "no displacement",
+     "no overall displacement",
+     "net displacement is zero",
+     "areas cancel"
     ]
    ],
    "wrong": [
     {
      "any": [
       "slows down the whole",
-      "slowing the whole",
+      "slowing the whole"
+     ],
+     "misconception": "negative_means_slowing"
+    },
+    {
+     "any": [
       "displacement is 36",
       "36 m displacement"
      ],
-     "misconception": "negative_means_slowing"
+     "misconception": "value_vs_rate"
     }
    ]
   },

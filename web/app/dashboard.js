@@ -54,7 +54,7 @@ function calibrationSection(rows) {
   ];
   if (!bins.length) return h("section", { class: "card" }, head, h("p", {}, "Not enough answers yet."));
 
-  const W = 420, H = 320, left = 46, right = 14, top = 12, bottom = 40;
+  const W = 420, H = 320, left = 60, right = 14, top = 12, bottom = 40;
   const x = (v) => left + v * (W - left - right);
   const y = (v) => H - bottom - v * (H - top - bottom);
   const tooltip = h("div", { class: "tooltip", hidden: true });

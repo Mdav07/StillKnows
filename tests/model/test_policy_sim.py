@@ -63,4 +63,12 @@ def test_results_are_repeatable_and_labelled():
         assert np.array_equal(a["quiz"][policy], b["quiz"][policy])
         assert ((a["quiz"][policy] >= 0) & (a["quiz"][policy] <= 1)).all()
     assert "SIMULATION" in sim.LABEL
-    assert "Scheduler minus best other" in sim.table({scenario.name: a}, 7)
+    assert "Scheduler minus best baseline" in sim.table({scenario.name: a}, 7)
+
+
+def test_reserve_is_the_scheduler_with_its_last_practice_on_quiz_day():
+    make = sim.SCENARIOS[1].make
+    plain, _ = sim.run("scheduler", make(sim.Traits()), draws())
+    held, _ = sim.run("reserve", make(sim.Traits()), draws())
+    assert held[:-1] == plain[:-1]
+    assert plain[-1] < sim.WINDOW == held[-1]
