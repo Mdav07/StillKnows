@@ -258,12 +258,34 @@ main:has(.brain-layout) { max-width: 94rem; }
 .steps h3 { margin: .75rem 0 .5rem; font-family: var(--display); font-size: 1.375rem; letter-spacing: -.005em; }
 .footnote { max-width: 42rem; margin: 2.5rem 0 0; }
 
+/* the app in three screens: steps scroll, the picture stays */
+.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; align-items: start; }
+.tour-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.tour-steps li { counter-increment: step; min-height: 70vh; border-top: 1px solid var(--control); padding-top: 1.25rem; }
+.tour-steps li:last-child { min-height: 50vh; }
+.tour-steps li::before { content: counter(step); font-family: var(--display); font-weight: 300; font-size: 2.5rem; line-height: 1; color: var(--series); }
+.tour-steps h3 { margin: .75rem 0 .5rem; font-family: var(--display); font-size: 1.75rem; letter-spacing: -.01em; }
+.tour-steps p { color: var(--muted); font-size: 1.1875rem; margin: 0; }
+.tour-figure { position: sticky; top: 14vh; display: grid; border: 1px solid var(--control); background: var(--page); }
+.tour-figure img { grid-area: 1 / 1; width: 100%; height: auto; display: block; opacity: 0; transition: opacity .25s; }
+.tour-figure img.on { opacity: 1; }
+.tour-inline { display: none; width: 100%; height: auto; margin-top: 1.25rem; border: 1px solid var(--control); }
+.finale { margin-top: 5rem; min-height: 100svh; }
+.finale h2 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: .95; letter-spacing: -.025em; margin-bottom: 1.5rem; }
+.finale .lead { margin: 0 0 .75rem; }
+.finale .link-button { margin-top: .5rem; min-height: 2.75rem; }
+.closing { padding-top: 1rem; }
+
 @media (max-width: 64rem) {
   .brain-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .brain-column { position: static; height: 24rem; min-height: 0; }
 }
 @media (max-width: 58rem) {
   .trio { grid-template-columns: 1fr; gap: 2rem; max-width: 34rem; }
+  .tour { grid-template-columns: minmax(0, 1fr); }
+  .tour-figure { display: none; }
+  .tour-inline { display: block; }
+  .tour-steps li, .tour-steps li:last-child { min-height: 0; padding-bottom: 3rem; }
 }
 @media (max-aspect-ratio: 21/20) {
   .hero { align-items: flex-end; }
@@ -280,7 +302,7 @@ main:has(.brain-layout) { max-width: 94rem; }
   .tiles.summary { grid-template-columns: 1fr 1fr; }
   .scale { grid-template-columns: 1fr; }
   .scale label { margin: -1px 0 0; flex-direction: row; justify-content: flex-start; text-align: left; padding: .5rem .75rem; }
-  .hero .actions button, .demo-button { width: 100%; }
+  .hero .actions button { width: 100%; }
   .idea { grid-template-columns: 1fr auto; }
   .idea-when { grid-column: 1; grid-row: 2; }
   .forecast thead { position: absolute; clip-path: inset(50%); }

@@ -42,7 +42,7 @@ sh run_demo.sh
 
 Open http://127.0.0.1:8000/. Add a port if 8000 is taken (`-Port 8001`, or `sh run_demo.sh 8001`). We tested both scripts on Windows 11 (`run_demo.sh` in Git Bash), and `run_demo.sh` on macOS with Python 3.14. Neither was tested on Linux.
 
-**Demo mode** (both scripts turn it on) adds buttons that move a simulated clock forward and a clearly labelled sample student ("load a sample forecast"), so you can see reviews and checks without waiting days.
+**Demo mode** (both scripts turn it on) adds buttons that move a simulated clock forward and a clearly labelled sample student ("View the simulation" at the end of the opening page, which opens a finished session so you do not have to answer the questions yourself), so you can see reviews and checks without waiting days.
 
 By hand, without demo mode:
 
