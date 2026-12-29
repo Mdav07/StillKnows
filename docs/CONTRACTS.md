@@ -1,0 +1,49 @@
+# Contracts
+
+Python 3.11. Run with `.venv/Scripts/python`. Shared types: `stillknows/contracts.py`.
+
+## Content (`content/`, JSON)
+- `processes.json`: `[{id, name, regions:[region_id], evidence:[{note, url, strength:"strong"|"mixed"|"contested"}]}]` (10+ processes)
+- `skills.json`: `[{id, name, processes:[process_id]}]`
+- `misconceptions.json`: `[{id, name, confrontation}]`
+- `questions.json`: `[{id, skill_id, kind:"mc"|"written", prompt, choices:[{id,text,misconception:id|null}] (mc), answer: choice id (mc) | model answer (written), rubric:[str] (written), keywords:{required:[[synonyms]], wrong:[{any:[str], misconception:id}]} (written), explanation, hints:[str,str], holdout:bool, difficulty:1..3}]`
+  `holdout` questions are never used in practice; only in 7 and 28 day checks.
+
+## Region ids
+ENIGMA Toolbox labels. Cortex (68, Desikan-Killiany): `L_bankssts` ... `R_insula`. Subcortex (14): `Laccumb, Lamyg, Lcaud, Lhippo, Lpal, Lput, Lthal` and `R...`.
+
+## `stillknows.model` (pure functions, no I/O)
+- `Params` dataclass with defaults; `gamma: float = 0.0` (brain nudge off by default)
+- `update(state: SkillState | None, attempt: Attempt, params=Params()) -> SkillState`
+- `recall(state, t_days) -> float`            # 2 ** (-delta / half_life)
+- `brain_half_life(state, states: dict[str, SkillState], K, skill_ids: list[str], t_days, params) -> float`
+  `log2 h_i' = log2 h_i + gamma * sum_{j != i} K[i][j] * e_j`, e_j = decayed recent practice on j
+- `next_review_t(state, params, target=TARGET_RECALL, half_life=None) -> float`
+
+## `stillknows.brain`
+- `load_connectome(n_regions=82) -> (W: np.ndarray, region_ids: list[str])`  (68 also supported)
+- `relatedness(skill_ids, skill_processes: dict, process_regions: dict, W, region_ids, alpha=..., beta=...) -> np.ndarray` (diag 0, values in 0..1)
+- `scramble(W, rng, lengths: np.ndarray | None = None) -> np.ndarray` (degree preserving; with lengths, also similar link lengths)
+- CLI `python -m stillknows.brain.build` writes `data/brain/relatedness.json` = `{skill_ids:[...], matrix:[[...]], meta:{...}}` from `content/`.
+
+## Brain viewer (`web/brain/viewer.js`, served at `/brain/`)
+`export async function createBrainViewer(container, {assetsBase="/brain/assets/"}={})` returns
+`{ highlight(items /* [{region_id,label,evidence_url,strength}] */), dispose() }`.
+three.js via ES module import (vendored or pinned CDN with import inside viewer.js; no import map needed by the page). Regions not in the assets are ignored.
+
+## HTTP API (`stillknows.server`, app object `stillknows.server.app:app`)
+Auth: `Authorization: Bearer <token>`. JSON. Errors: `{detail: str}`.
+- `POST /api/students {age_13_or_over: true}` -> `{student_id, token}` (400 if false)
+- `DELETE /api/students/me` -> `{deleted: true}`
+- `GET /api/next` -> `{done:false, mode:"practice"|"check7"|"check28", question:{id,skill_id,skill_name,kind,prompt,choices:[{id,text}]}}` or `{done:true, next_due_days: float|null}`
+- `POST /api/attempts {question_id, answer, confidence, jol, response_s}` -> `{correct: float, explanation: str|null, misconception: {id,name,confrontation}|null, can_hint: bool, next_review_days: float, half_life_days: float, grader: "choice"|"keywords"|"llm"}`
+  In check modes: `explanation`, `misconception` are null and `can_hint` is false (all help off).
+- `POST /api/hint {question_id}` -> `{hint, remaining}`; 409 before an attempt or during a check. After a wrong practice answer the same question may be retried once; the retry is `assisted`.
+- `GET /api/dashboard` -> `{skills:[{id,name,half_life_days,recall_now,recall_7,recall_28,next_review_days}], calibration:[{said_low,said_high,said_mean,right_rate,n}], brain:[{region_id,label,process,evidence_url,strength}], brain_in_forecast: bool}`
+  Unpractised skills are omitted. `brain` lists regions for the skills practised.
+- `GET /api/config` -> `{demo: bool}`; when env `STILLKNOWS_DEMO=1`, `POST /api/demo/advance {days}` shifts the clock.
+- Static: `web/app/` at `/`, `web/brain/` at `/brain/`.
+Database path: env `STILLKNOWS_DB` (default `stillknows.db`). Gamma: env `STILLKNOWS_GAMMA` (default 0).
+
+## Rules
+Edit only your task's folders. Never report a result you did not run. Label simulated data as simulated. Keep licences and attributions. Do not commit or push.
