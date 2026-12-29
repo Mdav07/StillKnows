@@ -6,10 +6,10 @@ const CAPTION = "Average brain from many people’s scans. This is not your brai
 const NO_SHELL = "Cerebellum and brainstem fibres are shown without an outline.";
 
 const TRACT_COLOURS = {
-  association: [0.90, 0.76, 0.56],
-  commissural: [0.66, 0.52, 0.84],
-  projection: [0.86, 0.47, 0.54],
-  cerebellum: [0.84, 0.62, 0.50],
+  association: [0.20, 0.50, 0.95],
+  commissural: [0.50, 0.36, 0.95],
+  projection: [0.14, 0.72, 0.80],
+  cerebellum: [0.36, 0.44, 0.88],
 };
 const STRENGTH = { strong: 1.0, mixed: 0.8, contested: 0.62 };
 
@@ -47,7 +47,7 @@ varying vec3 vN;
 varying vec3 vV;
 void main() {
   float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), power);
-  gl_FragColor = vec4(tint + vec3(0.18) * f, base + rim * f);
+  gl_FragColor = vec4(tint + vec3(0.10) * f, base + rim * f);
 }`;
 
 function glass(tint, base, rim, power, extra = {}) {
@@ -151,11 +151,11 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // colours are written as displayed
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(new THREE.Color().setRGB(0.11, 0.072, 0.087));
+  renderer.setClearColor(new THREE.Color().setRGB(0.020, 0.035, 0.070));
   renderer.autoClear = false;
 
   const root = el("div", "position:relative;width:100%;height:100%;min-height:240px;overflow:hidden;" +
-    "background:#1c1216;color:#f3ece8;font:13px/1.35 system-ui,sans-serif;");
+    "background:#050912;color:#eef2ff;font:13px/1.35 system-ui,sans-serif;");
   const canvas = renderer.domElement;
   canvas.style.cssText = "display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;";
   canvas.tabIndex = 0;
@@ -165,11 +165,11 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   const labelLayer = el("div", "position:absolute;inset:0;pointer-events:none;");
   labelLayer.setAttribute("data-brain-labels", ""); // lets a page hide the labels with CSS
   const notice = el("div", "position:absolute;left:0;right:0;bottom:0;padding:8px 12px;" +
-    "background:rgba(10,6,8,0.82);pointer-events:auto;");
+    "background:rgba(3,6,14,0.82);pointer-events:auto;");
   notice.setAttribute("data-brain-notice", "");
   notice.append(el("strong", "display:block;font-size:13px;", CAPTION));
-  const small = el("span", "font-size:11px;color:#cbbfba;", `${NO_SHELL} Arrows rotate, +/− zoom, 0 resets. `);
-  const credit = el("a", "color:#cbbfba;", "Data: HCP1065 (CC BY-SA 4.0), ENIGMA Toolbox");
+  const small = el("span", "font-size:11px;color:#a9b3cc;", `${NO_SHELL} Arrows rotate, +/− zoom, 0 resets. `);
+  const credit = el("a", "color:#a9b3cc;", "Data: HCP1065 (CC BY-SA 4.0), ENIGMA Toolbox");
   credit.href = base + "ATTRIBUTION.txt";
   credit.target = "_blank";
   credit.rel = "noopener";
@@ -188,16 +188,16 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   litScene.add(lit);
 
   const fibreMaterial = new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 0.2 } },
+    uniforms: { opacity: { value: 0.085 } },
     vertexShader: FIBRE_VERT, fragmentShader: FIBRE_FRAG,
-    transparent: true, depthWrite: false,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   const fibres = new THREE.LineSegments(fibreGeometry(manifest, fibreBuf), fibreMaterial);
   fibres.renderOrder = 1;
   brain.add(fibres);
 
-  const cortexMaterial = glass([0.90, 0.66, 0.62], 0.018, 0.30, 2.6);
-  const deepMaterial = glass([0.86, 0.68, 0.74], 0.0, 0.12, 2.0);
+  const cortexMaterial = glass([0.36, 0.58, 0.98], 0.012, 0.26, 2.6);
+  const deepMaterial = glass([0.52, 0.52, 0.95], 0.0, 0.10, 2.0);
   const meshes = manifest.meshes.map((m) => {
     const positions = positionsOf(surfBuf, m.positions, manifest.scale);
     const indices = view(Uint16Array, surfBuf, m.indices);
@@ -354,7 +354,7 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
 
   function labelNode(entries) {
     const node = el("div", "position:absolute;left:0;top:0;max-width:240px;padding:2px 7px;border-radius:5px;" +
-      "background:rgba(14,9,12,0.72);pointer-events:auto;white-space:nowrap;text-shadow:0 1px 2px #000;");
+      "background:rgba(5,9,20,0.8);pointer-events:auto;white-space:nowrap;text-shadow:0 1px 2px #000;");
     entries.forEach((entry, i) => {
       const href = webLink(entry.evidence_url);
       const text = i === 0 ? String(entry.label || entry.region_id) : `[${i + 1}]`;
@@ -388,14 +388,14 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     }
     for (const [i, entries] of byRegion) {
       const weight = Math.max(...entries.map((e) => STRENGTH[e.strength] || STRENGTH.contested));
-      const mesh = new THREE.Mesh(regionGeometry(i), glass([0.36, 0.66, 0.96], 0.5 * weight, 0.45 * weight, 1.4,
+      const mesh = new THREE.Mesh(regionGeometry(i), glass([1.0, 0.66, 0.26], 0.36 * weight, 0.4 * weight, 1.6,
         { depthWrite: true }));
       lit.add(mesh);
       const node = labelNode(entries);
       labelLayer.append(node);
       labels.push({ node, anchor: new THREE.Vector3(...manifest.regions[i].anchor) });
     }
-    fibreMaterial.uniforms.opacity.value = byRegion.size ? 0.17 : 0.2;
+    fibreMaterial.uniforms.opacity.value = byRegion.size ? 0.06 : 0.085;
     redraw();
   }
 

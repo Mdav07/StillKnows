@@ -22,6 +22,7 @@ from .content import Content, ContentError, load_content, load_relatedness
 from .grading import Grade, grade
 from .selection import select, shuffled_choices
 from .settings import Settings
+from .whatif import router as whatif_router
 
 # The Windows registry can map .js to text/plain, which breaks ES module imports.
 mimetypes.add_type("text/javascript", ".js")
@@ -353,6 +354,8 @@ def create_app(settings: Settings | None = None, *, clock: Callable[[], float] =
     @app.get("/api/simulation/maya_dev")
     def simulation_maya_dev():
         return maya_dev_payload()
+
+    app.include_router(whatif_router)
 
     @app.get("/api/config")
     def config():

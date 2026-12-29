@@ -60,5 +60,6 @@ export const api = {
   dashboard: () => call("GET", "/api/dashboard"),
   config: () => call("GET", "/api/config"),
   simulation: () => call("GET", "/api/simulation/maya_dev"),
+  whatif: (days, perDay) => call("GET", `/api/simulation/whatif?days=${days.join(",")}&per_day=${perDay}`),
   advance: (days) => call("POST", "/api/demo/advance", { days }),
 };

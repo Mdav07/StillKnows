@@ -2,7 +2,9 @@
 import { api, getToken, setToken, clearToken, setUnauthorizedHandler, isSample, markSample } from "/api.js";
 import { landing } from "/landing.js";
 import { howPage } from "/how.js";
+import { whatifPage } from "/whatif.js";
 import { h, announce } from "/dom.js";
+import { stage } from "/cinema.js";
 import { renderPractice } from "/practice.js";
 import { renderDashboard } from "/dashboard.js";
 
@@ -23,6 +25,9 @@ function newView() {
     try { fn(); } catch (err) { console.warn(err); }
   }
   const id = ++generation;
+  // Pages sit over a quiet backdrop; the landing page takes it over while shown.
+  document.body.dataset.page = "app";
+  stage.set({ mode: "ambient", fade: 0.35, memory: [1, 1] });
   const view = {
     current: () => id === generation,
     onLeave: (fn) => cleanups.push(fn),
@@ -47,6 +52,7 @@ function chrome(signedIn) {
 function ageGate(message) {
   const view = newView();
   chrome(false);
+  document.body.dataset.page = "landing";
   view.show(...[landing(view, {
     demo,
     message,
@@ -75,12 +81,12 @@ function ageGate(message) {
 }
 
 async function route() {
-  if (location.hash === "#how") {
+  if (location.hash === "#how" || location.hash === "#whatif") {
     const view = newView();
     chrome(Boolean(getToken()));
     for (const link of nav.querySelectorAll("a")) link.removeAttribute("aria-current");
     main.removeAttribute("aria-busy");
-    view.show(...howPage());
+    view.show(...(location.hash === "#how" ? howPage() : whatifPage(view)));
     window.scrollTo(0, 0);
     return;
   }

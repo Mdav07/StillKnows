@@ -35,11 +35,11 @@ StillKnows is a prototype tutor for force and motion, a topic whose misconceptio
 1. **Answer alone.** No hints until you have tried. You also say how sure you are. "I don't know yet" is a valid answer.
 2. **Name the wrong idea.** A wrong answer is matched to a likely misconception (for example, "moving things carry a force that keeps them going") and answered directly. Hints come one at a time and become fewer as you succeed.
 3. **Forecast.** Each skill gets a memory half-life: the days until your chance of recalling it falls to 50%. It uses correctness, confidence, response time and time since practice.
-4. **Schedule.** The next review is set for when forecast recall reaches about 70%.
+4. **Schedule.** The next review is set for when forecast recall reaches about 70%. It does not yet take a quiz date into account.
 5. **Check with help off.** At 7 and 28 days you get held-back questions, with no hints and no explanations.
 6. **Reveal.** You see your forecast, how sure you felt against how often you were right, what is tripping you up, and a 3D average human brain showing networks linked to the thinking your questions use. It is not your brain, and the screen says so.
 
-The first screen shows the Maya and Dev idea as a labelled **simulation**: five correct answers in one evening give a 4% forecast of recall a week later; five correct answers spread over two weeks give 82%. Those numbers come from our model with hand-set settings. They are not student results.
+The first screen shows the Maya and Dev idea as a labelled **simulation**: five correct answers in one evening give a 4% forecast of recall a week later; five correct answers spread over two weeks give 82%. Those numbers come from our model with hand-set settings, comparing two schedules we picked by hand. They are not student results, and not a test of our scheduler (that is below, and it is less flattering).
 
 ## How we built it
 
@@ -64,11 +64,22 @@ With settings fixed before scoring, real wiring beat all 800 scrambles of both k
 
 **Check 2: can our skill tags even feel the wiring?** At first, no. Scores for how related two skills are came out almost identical with real and scrambled wiring (correlation about 0.999), because skills shared so many brain regions that the wiring hardly mattered. Any "brain-powered" gain would have been an illusion. We changed the definition to compare only the regions two skills do **not** share; the correlation with scrambled wiring fell to 0.05 (same links per region) and 0.60 (similar lengths too). We made this change using brain structure alone, before any learning data.
 
+## Stress-testing the scheduler: it mostly loses on a quiz date
+
+We simulated 500 students, 6 skills each, with the same five practices per skill under four schedules over 14 days: cramming on day 14, evenly spaced, expanding gaps, and our 70% rule. Most simulated learners deliberately forget or learn differently from our model. **This is simulation only, not evidence about students.**
+
+- **One day after the quiz,** our scheduler trailed the best alternative in all 8 learner types, by 22 to 65 points.
+- **Seven days after,** cramming scored higher in 6 of 8 and tied in one. The better fixed schedule beat ours in 6 of 8.
+- **28 days after,** it came out ahead only for the two power-law learners, by about 1 point or less, which is too small to matter.
+
+The likely reason: the rule ignores the quiz date, and typically uses up its practices in the first three days while the other schedules are still practising on day 14. Timed from each schedule's own last practice it does better, though not for every learner. Our next step is to hold one practice back for quiz day. **That is not built.** Full tables: [docs/EVALUATION.md](https://github.com/rajarshi51382/StillKnows/blob/master/docs/EVALUATION.md).
+
 ## Challenges
 
 - **Our own idea failed its first structural check** (above). We reported it and changed the method, which also made the relatedness values much smaller.
 - **Numbers that did not reproduce.** Our early proposal reported 0.437 and 0.196 for the wiring check. A fresh implementation with settings fixed in advance got 0.340 and 0.178. A different setting, found after seeing results, reproduces the old figures. We report the new ones.
-- **Grading written physics answers without sending them anywhere.** Keyword matching is private and works offline but can miss things, and the app says so.
+- **Our scheduler lost our own simulation** on quiz-date tests (above).
+- **Grading written physics answers without sending them anywhere.** Keyword matching is private and works offline but can miss things. On 120 held-out test answers written by AI agents (not students), it agreed with the intended grade on 91.7%, up from 86.7%.
 - **Not overclaiming.** A simulation is not a study. Passing software tests is not learning.
 
 ## What we are proud of
@@ -91,6 +102,6 @@ No student has used StillKnows in a study, and we have no evidence yet that it i
 | B. Brain | Does our memory map match brain activity on exam questions? (exploratory) | Drop the map if it does no better than without wiring, or than 95% of scrambles | **Not run** |
 | C. Students | After 28 days, help off, can students solve new problems better than with fixed spacing? | Randomized trial, 188 enrolled so 75 per group finish | **Not run** |
 
-Before any student trial: physics teacher review of the content, ethics approval and parental consent, and a 40-student pilot. If the wiring loses Gate A, it comes out, and we publish that.
+First, though, we need to fix the scheduler: reserve a practice for quiz day and rerun the simulation. Before any student trial: physics teacher review of the content, ethics approval and parental consent, and a 40-student pilot. If the wiring loses Gate A, it comes out, and we publish that.
 
 *Data: ENIGMA Toolbox (BSD-3). HCP1065 atlas, Yeh 2022 (CC BY-SA 4.0). Data were provided in part by the Human Connectome Project, WU-Minn Consortium.*

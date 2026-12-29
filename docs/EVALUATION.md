@@ -59,7 +59,7 @@ At 28 days the lead is weaker: the scheduler is clearly ahead only for the two p
 
 ## Other practice counts
 
-With 3 or 8 practices, the scheduler again wins no row clearly at 7 days after the quiz. It still loses to the best alternative by up to 18 points (3 practices) and 22 points (8 practices).
+With 3 or 8 practices, the scheduler again wins no row clearly at 7 days after the quiz. At that delay it trails the best alternative by up to 18 points (3 practices) and 22 points (8 practices).
 
 ## What we take from this
 

@@ -27,7 +27,9 @@ export function howPage() {
       h("p", {}, "With the settings fixed before scoring, the real wiring beat all 800 scrambles of both kinds. Two cautions:"),
       list(
         "The result depends on how strictly link lengths are matched. With a stricter setting tried afterwards, 78 of 800 scrambles on 68 regions scored at least as high as the real wiring.",
-        "These scores differ from those in our proposal (0.437 and 0.196). A different setting, tried after seeing results, reproduces them.")),
+        "These scores differ from those in our proposal (0.437 and 0.196). A different setting, tried after seeing results, reproduces them."),
+      h("h3", {}, "A scheduler stress test"),
+      h("p", {}, "We simulated students who share a quiz date. The current review scheduler mostly did not beat cramming or fixed spacing when tested after the quiz, because it ignores the quiz date. This is simulation only, and the scheduler has not yet been changed.")),
     h("section", { class: "card" },
       h("h2", {}, "Not tested"),
       list(
