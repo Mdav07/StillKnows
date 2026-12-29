@@ -275,6 +275,8 @@ main:has(.brain-layout) { max-width: 94rem; }
 .finale .lead { margin: 0 0 .75rem; }
 .finale .link-button { margin-top: .5rem; min-height: 2.75rem; }
 .closing { padding-top: 1rem; }
+/* hosted copy (no server): only the recorded sample works */
+body[data-hosted] a[href="#practice"], body[data-hosted] a[href="#whatif"] { display: none; }
 
 @media (max-width: 64rem) {
   .brain-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }

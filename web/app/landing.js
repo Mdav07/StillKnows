@@ -145,12 +145,13 @@ function tour() {
   };
 }
 
-export function landing(view, { demo, message, start, sample }) {
+export function landing(view, { demo, hosted, message, start, sample }) {
   const error = h("p", { class: "error", role: "alert" });
   const progress = h("p", { class: "small muted", role: "status" });
   const watchButton = demo ? h("button", { type: "button", class: "primary" }, "View the simulation") : null;
   const tryButton = h("button", { type: "button", class: demo ? null : "primary" }, demo ? "Try the demo" : "Start");
   const no = h("button", { type: "button", class: "link-button" }, "I am under 13");
+  const repo = "https://github.com/rajarshi51382/StillKnows#run-it";
   const buttons = [watchButton, tryButton, no].filter(Boolean);
 
   async function run(task) {
@@ -172,8 +173,9 @@ export function landing(view, { demo, message, start, sample }) {
     h("div", { class: "hero-copy" },
       h("h2", {}, "See it for yourself"),
       watchButton ? h("p", { class: "lead" }, "The simulation opens a sample student who has already answered 16 questions, so there is nothing to fill in. It is labelled as sample data.") : null,
-      h("p", { class: "lead" }, demo ? "Or try it yourself: answer a few questions and get your own next steps." : "Answer a few questions and get your own next steps."),
-      h("div", { class: "actions" }, watchButton, tryButton),
+      h("p", { class: "lead" }, hosted ? "This hosted copy shows the sample only. To answer questions yourself, run the app on your own computer."
+        : demo ? "Or try it yourself: answer a few questions and get your own next steps." : "Answer a few questions and get your own next steps."),
+      h("div", { class: "actions" }, watchButton, hosted ? h("a", { class: "button", href: repo }, "Run it yourself (GitHub)") : tryButton),
       progress,
       error,
       h("p", { class: "muted small" }, "StillKnows is for ages 13 and up. Choosing either button says you are 13 or older. You get a random ID, not an account, and can delete your data at any time."),

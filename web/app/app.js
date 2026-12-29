@@ -55,6 +55,7 @@ function ageGate(message) {
   document.body.dataset.page = "landing";
   view.show(...[landing(view, {
     demo,
+    hosted,
     message,
     async start() {
       const { token } = await api.createStudent();
@@ -65,6 +66,12 @@ function ageGate(message) {
       else location.hash = "#practice";
     },
     async sample(progress) {
+      if (hosted) { // the hosted copy has no server: open the recorded sample
+        setToken("hosted-sample");
+        markSample();
+        location.hash = "#forecast";
+        return;
+      }
       const { loadSample } = await import("/demo.js");
       const { token } = await api.createStudent();
       if (!view.current()) return;
@@ -171,6 +178,8 @@ window.addEventListener("hashchange", route);
 // Focus main without changing the hash, which is used for routing.
 document.querySelector(".skip").addEventListener("click", (event) => { event.preventDefault(); main.focus(); });
 
-try { demo = (await api.config()).demo === true; } catch { demo = false; }
-if (demo) setUpDemoBar();
+let hosted = false;
+try { const config = await api.config(); demo = config.demo === true; hosted = config.hosted === true; } catch { demo = false; }
+if (hosted) document.body.dataset.hosted = "1";
+if (demo && !hosted) setUpDemoBar();
 route();
