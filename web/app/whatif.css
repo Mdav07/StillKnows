@@ -1,5 +1,5 @@
 /* What-if explorer. Colours come from styles.css, with fallbacks. */
-.day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; max-width: 24rem; }
+.day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; max-width: 24rem; }
 .day-grid button { padding-inline: 0; min-height: 2.75rem; font-variant-numeric: tabular-nums; }
 .day-grid button[aria-pressed="true"] { background: var(--accent, #1b64be); border-color: var(--accent, #1b64be); color: var(--on-accent, #fff); }
 .tiles.three { grid-template-columns: repeat(3, 1fr); }
@@ -10,3 +10,5 @@
 @media (max-width: 34rem) {
   .tiles.three { grid-template-columns: 1fr; }
 }
+
+.day-grid button { border-radius: 0; margin: -1px 0 0 -1px; }

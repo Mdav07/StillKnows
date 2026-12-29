@@ -27,7 +27,7 @@ function newView() {
   const id = ++generation;
   // Pages sit over a quiet backdrop; the landing page takes it over while shown.
   document.body.dataset.page = "app";
-  stage.set({ mode: "ambient", fade: 0.35, memory: [1, 1] });
+  stage.set({ mode: "ambient", fade: 0, memory: [1, 1] });
   const view = {
     current: () => id === generation,
     onLeave: (fn) => cleanups.push(fn),

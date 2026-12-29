@@ -99,7 +99,7 @@ function direct(hero, story) {
     } else if (story.inView()) {
       stage.set({ mode: "compare", fade: 1, memory: story.update() });
     } else {
-      stage.set({ mode: "ambient", fade: 0.35, memory: [1, 1] });
+      stage.set({ mode: "ambient", fade: 0.16, memory: [1, 1] });
     }
   }
   const request = () => { if (!queued) queued = requestAnimationFrame(frame); };
@@ -138,7 +138,7 @@ export function landing(view, { demo, message, start, sample }) {
   const hero = h("section", { class: "hero" },
     h("div", { class: "hero-copy" },
       h("h1", { tabindex: "-1" }, "Same score today. ", h("em", {}, "Different memory"), " next week."),
-      h("p", { class: "lead" }, "A right answer can hide fragile learning. StillKnows tutors force and motion, forecasts what you will still know next month, and suggests when to practise again."),
+      h("p", { class: "lead" }, "A right answer today can be gone next week. StillKnows shows which ideas in force and motion you are likely to lose, then tells you what to practise, when, and why."),
       h("div", { class: "actions" }, yes, no),
       h("p", { class: "muted small" }, "You get a random ID, not an account. You can delete your data at any time."),
       error,
@@ -154,7 +154,7 @@ export function landing(view, { demo, message, start, sample }) {
 
   no.addEventListener("click", () => {
     leave();
-    stage.set({ mode: "ambient", fade: 0.35, memory: [1, 1] });
+    stage.set({ mode: "ambient", fade: 0.16, memory: [1, 1] });
     view.show(h("section", { class: "card gate" },
       h("h1", { tabindex: "-1" }, "Not yet, sorry"),
       h("p", {}, "StillKnows is for people aged 13 and up. Nothing was saved.")));
@@ -177,9 +177,9 @@ export function landing(view, { demo, message, start, sample }) {
       h("h2", { class: "chapter-title" }, "How a session works"),
       h("ol", { class: "trio steps" },
         step("Answer alone", "Say how sure you are and whether you will know it next week. Hints open only after you try."),
-        step("See the forecast", "For each idea: the chance you still recall it in 7 and 28 days, and when to review."),
+        step("Get your next steps", "For each idea: what to do, when, and the reason. You also see the chance you still recall it in 7 and 28 days."),
         step("Check without help", "At 7 and 28 days, new questions with hints and explanations off. Those are the scores that count.")),
-      h("p", { class: "small muted footnote" }, "A 3D view of an average brain shows the networks your questions draw on. It is not your brain, and it stays out of the forecast unless brain wiring proves it predicts better than scrambled wiring."),
+      h("p", { class: "small muted footnote" }, "The brain you see is an average one, lit by your forecast: brighter means more likely to be remembered. It is not your brain, and brain wiring stays out of the forecast unless it proves it predicts better than scrambled wiring."),
       h("p", { class: "footnote" }, h("a", { href: "#how" }, "How we know: what is and is not tested"))),
   ];
 }

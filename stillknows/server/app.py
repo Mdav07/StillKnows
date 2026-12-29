@@ -18,6 +18,7 @@ from stillknows import model
 from stillknows.contracts import Attempt
 
 from . import db as store
+from . import insights
 from .content import Content, ContentError, load_content, load_relatedness
 from .grading import Grade, grade
 from .selection import select, shuffled_choices
@@ -336,10 +337,18 @@ def create_app(settings: Settings | None = None, *, clock: Callable[[], float] =
                 if key not in seen:
                     seen.add(key)
                     brain.append(item)
+        open_mix_ups = [] if check_open else unresolved_misconceptions(content, attempts)
+        mix_up_for = {m["skill_name"]: m["name"] for m in reversed(open_mix_ups)}
+        for row in skills:
+            row["action"] = insights.skill_action(
+                row, [a for a in attempts if a["skill_id"] == row["id"]],
+                mix_up_for.get(row["name"]))
         return {
             "skills": skills,
+            "next_steps": insights.next_steps(skills),
+            "confidence": insights.confidence_note(attempts),
             "calibration": calibration(attempts),
-            "misconceptions": [] if check_open else unresolved_misconceptions(content, attempts),
+            "misconceptions": open_mix_ups,
             "brain": brain,
             "brain_in_forecast": bool(settings.gamma and K.any()),
         }

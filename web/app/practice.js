@@ -1,6 +1,6 @@
 // Answer alone -> ratings -> feedback -> optional hint and one retry.
 import { api } from "/api.js";
-import { h, s, announce, days, tile } from "/dom.js";
+import { h, s, announce, days, percent, tile } from "/dom.js";
 import { brainLayout } from "/brainstage.js";
 
 const ICONS = { right: "M5 13l4 4L19 7", partly: "M6 12h12", notyet: "M12 5v9M12 18v1" };
@@ -25,7 +25,7 @@ function renderDone(view, data) {
     h("p", {}, due === null || due === undefined
       ? "No more reviews are scheduled."
       : `Your next review is due in about ${days(due)}. Waiting is part of the practice.`),
-    h("div", { class: "actions" }, h("a", { href: "#forecast" }, "See my forecast")),
+    h("div", { class: "actions" }, h("a", { class: "button primary", href: "#forecast" }, "See what to do next")),
   ));
 }
 
@@ -82,7 +82,8 @@ function hintControl(view, state) {
   return { out, button };
 }
 
-const BRAIN_NOTE = "Lit: regions that group studies link to the thinking this question uses. Not a scan of you.";
+const BRAIN_NOTE = "Lit: the kinds of thinking this question uses, according to group studies.";
+const comeBack = (d) => (d < 1 ? "within a day" : `in ${days(d)}`);
 
 /** The question beside the brain it draws on. */
 function withBrain(view, state, card, level = 1, text = BRAIN_NOTE) {
@@ -241,10 +242,11 @@ function renderFeedback(view, state, result, unsure = false) {
     explanation,
     hint ? hint.out : hintList(state),
     h("dl", { class: "tiles" },
-      tile(result.half_life_before_days === null ? "Memory half-life (first forecast)" : "Memory half-life for this idea", halfLifeText(result)),
-      tile("Next review", `in ${days(result.next_review_days)}`)),
+      tile("Come back to this", comeBack(result.next_review_days)),
+      tile(result.half_life_before_days === null ? "Likely to last (first estimate)" : "Likely to last", halfLifeText(result))),
+    h("p", { class: "small muted" }, "“Likely to last” is the time until your chance of recalling this falls to 50%. The model lengthens it when you come back after a gap and get it right."),
     grader ? h("p", { class: "small muted" }, grader) : null,
     h("div", { class: "actions" }, retry, hint?.button, next)),
-  week, "The glow now shows the model’s forecast that you still recall this idea in 7 days.");
+  week, `Brightness: ${percent(week).startsWith("under") ? "" : "about "}${percent(week)} chance you still know this in 7 days.`);
   announce(verdict);
 }

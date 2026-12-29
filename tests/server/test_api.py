@@ -134,8 +134,10 @@ def test_attempt_validation(student):
 
 
 def test_dashboard(student):
-    assert student.dashboard() == {"skills": [], "calibration": [], "brain": [],
-                                   "brain_in_forecast": False, "misconceptions": []}
+    empty = student.dashboard()
+    assert empty.pop("confidence")["kind"] == "too_few"
+    assert empty == {"skills": [], "calibration": [], "brain": [], "next_steps": [],
+                     "brain_in_forecast": False, "misconceptions": []}
     student.answer(student.next()["question"]["id"], "good", 1.0)
     student.answer(student.next()["question"]["id"], "bad", 0.9)
     d = student.dashboard()

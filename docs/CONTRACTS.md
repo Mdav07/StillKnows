@@ -60,3 +60,5 @@ Matching ignores case, apostrophes and unit spellings (`12km/s`, `twelve kilomet
 Edit only your task's folders. Never report a result you did not run. Label simulated data as simulated. Keep licences and attributions. Do not commit or push.
 
 Brain-centred pages: `GET /api/next` returns `question.brain` (the same items as `dashboard.brain`, for that question's skill), and each `dashboard.skills` entry has `processes` (names).
+
+Action-first insights (`stillknows/server/insights.py`): `GET /api/dashboard` also returns `skills[].action = {kind: fix|review_now|wait, do, why, because, answers, right, sittings}`, `next_steps = [{skill_id, skill_name, kind, do, why}]` (at most 3, most urgent first) and `confidence = {kind: over|under|matched|too_few, text, answers, said?, right?}`. All text is plain sentences restating model estimates or counts of the student's own answers.

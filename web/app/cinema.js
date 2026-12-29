@@ -22,9 +22,9 @@ void main() {
   float d = fract(head - along);
   float pulse = exp(-d * 16.0) * step(0.72, fract(seed * 31.7));
   vec3 base = mix(uCool, uWarm, kind);
-  base = mix(base, vec3(0.86, 0.95, 1.0), step(0.93, fract(seed * 5.91)));
-  vec3 alive = base * (0.62 + 0.38 * sin(along * 3.14159)) + vec3(0.75, 0.9, 1.0) * pulse * 3.2;
-  vec3 gone = vec3(0.16, 0.055, 0.075);
+  base = mix(base, vec3(1.0, 0.95, 0.86), step(0.93, fract(seed * 5.91)));
+  vec3 alive = base * (0.62 + 0.38 * sin(along * 3.14159)) + vec3(1.0, 0.92, 0.78) * pulse * 3.0;
+  vec3 gone = vec3(0.10, 0.13, 0.19); // cooled to ash
   // nearer paths are brighter, which gives the cloud its depth
   float depth = clamp(1.6 - (-mv.z - 380.0) / 300.0, 0.35, 1.35);
   vColor = mix(gone * 0.5, alive, lit) * uAlpha * depth;
@@ -72,7 +72,7 @@ varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
-  gl_FragColor = vec4(vec3(0.55, 0.72, 1.0) * vA * smoothstep(0.5, 0.0, d), 1.0);
+  gl_FragColor = vec4(vec3(0.85, 0.74, 0.58) * vA * smoothstep(0.5, 0.0, d), 1.0);
 }`;
 
 const QUAD_VERT = `
@@ -101,7 +101,7 @@ void main() {
   c = 1.0 - exp(-c * 1.05); // soft highlight roll-off
   vec2 q = vUv - 0.5;
   c *= 1.0 - 0.55 * dot(q, q) * 1.6;
-  c = vec3(0.016, 0.022, 0.042) + c * uFade;
+  c = vec3(0.051, 0.063, 0.078) + c * uFade;
   float grain = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 91.0, vec2(12.9898, 78.233))) * 43758.5453);
   gl_FragColor = vec4(c + (grain - 0.5) * 0.022, 1.0);
 }`;
@@ -200,7 +200,7 @@ function createStage() {
         vertexShader: FIBRE_VERT, fragmentShader: FIBRE_FRAG, ...additive,
       });
       const shellMaterial = new THREE.ShaderMaterial({
-        uniforms: { uTint: { value: new THREE.Vector3(0.22, 0.42, 0.85) }, uAlpha: { value: 0.3 } },
+        uniforms: { uTint: { value: new THREE.Vector3(0.34, 0.40, 0.50) }, uAlpha: { value: 0.3 } },
         vertexShader: SHELL_VERT, fragmentShader: SHELL_FRAG, side: THREE.FrontSide, ...additive,
       });
       // data are MNI RAS (z up); shift to the centre, then turn upright
@@ -216,7 +216,8 @@ function createStage() {
       scene.add(spin);
       return { spin, fibreMaterial, shellMaterial };
     }
-    const brains = [brain([0.18, 0.55, 1.0], [0.62, 0.34, 1.0]), brain([0.10, 0.80, 0.86], [0.38, 0.50, 1.0])];
+    // both brains share one warm light, so only the forecast differs
+    const brains = [brain([1.0, 0.52, 0.14], [1.0, 0.78, 0.46]), brain([1.0, 0.52, 0.14], [1.0, 0.78, 0.46])];
 
     const count = 700;
     const dustPos = new Float32Array(count * 3), dustSeed = new Float32Array(count);
