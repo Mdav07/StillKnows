@@ -333,7 +333,8 @@ function createStage() {
       combine.uniforms.uFade.value = now.fade;
       pass(combine, null);
 
-      if (!calm && !document.hidden) kick();
+      // a fully hidden backdrop needs no more frames
+      if (!calm && !document.hidden && (target.fade > 0 || now.fade > 0.01)) kick();
     }
     kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
 

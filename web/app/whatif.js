@@ -1,5 +1,6 @@
 // What-if explorer: pick practice days for a made-up learner. The server runs the model.
 import { api } from "/api.js";
+import { brainLayout } from "/brainstage.js";
 import { h, s, percent, days as duration, tile } from "/dom.js";
 
 const DAYS = Array.from({ length: 15 }, (_, day) => day); // 0..14, as the server allows
@@ -54,6 +55,16 @@ function results({ label, plan, crammed }) {
 export function whatifPage(view) {
   const chosen = new Set(PRESETS[1].days);
   let latest = 0; // replies to earlier choices are dropped
+  let plan = null;
+  let after = 7;
+  const when = [7, 28].map((n) => h("button", {
+    type: "button", "aria-pressed": String(n === after),
+    onclick: () => {
+      after = n;
+      when.forEach((b, i) => b.setAttribute("aria-pressed", String([7, 28][i] === n)));
+      glow();
+    },
+  }, `After ${n} days`));
 
   const output = h("div", {});
   const status = h("p", { class: "visually-hidden", role: "status" });
@@ -98,6 +109,8 @@ export function whatifPage(view) {
       const data = await api.whatif([...chosen].sort((a, b) => a - b), Number(perDay.value));
       if (stale()) return;
       output.replaceChildren(...results(data));
+      plan = data.plan;
+      glow();
       status.textContent = `Simulation updated. Recall after 7 days ${percent(data.plan.recall_7)}, after 28 days ${percent(data.plan.recall_28)}.`;
     } catch (err) {
       if (stale()) return;
@@ -107,12 +120,18 @@ export function whatifPage(view) {
     output.removeAttribute("aria-busy");
   }
 
-  update();
-  return [
+  function glow() {
+    if (!plan) return;
+    const recall = after === 7 ? plan.recall_7 : plan.recall_28;
+    layout.light([], recall, `Glow: simulated chance of recall ${after} days after this plan, ${percent(recall)}. Not a brain measurement.`);
+  }
+
+  const panel = [
     h("h1", { tabindex: "-1" }, "Cram or space it?"),
     h("p", { class: "lead" }, "Choose when a made-up learner practises one idea, and see what our memory model forecasts."),
     h("p", { class: "note" }, h("strong", {}, "This is a simulation, not student data."),
       " Every answer is assumed right, quick and fairly sure. The model’s settings were chosen by hand, not fitted to students, and it is built to reward spacing, so this shows what it assumes, not proof that it is true."),
+    h("div", { class: "actions", role: "group", "aria-label": "When to look at the brain" }, when),
     h("section", { class: "card" },
       h("h2", {}, "Practice plan"),
       h("div", { class: "actions", role: "group", "aria-label": "Presets" }, presets),
@@ -122,4 +141,7 @@ export function whatifPage(view) {
     h("section", { class: "card" }, h("h2", {}, "Forecast"), output, status),
     h("p", {}, h("a", { href: "#practice" }, "Back to StillKnows")),
   ];
+  const layout = brainLayout(view, panel);
+  update();
+  return [layout.node];
 }

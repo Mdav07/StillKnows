@@ -104,7 +104,7 @@ def test_a_student_goes_from_first_answer_to_both_checks_and_deletes_everything(
     data = get(client, "/api/next", auth)
     question = QUESTIONS[data["question"]["id"]]
     assert data["mode"] == "practice" and not question["holdout"]
-    assert set(data["question"]) == {"id", "skill_id", "skill_name", "kind", "prompt", "choices"}
+    assert set(data["question"]) == {"id", "skill_id", "skill_name", "kind", "prompt", "choices", "brain"}
     assert all(set(c) == {"id", "text"} for c in data["question"]["choices"])
     assert client.post("/api/hint", headers=auth,
                        json={"question_id": question["id"]}).status_code == 409

@@ -48,7 +48,7 @@ def test_delete_removes_every_row(client, tmp_path):
 def test_no_answer_key_before_answering(student):
     payload = student.next()
     q = payload["question"]
-    assert set(q) == {"id", "skill_id", "skill_name", "kind", "prompt", "choices"}
+    assert set(q) == {"id", "skill_id", "skill_name", "kind", "prompt", "choices", "brain"}
     assert all(set(c) == {"id", "text"} for c in q["choices"])
     assert "SECRET" not in json.dumps(payload) and "force-needed" not in json.dumps(payload)
 

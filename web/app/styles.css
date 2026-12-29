@@ -77,20 +77,19 @@ nav a[aria-current="page"] { background: var(--soft); color: var(--text); font-w
 .small { font-size: .875rem; }
 .note { background: var(--soft); border-radius: .75rem; padding: .875rem 1rem; }
 .error { color: var(--danger); font-weight: 600; }
-.eyebrow { color: var(--accent); font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 .75rem; }
+.eyebrow { color: var(--muted); font-size: .875rem; margin: 0 0 .75rem; }
 
 button {
   font: inherit; font-weight: 500; cursor: pointer; color: var(--text); background: rgb(160 185 255 / .07);
   border: 1px solid var(--control); border-radius: 99px; padding: .5rem 1.25rem;
   min-height: 2.75rem; touch-action: manipulation;
-  transition: transform .18s ease-out, box-shadow .18s, background-color .18s, filter .18s;
+  transition: background-color .15s, filter .15s;
 }
-button:not(:disabled):hover { background-color: rgb(160 185 255 / .15); transform: translateY(-1px); }
+button:not(:disabled):hover { background-color: rgb(160 185 255 / .15); }
 button.primary {
-  background: linear-gradient(180deg, #b9d6ff, #6ea8ff); border-color: transparent; color: var(--on-accent); font-weight: 600;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .2) inset, 0 10px 36px -8px rgb(92 150 255 / .75);
+  background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600;
 }
-button.primary:not(:disabled):hover { filter: brightness(1.08); box-shadow: 0 0 0 1px rgb(255 255 255 / .3) inset, 0 14px 46px -8px rgb(92 150 255 / .95); }
+button.primary:not(:disabled):hover { background: var(--accent); filter: brightness(1.08); }
 button.danger { color: var(--danger); border-color: var(--danger); }
 button.link-button { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; }
 button:disabled { opacity: .5; cursor: default; }
@@ -138,7 +137,7 @@ dialog::backdrop { background: rgb(2 4 10 / .7); backdrop-filter: blur(6px); }
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .9375rem; }
 th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-thead th { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+thead th { font-size: .8125rem; font-weight: 600; color: var(--muted); }
 td { font-variant-numeric: tabular-nums; }
 .meter { display: block; height: 6px; background: var(--track); border-radius: 3px; min-width: 3.5rem; margin-top: .35rem; overflow: hidden; }
 .meter > span { display: block; height: 100%; background: linear-gradient(90deg, #3d7dff, #8fe3ff); border-radius: 3px; }
@@ -164,21 +163,43 @@ summary { cursor: pointer; }
 details.group { margin: 0; border-bottom: 1px solid var(--line); }
 details.group summary { padding: .75rem 0; }
 
+/* brain at the centre: large and still while the content scrolls beside it */
+main:has(.brain-layout) { max-width: 94rem; }
+.brain-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(22rem, 1fr); gap: 1.5rem; align-items: start; }
+.brain-column { position: sticky; top: 1rem; display: flex; flex-direction: column; height: calc(100vh - 11rem); min-height: 28rem; }
+.brain-column .viewer { flex: 1; min-height: 0; }
+.brain-column .viewer-stage { height: 100%; box-shadow: var(--shadow), 0 0 80px -30px rgb(92 150 255 / .7); }
+.brain-caption { margin: .75rem .25rem 0; color: var(--muted); font-size: .875rem; }
+.brain-panel { min-width: 0; }
+.brain-panel .tiles.summary { grid-template-columns: 1fr 1fr; }
+.ideas { display: grid; gap: .5rem; margin: 1rem 0; }
+.idea { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; text-align: left; border-radius: 1rem; padding: .7rem 1rem; }
+.idea .meter { grid-column: 1 / -1; }
+.idea-value { font-variant-numeric: tabular-nums; }
+@media (max-width: 64rem) {
+  .brain-layout { grid-template-columns: minmax(0, 1fr); }
+  .brain-column { position: static; height: 26rem; min-height: 0; margin-bottom: 1rem; }
+}
+/* the side panel is narrow: the forecast table stacks */
+.brain-panel .forecast thead { position: absolute; clip-path: inset(50%); }
+.brain-panel .forecast tr { display: block; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+.brain-panel .forecast th, .brain-panel .forecast td { display: block; border: 0; padding: .2rem 0; }
+.brain-panel .forecast td::before { content: attr(data-label) ": "; color: var(--muted); }
+.brain-panel .scale { grid-template-columns: 1fr; }
+.brain-panel .scale label { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 2.75rem; padding: .4rem .75rem; }
+
 /* landing: full width, told in chapters */
 [data-page="landing"] main { max-width: none; padding: 0; }
 .flash { max-width: 40rem; margin: 0 auto 1rem; }
 .gate { max-width: 34rem; margin: 15vh auto; }
 .hero { position: relative; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 4rem; min-height: calc(100svh - 4.5rem); display: flex; align-items: center; }
-.hero-copy { max-width: 38rem; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-copy { max-width: 38rem; }
 .hero h1 { font-size: clamp(2.9rem, 7.2vw, 5.75rem); line-height: .98; letter-spacing: -.02em; }
-.hero h1 em { background: linear-gradient(100deg, #9fd0ff, #b7a4ff 60%, #8fe3ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.hero h1 em { color: var(--accent); }
 .lead { font-size: 1.1875rem; color: var(--muted); max-width: 33rem; }
 .demo-path { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: 33rem; }
 .demo-path p { margin: 0 0 .75rem; color: var(--muted); }
 .demo-path strong { color: var(--text); }
-.scroll-cue { position: absolute; bottom: 1rem; left: 1.25rem; margin: 0; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-.scroll-cue::after { content: ""; display: inline-block; width: 3rem; height: 1px; margin-left: .75rem; vertical-align: middle; background: linear-gradient(90deg, var(--accent), transparent); }
-
 .compare { height: 320vh; }
 .compare-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; max-width: 76rem; margin: 0 auto; padding: 1.25rem; }
 .compare-head { text-align: center; text-shadow: 0 2px 20px #000; }
@@ -190,7 +211,7 @@ details.group summary { padding: .75rem 0; }
 .learner p { margin: 0; }
 .learner-schedule, .learner-half { font-size: .875rem; color: var(--muted); }
 .learner-recall strong { display: block; font-size: clamp(3rem, 7vw, 5rem); font-weight: 200; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.learner-recall span { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.learner-recall span { font-size: .875rem; color: var(--muted); }
 .learner .meter { height: 3px; margin: .5rem auto; }
 .fragile .recall { color: #ffb3b5; }
 .fragile .meter > span { background: linear-gradient(90deg, #ff6b78, #ffb3b5); }
@@ -230,15 +251,9 @@ details.group summary { padding: .75rem 0; }
 
 .sample { max-width: 48rem; margin: 0 auto 1.25rem; padding: .7rem 1rem; border: 1px solid rgb(244 196 113 / .6); background: var(--glass); border-radius: .875rem; font-size: .875rem; }
 .tripping { list-style: none; padding: 0; margin: 0; }
-.tripping li { border-left: 3px solid var(--warn); padding-left: .875rem; margin-top: 1rem; }
+.tripping li { margin-top: 1.5rem; }
 .tripping h3, .tripping p { margin: 0 0 .25rem; }
 .bottom a { display: inline-block; padding: .25rem 0; }
-
-[data-page="app"] main > * { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-}
 
 @media (max-width: 58rem) {
   .trio { grid-template-columns: 1fr; max-width: 34rem; margin-inline: auto; }
@@ -246,7 +261,6 @@ details.group summary { padding: .75rem 0; }
 @media (max-aspect-ratio: 21/20) {
   .hero { align-items: flex-end; min-height: calc(100svh - 4.5rem); }
   .hero-copy { padding-top: 38svh; text-shadow: 0 2px 16px #000; }
-  .scroll-cue { display: none; }
   /* brains are stacked: Maya above, Dev below */
   .learners { grid-template-columns: 1fr; gap: 0; align-items: center; }
   .learner { justify-self: start; text-align: left; width: 11rem; }
@@ -279,3 +293,8 @@ details.group summary { padding: .75rem 0; }
   .compare { height: auto; }
   .compare-stage { position: static; height: auto; min-height: 100svh; }
 }
+
+/* demo and sample notices stay one slim row so the brain is in view */
+.demo, .sample { max-width: 50rem; margin-bottom: .5rem; padding: .25rem .875rem; font-size: .8125rem; }
+.demo button { min-height: 2.25rem; padding: .25rem .875rem; }
+.sample { margin-inline: auto; }

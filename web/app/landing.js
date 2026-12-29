@@ -58,7 +58,7 @@ function comparison() {
         h("p", { class: "sim-label" }, sim.label)),
       h("ul", { class: "learners" }, people.map((p) => p.node)),
       h("div", { class: "timeline" },
-        h("label", { for: "days-later" }, day, h("span", {}, " after the last answer. Scroll, or drag.")),
+        h("label", { for: "days-later" }, day, h("span", {}, " after the last answer")),
         slider,
         h("p", { class: "small muted" }, "The glow illustrates the model’s forecast on an average brain. It is not a brain measurement."))));
     section.hidden = false;
@@ -81,12 +81,12 @@ function comparison() {
   return { section, inView: () => inView(), update: () => update() };
 }
 
-const fact = (figure, text, url, source) => h("li", { class: "card reveal" },
+const fact = (figure, text, url, source) => h("li", { class: "card" },
   h("p", { class: "figure" }, figure),
   h("p", {}, text),
   h("a", { href: url, target: "_blank", rel: "noopener noreferrer", "aria-label": `${source} (opens in a new tab)` }, source));
 
-const step = (title, text) => h("li", { class: "card reveal" }, h("h3", {}, title), h("p", {}, text));
+const step = (title, text) => h("li", { class: "card" }, h("h3", {}, title), h("p", {}, text));
 
 /** Drives the backdrop from the scroll position. Returns a function that stops it. */
 function direct(hero, story) {
@@ -137,9 +137,8 @@ export function landing(view, { demo, message, start, sample }) {
 
   const hero = h("section", { class: "hero" },
     h("div", { class: "hero-copy" },
-      h("p", { class: "eyebrow" }, "A tutor for force and motion"),
       h("h1", { tabindex: "-1" }, "Same score today. ", h("em", {}, "Different memory"), " next week."),
-      h("p", { class: "lead" }, "A right answer can hide fragile learning. StillKnows forecasts what you will still know next month, and suggests when to practise again."),
+      h("p", { class: "lead" }, "A right answer can hide fragile learning. StillKnows tutors force and motion, forecasts what you will still know next month, and suggests when to practise again."),
       h("div", { class: "actions" }, yes, no),
       h("p", { class: "muted small" }, "You get a random ID, not an account. You can delete your data at any time."),
       error,
@@ -147,8 +146,7 @@ export function landing(view, { demo, message, start, sample }) {
         h("p", { class: "small" }, h("strong", {}, "Just looking? "),
           "A scripted sample student answers 16 questions on a simulated clock. It is labelled as sample data."),
         tour,
-        progress) : null),
-    h("p", { class: "scroll-cue", "aria-hidden": "true" }, "Scroll"));
+        progress) : null));
 
   const story = comparison();
   const leave = direct(hero, story);

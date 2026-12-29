@@ -375,8 +375,11 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     return node;
   }
 
-  function highlight(items = []) {
+  // level (0..1) dims the lit regions and fibres, for showing a forecast.
+  function highlight(items = [], level = 1) {
     if (disposed) return;
+    const glow = Math.min(1, Math.max(0, level));
+    const tint = [0.62 + 0.38 * glow, 0.20 + 0.46 * glow, 0.34 - 0.08 * glow];
     clearHighlights();
     const byRegion = new Map();
     for (const item of items || []) {
@@ -388,19 +391,35 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
     }
     for (const [i, entries] of byRegion) {
       const weight = Math.max(...entries.map((e) => STRENGTH[e.strength] || STRENGTH.contested));
-      const mesh = new THREE.Mesh(regionGeometry(i), glass([1.0, 0.66, 0.26], 0.36 * weight, 0.4 * weight, 1.6,
+      const mesh = new THREE.Mesh(regionGeometry(i), glass(tint, 0.24 * weight * (0.35 + 0.65 * glow), 0.4 * weight * (0.35 + 0.65 * glow), 1.6,
         { depthWrite: true }));
       lit.add(mesh);
       const node = labelNode(entries);
       labelLayer.append(node);
       labels.push({ node, anchor: new THREE.Vector3(...manifest.regions[i].anchor) });
     }
-    fibreMaterial.uniforms.opacity.value = byRegion.size ? 0.06 : 0.085;
+    fibreMaterial.uniforms.opacity.value = (byRegion.size ? 0.06 : 0.085) * (0.14 + 0.86 * glow);
     redraw();
+  }
+
+  // Slow turning while idle; off for people who ask for less motion.
+  let turning = 0;
+  function spin(on) {
+    cancelAnimationFrame(turning);
+    turning = 0;
+    if (!on || disposed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = performance.now();
+    const step = (now) => {
+      if (!drag && document.activeElement !== canvas) turn(Math.min(50, now - last) * 0.00012, 0);
+      last = now;
+      turning = requestAnimationFrame(step);
+    };
+    turning = requestAnimationFrame(step);
   }
 
   function dispose() {
     if (disposed) return;
+    cancelAnimationFrame(turning);
     disposed = true;
     cancelAnimationFrame(frame);
     observer.disconnect();
@@ -415,5 +434,5 @@ export async function createBrainViewer(container, { assetsBase = "/brain/assets
   }
 
   resize();
-  return { highlight, dispose };
+  return { highlight, dispose, spin };
 }

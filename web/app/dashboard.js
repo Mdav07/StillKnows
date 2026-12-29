@@ -1,6 +1,7 @@
 // The reveal: calibration first, then forecasts, then the average brain.
 import { api } from "/api.js";
 import { h, s, safeLink, percent, days, tile } from "/dom.js";
+import { brainLayout } from "/brainstage.js";
 
 const STRENGTH = { strong: "● Strong evidence", mixed: "◐ Mixed evidence", contested: "○ Contested evidence" };
 const strengthText = (v) => STRENGTH[v] ?? "Evidence not rated";
@@ -15,14 +16,60 @@ export async function renderDashboard(view) {
       h("div", { class: "actions" }, h("a", { href: "#practice" }, "Start practising"))));
     return;
   }
-  view.show(...[
+  const panel = h("div", {});
+  const layout = brainLayout(view, panel);
+  panel.append(...[
     h("h1", { tabindex: "-1" }, "My forecast"),
+    ideas(layout, data),
     summary(data.skills),
     trippingSection(data.misconceptions),
     forecastSection(data),
     calibrationSection(data.calibration),
-    brainSection(view, data),
+    evidenceSection(data),
   ].filter(Boolean));
+  view.show(layout.node);
+}
+
+const WHEN = [["Today", "recall_now"], ["In 7 days", "recall_7"], ["In 28 days", "recall_28"]];
+
+/** The controls that drive the brain: which idea, and how far into the future. */
+function ideas(layout, data) {
+  // strongest first, so looking ahead shows it fade
+  const order = [...data.skills].sort((a, b) => b.recall_now - a.recall_now || b.recall_7 - a.recall_7);
+  let skill = order[0];
+  let when = 0;
+  const times = WHEN.map(([text], i) => h("button", { type: "button", onclick: () => { when = i; update(); } }, text));
+  const list = order.map((k) => {
+    const value = h("span", { class: "idea-value" });
+    const bar = h("span", {});
+    const button = h("button", { type: "button", class: "idea", onclick: () => { skill = k; update(); } },
+      h("span", { class: "idea-name" }, k.name), value,
+      h("span", { class: "meter", "aria-hidden": "true" }, bar));
+    return { k, button, value, bar };
+  });
+  const uses = h("p", { class: "muted small" });
+
+  function update() {
+    const [text, key] = WHEN[when];
+    times.forEach((b, i) => b.setAttribute("aria-pressed", String(i === when)));
+    for (const row of list) {
+      row.button.setAttribute("aria-pressed", String(row.k === skill));
+      row.value.textContent = percent(row.k[key]);
+      row.bar.style.width = `${Math.round(row.k[key] * 100)}%`;
+    }
+    uses.textContent = `Lit for this idea: ${(skill.processes ?? []).join(", ")}.`;
+    layout.light(data.brain.filter((r) => (skill.processes ?? []).includes(r.process)), skill[key],
+      `${skill.name}: ${percent(skill[key])} chance of recall, ${text.toLowerCase()}. The glow is that forecast, not a brain measurement.`);
+  }
+  update();
+
+  const names = h("input", { type: "checkbox", id: "labels", onchange: (e) => layout.labels(e.target.checked) });
+  return h("section", { class: "card" },
+    h("h2", {}, "Watch what fades"),
+    h("div", { class: "actions", role: "group", "aria-label": "When" }, times),
+    h("div", { class: "ideas", role: "group", "aria-label": "Idea to light up" }, list.map((r) => r.button)),
+    uses,
+    h("label", { class: "check" }, names, " Region names"));
 }
 
 function summary(skills) {
@@ -42,7 +89,7 @@ function trippingSection(items) {
     h("p", { class: "muted small" }, "Common ideas that your wrong answers point to. A tag is a suggestion, not a diagnosis."),
     h("ul", { class: "tripping" }, items.map((m) => h("li", {},
       h("h3", {}, m.name),
-      h("p", { class: "muted small" }, `${m.skill_name} · seen ${m.count} time${m.count === 1 ? "" : "s"}`),
+      h("p", { class: "muted small" }, `${m.skill_name}, seen ${m.count} time${m.count === 1 ? "" : "s"}`),
       h("p", {}, m.confrontation)))));
 }
 
@@ -112,7 +159,7 @@ function forecastSection(data) {
   return h("section", { class: "card" },
     h("h2", {}, "What you are likely to still know"),
     h("p", { class: "muted small" }, "Estimated chance of recalling each idea if you do no more practice. Half-life is how long until that chance falls to 50%. These are model estimates, not measurements."),
-    h("div", { class: "table-scroll" }, h("table", { class: "forecast" },
+    h("details", {}, h("summary", {}, "Half-life and next review for every idea"), h("div", { class: "table-scroll" }, h("table", { class: "forecast" },
       h("thead", {}, h("tr", {}, columns.map((t) => h("th", { scope: "col" }, t)))),
       h("tbody", {}, data.skills.map((k) => h("tr", {},
         h("th", { scope: "row" }, k.name),
@@ -120,7 +167,7 @@ function forecastSection(data) {
         recallCell("In 7 days", k.recall_7),
         recallCell("In 28 days", k.recall_28),
         h("td", { "data-label": "Half-life" }, days(k.half_life_days)),
-        h("td", { "data-label": "Next review" }, k.next_review_days <= 0 ? "due now" : `in ${days(k.next_review_days)}`)))))),
+        h("td", { "data-label": "Next review" }, k.next_review_days <= 0 ? "due now" : `in ${days(k.next_review_days)}`))))))),
     h("p", { class: "small note" }, wiringText(data.brain_in_forecast)));
 }
 
@@ -136,121 +183,16 @@ function byProcess(items) {
 /** Every lit region with its evidence, folded away by process. */
 function regionList(items) {
   return [...byProcess(items)].map(([process, rows]) => h("details", { class: "group" },
-    h("summary", {}, h("strong", {}, process), h("span", { class: "muted small" }, ` ${rows.length} regions · ${strengthText(rows[0].strength)}`)),
+    h("summary", {}, h("strong", {}, process), h("span", { class: "muted small" }, ` ${strengthText(rows[0].strength)}`)),
     h("ul", { class: "regions" }, rows.map((r) => h("li", {},
-      h("span", {}, r.label), " · ",
+      h("span", {}, r.label), " ",
       safeLink(r.evidence_url, "evidence", `Evidence for ${r.label}, ${r.process} (opens in a new tab)`))))));
 }
 
-function plainChart(items) {
-  const groups = new Map();
-  for (const r of items) {
-    if (!groups.has(r.process)) groups.set(r.process, new Map());
-    groups.get(r.process).set(r.region_id, r);
-  }
-  const most = Math.max(...[...groups.values()].map((g) => g.size));
-  return h("div", { class: "table-scroll" }, h("table", {},
-    h("caption", { class: "visually-hidden" }, "Mental processes your practised skills use, and how many brain regions studies link to each"),
-    h("thead", {}, h("tr", {}, ["Process", "Regions lit", "Evidence"].map((t) => h("th", { scope: "col" }, t)))),
-    h("tbody", {}, [...groups].map(([process, regions]) => {
-      const rows = [...regions.values()];
-      const notes = new Map(rows.map((r) => [`${r.strength}|${r.evidence_url}`, r]));
-      return h("tr", {},
-        h("th", { scope: "row" }, process),
-        h("td", {}, rows.length,
-          h("span", { class: "meter", "aria-hidden": "true" }, h("span", { style: `width:${(rows.length / most) * 100}%` }))),
-        h("td", {}, [...notes.values()].map((r) => h("div", {},
-          `${strengthText(r.strength)} · `, safeLink(r.evidence_url, "source", `Source for ${process} (opens in a new tab)`)))));
-    }))));
-}
-
-function brainSection(view, data) {
-  const items = data.brain;
-  const head = [
-    h("h2", {}, "The brain networks your questions draw on"),
-    h("p", { class: "brain-label" }, "Average brain, not yours"),
+function evidenceSection(data) {
+  return h("section", { class: "card" },
+    h("h2", {}, "Where the lit regions come from"),
     h("p", { class: "small" }, "Lit regions come from published group studies of the kinds of thinking your questions use. Nothing here was measured from you, and it does not show your brain changing."),
     h("p", { class: "small note" }, wiringText(data.brain_in_forecast)),
-  ];
-  if (!items.length) return h("section", { class: "card" }, head, h("p", {}, "No regions are linked to your practised skills yet."));
-
-  const status = h("p", { class: "small muted", role: "status" }, "The 3D view loads when you reach it.");
-  const stage = h("div", { class: "viewer-stage" });
-  const tag = h("span", { class: "viewer-tag" }, "Average brain, not yours");
-  const threeD = h("div", {}, status, h("div", { class: "viewer" }, stage, tag));
-  const plain = h("div", { hidden: true }, plainChart(items));
-
-  // Lighting one process at a time keeps the brain readable.
-  const groups = byProcess(items);
-  const picker = h("select", { id: "process", disabled: true },
-    h("option", { value: "" }, "All processes you practised"),
-    [...groups.keys()].map((p) => h("option", { value: p }, p)));
-  // Start with one process: with every region lit the brain is a single blue shape.
-  const first = groups.keys().next().value;
-  picker.value = first;
-  const labels = h("input", { type: "checkbox", id: "labels" });
-  labels.addEventListener("change", () => stage.classList.toggle("show-labels", labels.checked));
-  threeD.prepend(h("div", { class: "controls" },
-    h("label", { for: "process" }, "Light up"), picker,
-    h("label", { class: "check" }, labels, " Region names")));
-
-  const button = (text, pressed) => h("button", { type: "button", "aria-pressed": String(pressed) }, text);
-  const show3d = button("3D brain", true);
-  const showPlain = button("Plain chart", false);
-  const select = (is3d) => {
-    threeD.hidden = !is3d;
-    plain.hidden = is3d;
-    show3d.setAttribute("aria-pressed", String(is3d));
-    showPlain.setAttribute("aria-pressed", String(!is3d));
-  };
-  show3d.addEventListener("click", () => { select(true); load(); });
-  showPlain.addEventListener("click", () => select(false));
-
-  let loading = false;
-  async function load() {
-    if (loading) return;
-    loading = true;
-    status.textContent = "Loading the 3D brain…";
-    let viewer = null;
-    try {
-      const { createBrainViewer } = await import("/brain/viewer.js");
-      if (!view.current()) return;
-      viewer = await createBrainViewer(stage, { assetsBase: "/brain/assets/" });
-      if (!view.current()) return viewer.dispose();
-      const light = (rows) => viewer.highlight(rows.map(({ region_id, label, evidence_url, strength }) => ({ region_id, label, evidence_url, strength })));
-      await light(groups.get(first));
-      if (!view.current()) return viewer.dispose();
-      picker.disabled = false;
-      picker.addEventListener("change", () => {
-        const rows = groups.get(picker.value) ?? items;
-        light(rows);
-        status.textContent = `${new Set(rows.map((r) => r.region_id)).size} regions lit.`;
-      });
-      view.onLeave(() => viewer.dispose());
-      status.textContent = "Drag or use arrow keys to turn the brain. Each lit region is listed below with its evidence.";
-    } catch (err) {
-      console.warn("3D brain unavailable:", err);
-      try { viewer?.dispose(); } catch { /* already broken */ }
-      if (!view.current()) return;
-      stage.parentElement.hidden = true;
-      threeD.querySelector(".controls").hidden = true;
-      status.textContent = "The 3D view is not available here. The plain chart shows the same information.";
-      select(false);
-      threeD.hidden = false; // keep the explanation visible next to the chart
-      show3d.disabled = true;
-    }
-  }
-
-  // Lazy: fetch three.js and assets only once the section is near the screen.
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { observer.disconnect(); load(); }
-  }, { rootMargin: "100px" });
-  observer.observe(stage);
-  view.onLeave(() => observer.disconnect());
-
-  return h("section", { class: "card" }, head,
-    h("div", { class: "actions", role: "group", "aria-label": "Choose a view" }, show3d, showPlain),
-    threeD, plain,
-    h("h3", {}, "Lit regions and their evidence"),
-    regionList(items));
+    data.brain.length ? regionList(data.brain) : h("p", {}, "No regions are linked to your practised skills yet."));
 }

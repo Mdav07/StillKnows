@@ -1,6 +1,7 @@
 // Answer alone -> ratings -> feedback -> optional hint and one retry.
 import { api } from "/api.js";
 import { h, s, announce, days, tile } from "/dom.js";
+import { brainLayout } from "/brainstage.js";
 
 const ICONS = { right: "M5 13l4 4L19 7", partly: "M6 12h12", notyet: "M12 5v9M12 18v1" };
 const verdictIcon = (tone) => s("svg", { viewBox: "0 0 24 24", width: 28, height: 28, "aria-hidden": "true" },
@@ -79,6 +80,15 @@ function hintControl(view, state) {
     }
   });
   return { out, button };
+}
+
+const BRAIN_NOTE = "Lit: regions that group studies link to the thinking this question uses. Not a scan of you.";
+
+/** The question beside the brain it draws on. */
+function withBrain(view, state, card, level = 1, text = BRAIN_NOTE) {
+  const layout = brainLayout(view, card);
+  layout.light(state.q.brain ?? [], level, text);
+  view.show(layout.node);
 }
 
 function renderQuestion(view, state) {
@@ -169,9 +179,9 @@ function renderQuestion(view, state) {
     progress.replaceChildren(...steps(1).children);
   }, { once: true });
 
-  view.show(h("section", { class: "card" },
+  withBrain(view, state, h("section", { class: "card" },
     progress,
-    h("p", { class: "eyebrow" }, `${q.skill_name}${state.retry ? " · second try" : ""}`),
+    h("p", { class: "eyebrow" }, `${q.skill_name}${state.retry ? ", second try" : ""}`),
     modeNote(mode),
     state.retry ? confrontation(state.misconception) : null,
     hint ? hint.out : hintList(state),
@@ -191,7 +201,7 @@ function renderFeedback(view, state, result, unsure = false) {
   const next = h("button", { type: "button", class: "primary", onclick: () => view.reload() }, "Next question");
 
   if (state.mode !== "practice") {
-    view.show(h("section", { class: "card" },
+    withBrain(view, state, h("section", { class: "card" },
       steps(2),
       modeNote(state.mode),
       h("h1", { tabindex: "-1" }, "Answer recorded"),
@@ -220,7 +230,8 @@ function renderFeedback(view, state, result, unsure = false) {
   const grader = { llm: "Graded by an AI model, which can make mistakes.", keywords: "Graded by matching key ideas, which can miss things." }[result.grader];
 
   const tone = unsure ? "partly" : !wrong ? "right" : result.correct > 0 ? "partly" : "notyet";
-  view.show(h("section", { class: "card" },
+  const week = result.half_life_days > 0 ? 2 ** (-7 / result.half_life_days) : 0;
+  withBrain(view, state, h("section", { class: "card" },
     steps(2),
     h("p", { class: "eyebrow" }, state.q.skill_name),
     h("h1", { tabindex: "-1", class: `verdict ${tone}` }, verdictIcon(tone), verdict),
@@ -233,6 +244,7 @@ function renderFeedback(view, state, result, unsure = false) {
       tile(result.half_life_before_days === null ? "Memory half-life (first forecast)" : "Memory half-life for this idea", halfLifeText(result)),
       tile("Next review", `in ${days(result.next_review_days)}`)),
     grader ? h("p", { class: "small muted" }, grader) : null,
-    h("div", { class: "actions" }, retry, hint?.button, next)));
+    h("div", { class: "actions" }, retry, hint?.button, next)),
+  week, "The glow now shows the model’s forecast that you still recall this idea in 7 days.");
   announce(verdict);
 }

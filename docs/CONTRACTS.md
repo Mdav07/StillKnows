@@ -58,3 +58,5 @@ Matching ignores case, apostrophes and unit spellings (`12km/s`, `twelve kilomet
 
 ## Rules
 Edit only your task's folders. Never report a result you did not run. Label simulated data as simulated. Keep licences and attributions. Do not commit or push.
+
+Brain-centred pages: `GET /api/next` returns `question.brain` (the same items as `dashboard.brain`, for that question's skill), and each `dashboard.skills` entry has `processes` (names).

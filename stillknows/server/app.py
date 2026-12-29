@@ -188,6 +188,7 @@ def create_app(settings: Settings | None = None, *, clock: Callable[[], float] =
                 "kind": q["kind"],
                 "prompt": q["prompt"],
                 "choices": shuffled_choices(student_id, q),
+                "brain": brain_items(content, content.skills[q["skill_id"]]),
             },
         }
 
@@ -327,22 +328,14 @@ def create_app(settings: Settings | None = None, *, clock: Callable[[], float] =
                 "recall_7": float(model.recall(forecast, now + 7)),
                 "recall_28": float(model.recall(forecast, now + 28)),
                 "next_review_days": max(0.0, engine.review_time(forecast) - now),
+                "processes": [content.processes[p]["name"]
+                              for p in skill.get("processes", []) if p in content.processes],
             })
-            for process_id in skill.get("processes", []):
-                process = content.processes.get(process_id)
-                if process is None:
-                    continue
-                evidence = (process.get("evidence") or [{}])[0]
-                for region in process.get("regions", []):
-                    if (region, process_id) not in seen:
-                        seen.add((region, process_id))
-                        brain.append({
-                            "region_id": region,
-                            "label": region_label(region),
-                            "process": process["name"],
-                            "evidence_url": evidence.get("url"),
-                            "strength": evidence.get("strength"),
-                        })
+            for item in brain_items(content, skill):
+                key = (item["region_id"], item["process"])
+                if key not in seen:
+                    seen.add(key)
+                    brain.append(item)
         return {
             "skills": skills,
             "calibration": calibration(attempts),
@@ -379,6 +372,24 @@ def create_app(settings: Settings | None = None, *, clock: Callable[[], float] =
 
 SUBCORTEX = {"accumb": "accumbens", "amyg": "amygdala", "caud": "caudate",
              "hippo": "hippocampus", "pal": "pallidum", "put": "putamen", "thal": "thalamus"}
+
+
+def brain_items(content, skill) -> list[dict]:
+    """The regions group studies link to the kinds of thinking a skill uses."""
+    items = []
+    for process_id in skill.get("processes", []):
+        process = content.processes.get(process_id)
+        if process is None:
+            continue
+        evidence = (process.get("evidence") or [{}])[0]
+        items.extend({
+            "region_id": region,
+            "label": region_label(region),
+            "process": process["name"],
+            "evidence_url": evidence.get("url"),
+            "strength": evidence.get("strength"),
+        } for region in process.get("regions", []))
+    return items
 
 
 def region_label(region_id: str) -> str:
