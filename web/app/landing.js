@@ -19,7 +19,7 @@ function comparison() {
     if (!sim.label || students.length < 2) return;
     const lowest = Math.min(...students.map((x) => x.recall));
     card.append(
-      h("h2", { id: "story-title" }, "Same practice questions, different schedule"),
+      h("h2", { id: "story-title" }, "Two students, the same five right answers"),
       h("p", { class: "sim-label" }, sim.label),
       h("ul", { class: "learners" },
         students.map((x) => learner(x, sim.delay_days, x.recall === lowest ? "fragile" : "lasting"))));

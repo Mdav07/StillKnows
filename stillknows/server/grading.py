@@ -38,12 +38,67 @@ class Grade:
     grader: str
 
 
+# Negators that flip the words right after them ("not zero"). "no" and "nothing" are left
+# out: they negate a noun, as in "no air, same time".
+VERB_NEGATORS = {"not", "never", "isnt", "doesnt", "dont", "arent", "wont", "cannot", "cant"}
+FILLERS = {"a", "an", "the", "at", "to", "be", "quite", "exactly", "equal", "keep", "stay", "have",
+           "remain", "move", "travel"}
+
+# Spellings of one unit or word, so content needs only one of them.
+SPELLINGS = {
+    "newton": "n", "newtons": "n", "metre": "m", "metres": "m", "meter": "m", "meters": "m",
+    "kilometre": "km", "kilometres": "km", "kilometer": "km", "kilometers": "km",
+    "second": "s", "seconds": "s", "sec": "s", "secs": "s", "squared": "2",
+    "frictional": "friction",
+}
+_SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+          "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+NUMBERS = {word: n for n, word in enumerate(_SMALL)}
+NUMBERS.update({word: 10 * n for n, word in enumerate(
+    "twenty thirty forty fifty sixty seventy eighty ninety".split(), start=2)})
+SCALES = {"hundred": 100, "thousand": 1000}
+
+
+def _digits(tokens: list[str]) -> list[str]:
+    """Write number words as digits: "seven hundred" -> "700", "twenty five" -> "25"."""
+    out: list[str] = []
+    value: int | None = None
+    for i, token in enumerate([*tokens, ""]):
+        if (token == "and" and value and value % 100 == 0
+                and i + 1 < len(tokens) and tokens[i + 1] in NUMBERS):
+            continue                                     # "one hundred and fifty"
+        n = NUMBERS.get(token)
+        if token in SCALES:
+            value = (value or 1) * SCALES[token]
+        elif n is not None and value is not None and (
+                (value % 100 == 0 and value) or (n < 10 and value % 10 == 0 and value >= 20)):
+            value += n
+        else:
+            if value is not None:
+                out.append(str(value))
+            value = n
+            if n is None and token:
+                out.append(token)
+    return out
+
+
 def normalise(text: str) -> list[str]:
-    text = text.lower().replace("'", "").replace("\u2019", "")
-    return re.findall(r"[^\W_]+", text)
+    text = text.lower().replace("'", "").replace("\u2019", "").replace("\u00b2", "2")
+    text = re.sub(r"(?<=\d),(?=\d{3})", "", text)                      # 3,000 -> 3000
+    text = re.sub(r"(?<=\d)(?=[^\W\d_])|(?<=[^\W\d_])(?=\d)", " ", text)  # 12km -> 12 km
+    tokens = [SPELLINGS.get(t, t) for t in re.findall(r"[^\W_]+", text) if t != "per"]
+    return _digits(tokens)
 
 
-def _matches(tokens: list[str], phrase: str, skip_negated: bool = False) -> bool:
+def _negated(tokens: list[str], i: int) -> bool:
+    """Is the phrase starting at token i directly preceded by "not", "isnt" and so on?"""
+    i -= 1
+    while i >= 0 and tokens[i] in FILLERS:
+        i -= 1
+    return i >= 0 and tokens[i] in VERB_NEGATORS
+
+
+def _matches(tokens: list[str], phrase: str, wrong_idea: bool = False) -> bool:
     words = normalise(phrase)
     n = len(words)
     if not n:
@@ -51,7 +106,11 @@ def _matches(tokens: list[str], phrase: str, skip_negated: bool = False) -> bool
     for i in range(len(tokens) - n + 1):
         if tokens[i:i + n] != words:
             continue
-        if skip_negated and NEGATORS.intersection(tokens[max(0, i - 3):i]):
+        # A wrong idea is let off by any negator nearby; a required point is only lost
+        # when it is directly negated.
+        if wrong_idea and NEGATORS.intersection(tokens[max(0, i - 3):i]):
+            continue
+        if not wrong_idea and _negated(tokens, i):
             continue
         return True
     return False
@@ -68,7 +127,7 @@ def grade_keywords(question: dict, answer: str) -> Grade:
     tokens = normalise(answer)
     keywords = question.get("keywords") or {}
     for wrong in keywords.get("wrong") or []:
-        if any(_matches(tokens, p, skip_negated=True) for p in wrong.get("any", [])):
+        if any(_matches(tokens, p, wrong_idea=True) for p in wrong.get("any", [])):
             return Grade(0.0, wrong.get("misconception"), "keywords")
     required = keywords.get("required") or []
     if not required:

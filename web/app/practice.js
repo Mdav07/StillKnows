@@ -184,7 +184,7 @@ function halfLifeText(result) {
   const before = result.half_life_before_days;
   const now = result.half_life_days < 1 ? "less than a day" : `about ${days(result.half_life_days)}`;
   if (before === undefined) return now;
-  return before === null ? `${now} (first forecast)` : `${days(before)} → ${days(result.half_life_days)}`;
+  return before === null ? now : `${days(before)} → ${days(result.half_life_days)}`;
 }
 
 function renderFeedback(view, state, result, unsure = false) {
@@ -230,7 +230,7 @@ function renderFeedback(view, state, result, unsure = false) {
     explanation,
     hint ? hint.out : hintList(state),
     h("dl", { class: "tiles" },
-      tile("Memory half-life for this idea", halfLifeText(result)),
+      tile(result.half_life_before_days === null ? "Memory half-life (first forecast)" : "Memory half-life for this idea", halfLifeText(result)),
       tile("Next review", `in ${days(result.next_review_days)}`)),
     grader ? h("p", { class: "small muted" }, grader) : null,
     h("div", { class: "actions" }, retry, hint?.button, next)));

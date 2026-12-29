@@ -56,3 +56,16 @@ Primary method (fixed before scoring): steady state (alpha I + beta L)^-1 with a
 | heat_kernel_t3 | 82 | 0.185 | -0.041 / -0.006 | 0.096 / 0.128 | 0, 0 |
 | direct_wiring_no_diffusion | 68 | 0.331 | 0.084 / 0.123 | 0.239 / 0.269 | 0, 0 |
 | direct_wiring_no_diffusion | 82 | 0.183 | -0.022 / 0.007 | 0.102 / 0.125 | 0, 0 |
+
+## Do the skill tags feel the wiring? (no outcome data used)
+
+8 skills, 28 pairs, 82 regions, 200 scrambles per control. Real and scrambled relatedness are compared across skill pairs; r = 1 means scrambling changes nothing about which pairs rank as related.
+
+| Definition | control | r(real, scrambled) mean / min / max | rank r mean | mean abs change / sd of real |
+| --- | --- | --- | --- | --- |
+| Before: all regions | degree | 0.998 / 0.997 / 0.999 | 0.997 | 0.07 |
+| Before: all regions | degree_length | 0.999 / 0.998 / 0.999 | 0.998 | 0.05 |
+| After: unshared only | degree | 0.049 / -0.616 / 0.571 | 0.108 | 0.94 |
+| After: unshared only | degree_length | 0.602 / -0.112 / 0.845 | 0.544 | 0.59 |
+
+Regions per skill: 18 to 34 of 82. Off-diagonal relatedness, real wiring: before 0.580 to 0.919, after 0.007 to 0.018. The definition was changed because of this structural check alone. It was the one alternative tried. The new values are much smaller, so any fitted gamma is on a different scale.

@@ -53,6 +53,7 @@ function ageGate(message) {
     async start() {
       const { token } = await api.createStudent();
       if (!view.current()) return;
+      clearToken(); // drops the sample label left by an earlier demo attempt
       setToken(token);
       if (location.hash === "#practice") route();
       else location.hash = "#practice";

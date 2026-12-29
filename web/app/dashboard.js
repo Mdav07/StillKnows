@@ -102,7 +102,7 @@ const wiringText = (inForecast) => inForecast
   : "Brain wiring is not part of this forecast. It does not change your numbers or which questions you get.";
 
 function recallCell(label, value) {
-  return h("td", { "data-label": label }, percent(value),
+  return h("td", { "data-label": label }, value < 0.005 ? "under 1%" : percent(value),
     h("span", { class: "meter", "aria-hidden": "true" },
       h("span", { style: `width:${Math.round(value * 100)}%` })));
 }

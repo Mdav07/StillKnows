@@ -55,7 +55,12 @@
      "same speed",
      "steady speed",
      "at 12 km/s",
-     "keeps moving at"
+     "keeps moving at",
+     "carries on at",
+     "keeps going at",
+     "continues at",
+     "cruising at",
+     "wont slow down or speed up"
     ],
     [
      "no net force",
@@ -69,7 +74,20 @@
      "nothing pushing",
      "nothing acts",
      "nothing to slow",
-     "nothing to change"
+     "nothing to change",
+     "no overall force",
+     "no unbalanced force",
+     "total force is zero",
+     "total force is nothing",
+     "net force is nothing",
+     "resultant force is zero",
+     "resultant force is 0",
+     "net force is 0",
+     "nothing pushing or pulling",
+     "nothing is pushing",
+     "nothing is slowing",
+     "nothing slows",
+     "nothing to stop"
     ]
    ],
    "wrong": [
@@ -161,7 +179,22 @@
      "no longer pulls",
      "string no longer",
      "no inward force",
-     "no longer a force"
+     "no longer a force",
+     "no overall force",
+     "no unbalanced force",
+     "total force is zero",
+     "total force is nothing",
+     "net force is nothing",
+     "resultant force is zero",
+     "resultant force is 0",
+     "net force is 0",
+     "nothing pushing or pulling",
+     "nothing is pushing",
+     "no horizontal force",
+     "string isnt pulling",
+     "string isnt tugging",
+     "nothing is holding",
+     "nothing holding"
     ]
    ],
    "wrong": [
@@ -267,7 +300,21 @@
      "zero net force",
      "no net force",
      "no net forces",
-     "no resultant force"
+     "no resultant force",
+     "no overall force",
+     "no unbalanced force",
+     "total force is zero",
+     "total force is nothing",
+     "net force is nothing",
+     "resultant force is zero",
+     "resultant force is 0",
+     "net force is 0",
+     "nothing pushing or pulling",
+     "nothing is pushing",
+     "forces cancel",
+     "forces have to cancel",
+     "not speeding up or slowing down",
+     "isnt speeding up"
     ]
    ],
    "wrong": [
@@ -366,7 +413,19 @@
      "cancel",
      "cancels",
      "cancelled",
-     "canceled"
+     "canceled",
+     "no overall force",
+     "no unbalanced force",
+     "total force is zero",
+     "total force is nothing",
+     "net force is nothing",
+     "resultant force is zero",
+     "resultant force is 0",
+     "net force is 0",
+     "nothing pushing or pulling",
+     "nothing is pushing",
+     "no net force",
+     "no resultant force"
     ]
    ],
    "wrong": [
@@ -457,7 +516,19 @@
      "cancel",
      "cancels",
      "cancelled",
-     "canceled"
+     "canceled",
+     "no overall force",
+     "no unbalanced force",
+     "total force is zero",
+     "total force is nothing",
+     "net force is nothing",
+     "resultant force is zero",
+     "resultant force is 0",
+     "net force is 0",
+     "nothing pushing or pulling",
+     "nothing is pushing",
+     "no net force",
+     "no resultant force"
     ]
    ],
    "wrong": [
@@ -607,7 +678,10 @@
      "doesn't change",
      "stays",
      "no change",
-     "not change"
+     "not change",
+     "nothing happens",
+     "remains",
+     "no difference"
     ]
    ],
    "wrong": [
@@ -867,7 +941,12 @@
      "wall exerts",
      "force of the wall",
      "by the wall",
-     "wall on the skater"
+     "wall on the skater",
+     "its the wall",
+     "from the wall",
+     "wall shoves",
+     "wall shoving",
+     "wall applies"
     ]
    ],
    "wrong": [
@@ -943,7 +1022,11 @@
      "different bodies",
      "two different",
      "separate objects",
-     "different things"
+     "different things",
+     "doesnt affect the cart",
+     "does not affect the cart",
+     "only the forces on the cart",
+     "only the net force on the cart"
     ],
     [
      "net force",
@@ -1122,12 +1205,19 @@
      "equal to g",
      "is g",
      "due to gravity",
-     "of gravity"
+     "of gravity",
+     "acceleration of g",
+     "acceleration is still g",
+     "accelerates at g"
     ],
     [
      "down",
      "downward",
-     "downwards"
+     "downwards",
+     "toward the ground",
+     "towards the ground",
+     "toward the earth",
+     "towards the earth"
     ]
    ],
    "wrong": [
@@ -1303,7 +1393,9 @@
     [
      "down",
      "downward",
-     "downwards"
+     "downwards",
+     "falling",
+     "dropping"
     ]
    ],
    "wrong": [
@@ -1474,14 +1566,21 @@
      "same time",
      "together",
      "simultaneously",
-     "same instant"
+     "same instant",
+     "tie",
+     "neither",
+     "same moment",
+     "at once"
     ],
     [
      "vertical",
      "vertically",
      "gravity",
      "downward acceleration",
-     "same height"
+     "same height",
+     "same g",
+     "drops",
+     "downward speed"
     ]
    ],
    "wrong": [
@@ -1718,7 +1817,9 @@
   "keywords": {
    "required": [
     [
-     "friction"
+     "friction",
+     "rubs",
+     "rubbing"
     ],
     [
      "opposite",
@@ -1834,7 +1935,10 @@
      "any": [
       "friction acts backward",
       "friction is backward",
-      "friction pushes it backward"
+      "friction pushes it backward",
+      "it acts backwards",
+      "but acts backwards",
+      "engine force that pushes"
      ],
      "misconception": "friction_opposes_motion"
     }
@@ -2089,7 +2193,10 @@
      "changes direction",
      "backward",
      "backwards",
-     "opposite direction"
+     "opposite direction",
+     "heads back",
+     "goes back",
+     "head back"
     ],
     [
      "zero",
@@ -2099,7 +2206,9 @@
      "starting point",
      "where it started",
      "starting position",
-     "start position"
+     "start position",
+     "ends where",
+     "ends up where"
     ]
    ],
    "wrong": [
