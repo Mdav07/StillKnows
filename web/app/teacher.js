@@ -6,7 +6,7 @@ const RANK = { fix: 0, review_now: 1, wait: 2 };
 const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 const listed = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
-/** The same order as the student's own page, so the two never disagree. */
+/** Due ideas in the same order as the student's next steps, then the rest by review date. */
 const byUrgency = (skills) => [...skills].sort((a, b) => RANK[a.action.kind] - RANK[b.action.kind]
   || (a.action.kind === "wait" ? a.next_review_days - b.next_review_days : a.recall_now - b.recall_now));
 
@@ -20,7 +20,7 @@ function actions(data) {
     out.push({
       what: `Talk through one wrong idea: “${idea.name}”`,
       why: `Their practice answers pointed to it ${times(idea.count)}, in ${idea.skill_name}.`,
-      how: idea.confrontation,
+      how: `Ask them to explain it first. If the wrong idea is still there, try this: ${idea.confrontation}`,
     });
   }
   const next = acting.slice(0, 3);
@@ -66,7 +66,7 @@ function ideaTable(data) {
       h("td", { "data-label": columns[1] }, k.action.kind === "wait" ? `In ${days(k.next_review_days)}` : h("strong", {}, "Today")),
       h("td", { "data-label": columns[2] }, percent(k.recall_now)),
       h("td", { "data-label": columns[3] }, percent(k.recall_7)),
-      h("td", { "data-label": columns[4] }, (wrong.get(k.name) ?? ["None seen"]).join("; "))))));
+      h("td", { "data-label": columns[4] }, (wrong.get(k.name) ?? ["None to show now"]).join("; "))))));
 }
 
 export async function renderTeacher(view) {
