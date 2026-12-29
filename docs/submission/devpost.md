@@ -72,7 +72,7 @@ We simulated 500 students, 6 skills each, with the same five practices per skill
 - **Seven days after,** cramming scored higher in 6 of 8 and tied in one. The better fixed schedule beat ours in 6 of 8.
 - **28 days after,** it came out ahead only for the two power-law learners, by about 1 point or less, which is too small to matter.
 
-The likely reason: the rule ignores the quiz date, and typically uses up its practices in the first three days while the other schedules are still practising on day 14. Timed from each schedule's own last practice it does better, though not for every learner. Our next step is to hold one practice back for quiz day. **That is not built.** Full tables: [docs/EVALUATION.md](https://github.com/rajarshi51382/StillKnows/blob/master/docs/EVALUATION.md).
+The likely reason: the rule ignores the quiz date, and typically uses up its practices in the first three days while the other schedules are still practising on day 14. Timed from each schedule's own last practice it does better, though not for every learner. We then tried the obvious fix, still in simulation: hold one of the five practices back for quiz day, a rule we fixed before running it. It beat our current scheduler for all 8 learner types one day after the quiz and 7 of 8 a week after, but still usually trailed the best simple schedule. **The app does not do this yet.** Full tables: [docs/EVALUATION.md](https://github.com/rajarshi51382/StillKnows/blob/master/docs/EVALUATION.md).
 
 ## Challenges
 
@@ -102,6 +102,6 @@ No student has used StillKnows in a study, and we have no evidence yet that it i
 | B. Brain | Does our memory map match brain activity on exam questions? (exploratory) | Drop the map if it does no better than without wiring, or than 95% of scrambles | **Not run** |
 | C. Students | After 28 days, help off, can students solve new problems better than with fixed spacing? | Randomized trial, 188 enrolled so 75 per group finish | **Not run** |
 
-First, though, we need to fix the scheduler: reserve a practice for quiz day and rerun the simulation. Before any student trial: physics teacher review of the content, ethics approval and parental consent, and a 40-student pilot. If the wiring loses Gate A, it comes out, and we publish that.
+First, though, the scheduler needs to know the quiz date. Reserving one practice helped in simulation but was not enough to beat simple schedules, so that needs more work. Before any student trial: physics teacher review of the content, ethics approval and parental consent, and a 40-student pilot. If the wiring loses Gate A, it comes out, and we publish that.
 
 *Data: ENIGMA Toolbox (BSD-3). HCP1065 atlas, Yeh 2022 (CC BY-SA 4.0). Data were provided in part by the Human Connectome Project, WU-Minn Consortium.*
