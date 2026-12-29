@@ -1,0 +1,279 @@
+[
+ {
+  "id": "memory_retrieval",
+  "name": "Retrieving a learned fact or rule",
+  "regions": [
+   "Lhippo",
+   "Rhippo",
+   "L_precuneus",
+   "R_precuneus",
+   "L_isthmuscingulate",
+   "R_isthmuscingulate",
+   "L_posteriorcingulate",
+   "R_posteriorcingulate",
+   "L_inferiorparietal",
+   "R_inferiorparietal"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analysis of 167 memory imaging studies (2,856 participants): retrieval leans on the posterior hippocampus and default mode network. The atlas here has only a whole hippocampus.",
+    "url": "https://doi.org/10.1002/hipo.22387",
+    "strength": "strong"
+   },
+   {
+    "note": "Meta-analysis: episodic and semantic retrieval share posterior cingulate/retrosplenial, left inferior parietal and medial prefrontal default-network regions. Precuneus is included here as part of that network; the abstract does not name it.",
+    "url": "https://doi.org/10.1016/j.neuropsychologia.2015.11.006",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "force_reasoning",
+  "name": "Reasoning about forces in a physics problem",
+  "regions": [
+   "L_rostralmiddlefrontal",
+   "R_rostralmiddlefrontal",
+   "L_caudalmiddlefrontal",
+   "R_caudalmiddlefrontal",
+   "L_lateralorbitofrontal",
+   "R_lateralorbitofrontal",
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_inferiorparietal",
+   "R_inferiorparietal",
+   "L_isthmuscingulate",
+   "R_isthmuscingulate"
+  ],
+  "evidence": [
+   {
+    "note": "One fMRI study of 107 undergraduates solving conceptual force questions: dorsolateral prefrontal, posterior parietal, retrosplenial and motion areas were engaged. Accuracy alone did not predict activity.",
+    "url": "https://doi.org/10.1038/s41539-019-0059-8",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "intuitive_physics",
+  "name": "Predicting how objects will behave",
+  "regions": [
+   "L_precentral",
+   "R_precentral",
+   "L_caudalmiddlefrontal",
+   "R_caudalmiddlefrontal",
+   "L_superiorfrontal",
+   "R_superiorfrontal",
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_supramarginal",
+   "R_supramarginal"
+  ],
+  "evidence": [
+   {
+    "note": "fMRI experiments: a frontal and parietal network is engaged when people watch and predict physical events. It overlaps a general-purpose demand and action-planning system, so it is not physics-only. The specific atlas regions listed are our approximate mapping.",
+    "url": "https://doi.org/10.1073/pnas.1610344113",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "inhibit_intuition",
+  "name": "Resisting a tempting but wrong intuition",
+  "regions": [
+   "L_parsorbitalis",
+   "R_parsorbitalis",
+   "L_parstriangularis",
+   "R_parstriangularis",
+   "L_rostralmiddlefrontal",
+   "R_rostralmiddlefrontal",
+   "L_caudalanteriorcingulate",
+   "R_caudalanteriorcingulate",
+   "L_inferiorparietal",
+   "R_inferiorparietal"
+  ],
+  "evidence": [
+   {
+    "note": "25 physics PhDs judging naive ideas recruited inferior/middle frontal and anterior cingulate areas more than for control statements.",
+    "url": "https://doi.org/10.1038/s41539-021-00091-x",
+    "strength": "contested"
+   },
+   {
+    "note": "34 adolescents: counterintuitive problems raised parietal and prefrontal activity, but overlap with inhibitory-control tasks held only in parietal cortex, in areas tied to working memory and attention. This questions the inhibition reading.",
+    "url": "https://doi.org/10.1162/jocn_a_01854",
+    "strength": "contested"
+   }
+  ]
+ },
+ {
+  "id": "spatial_imagery",
+  "name": "Transforming directions and positions in the mind",
+  "regions": [
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_inferiorparietal",
+   "R_inferiorparietal",
+   "L_precentral",
+   "R_precentral"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analysis of mental rotation: consistent intraparietal sulcus activity, plus medial superior precentral cortex when motor simulation is favoured.",
+    "url": "https://doi.org/10.1162/jocn.2008.20013",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "visual_motion",
+  "name": "Picturing and tracking motion",
+  "regions": [
+   "L_lateraloccipital",
+   "R_lateraloccipital",
+   "L_middletemporal",
+   "R_middletemporal"
+  ],
+  "evidence": [
+   {
+    "note": "In one physics problem-solving study, the V5/MT+ motion area was engaged and coupled with attention and control areas. V5/MT+ only roughly matches these two atlas regions.",
+    "url": "https://doi.org/10.1038/s41539-019-0059-8",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "gravity_model",
+  "name": "Anticipating motion under gravity",
+  "regions": [
+   "L_insula",
+   "R_insula",
+   "L_supramarginal",
+   "R_supramarginal",
+   "L_superiortemporal",
+   "R_superiortemporal"
+  ],
+  "evidence": [
+   {
+    "note": "fMRI: the vestibular network (around the posterior insula and temporoparietal junction) was selectively engaged when visual acceleration matched natural gravity. Perceptual task, not physics problem solving. The specific atlas regions listed are our approximate mapping.",
+    "url": "https://doi.org/10.1126/science.1107961",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "arithmetic",
+  "name": "Calculating with numbers",
+  "regions": [
+   "L_inferiorparietal",
+   "R_inferiorparietal",
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_rostralmiddlefrontal",
+   "R_rostralmiddlefrontal",
+   "L_caudalmiddlefrontal",
+   "R_caudalmiddlefrontal"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analyses of fMRI studies of number and calculation tasks: common activity including the inferior parietal lobule, with operation-specific prefrontal areas.",
+    "url": "https://doi.org/10.1016/j.neuroimage.2010.10.009",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "relational_reasoning",
+  "name": "Reasoning about proportions and relations",
+  "regions": [
+   "L_inferiorparietal",
+   "L_supramarginal"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analysis: reasoning-related posterior parietal activity concentrates in the left inferior parietal lobe and overlaps with mathematical cognition.",
+    "url": "https://doi.org/10.3389/fnhum.2014.01042",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "working_memory",
+  "name": "Holding several quantities in mind",
+  "regions": [
+   "L_rostralmiddlefrontal",
+   "R_rostralmiddlefrontal",
+   "L_caudalmiddlefrontal",
+   "R_caudalmiddlefrontal",
+   "L_superiorfrontal",
+   "R_superiorfrontal",
+   "L_parsopercularis",
+   "R_parsopercularis",
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_inferiorparietal",
+   "R_inferiorparietal"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analysis of 24 n-back studies: robust premotor, dorsolateral and ventrolateral prefrontal, and posterior parietal activation.",
+    "url": "https://doi.org/10.1002/hbm.20131",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "semantic_knowledge",
+  "name": "Understanding and putting ideas into words",
+  "regions": [
+   "L_inferiorparietal",
+   "L_middletemporal",
+   "L_fusiform",
+   "L_parahippocampal",
+   "L_superiorfrontal",
+   "L_parstriangularis",
+   "L_medialorbitofrontal",
+   "L_posteriorcingulate"
+  ],
+  "evidence": [
+   {
+    "note": "Meta-analysis of 120 studies of semantic processing: a mainly left-sided network of angular gyrus, temporal, fusiform, parahippocampal, prefrontal and posterior cingulate areas.",
+    "url": "https://doi.org/10.1093/cercor/bhp055",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "causal_perception",
+  "name": "Seeing what causes what in an interaction",
+  "regions": [
+   "R_rostralmiddlefrontal",
+   "R_caudalmiddlefrontal",
+   "R_inferiorparietal",
+   "R_supramarginal"
+  ],
+  "evidence": [
+   {
+    "note": "One fMRI study of colliding balls: right middle frontal gyrus and right inferior parietal lobule were more active for causal than non-causal events.",
+    "url": "https://doi.org/10.1016/j.cogbrainres.2004.12.001",
+    "strength": "mixed"
+   }
+  ]
+ },
+ {
+  "id": "mass_inference",
+  "name": "Judging the role of mass",
+  "regions": [
+   "L_supramarginal",
+   "R_supramarginal",
+   "L_superiorparietal",
+   "R_superiorparietal",
+   "L_caudalmiddlefrontal",
+   "R_caudalmiddlefrontal"
+  ],
+  "evidence": [
+   {
+    "note": "fMRI decoding: parietal and frontal physical-inference regions carried information about object mass that generalised across scenes. One study, viewing videos. The specific atlas regions listed are our approximate mapping.",
+    "url": "https://doi.org/10.7554/eLife.46619",
+    "strength": "mixed"
+   }
+  ]
+ }
+]

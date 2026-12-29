@@ -1,0 +1,269 @@
+{
+ "note": "Answers written by an AI agent that saw only the question, model answer and rubric (not the keyword lists). NOT student data. Held out: not read while tuning, only scored.",
+ "answers": {
+  "inertia_2": {
+   "correct": [
+    "it just keeps going 12 km/s in a straight line forever, nothing is pushing or pulling it so the net force is zero",
+    "Ok so people think it would slow down because the engine is off but it wont. Theres no resultant force on it out there, so its speed doesnt change and neither does its direction, it carries on dead straight at 12 km every second.",
+    "same speed, same direction. no net force = no change in motion"
+   ],
+   "wrong": [
+    "it slowly slows down and eventually stops because the engine isnt giving it any force anymore",
+    "it keeps going straight at 12 km/s because the force from the engine is still carrying it forward even after it turns off"
+   ]
+  },
+  "inertia_4": {
+   "correct": [
+    "goes off in a straight line along the tangent from where it was when the string broke, since nothing is pulling it sideways anymore (no net force on the table)",
+    "The ball doesnt keep curving. It shoots off straight, tangent to the circle, in whatever direction it was heading right at that moment. The string was the only thing dragging it inward and now thats gone so there's zero net horizontal force.",
+    "straight line, tangent to circle, same way it was already moving. the string cant pull it now so no net force"
+   ],
+   "wrong": [
+    "it flies straight outwards away from the center because of centrifugal force once the string isnt holding it",
+    "it keeps curving for a bit and then gradually straightens out, because it still has some of the circular motion stored in it"
+   ]
+  },
+  "inertia_6": {
+   "correct": [
+    "150 N. its going a steady speed in a straight line so forces have to cancel out, net force = 0",
+    "The backwards force is also 150 newtons. I know this becuase the sled isnt accelerating at all, constant velocity means the resultant is zero, so whatever drags it back must match the rope.",
+    "its 150N backwards, velocity not changing so no net force, so friction + air stuff = the pull"
+   ],
+   "wrong": [
+    "less than 150 N, because if it was 150 the sled wouldnt be able to move forward",
+    "150 N because of newtons third law, every action has an equal and opposite reaction so the sled pulls back the same"
+   ]
+  },
+  "net_2": {
+   "correct": [
+    "weight pulling down, normal force from table pushing up, they cancel so net is 0",
+    "So theres gravity acting downward on the book and then the table pushes upwards on it (the normal force). The book isnt going anywhere so these are equal and the overall force is nothing.",
+    "gravity (down) and the normal reaction of the table (up). resultant = zero N"
+   ],
+   "wrong": [
+    "only gravity acts on it, the table is just in the way so it doesnt push. net force is zero because its not moving",
+    "gravity down and normal force up, so the net force is double the weight of the book"
+   ]
+  },
+  "net_4": {
+   "correct": [
+    "700 N, pointing up. net force is 0 since shes not speeding up or slowing down",
+    "Air resistance has to be 700 newtons acting upward, against the fall. Constant speed in a straight line means the forces are balanced, so theres no resultant force at all.",
+    "drag = 700N upwards, total force = nothing"
+   ],
+   "wrong": [
+    "air resistance is less than 700 N upwards because they are still falling, so the net force is downwards",
+    "700 N upwards so the net force is 1400 N"
+   ]
+  },
+  "net_6": {
+   "correct": [
+    "its at rest so net force = 0. that means left + right = 90, so 40 + R = 90, R = 50 N",
+    "The sign isnt moving so everything up has to equal everything down. Down is 90 N of weight. Left rope already does 40 of it which leaves 50 newtons for the right one.",
+    "forces balance bc its not accelerating. up = 90N total. 90-40 = 50N from the right rope"
+   ],
+   "wrong": [
+    "the two ropes have to pull equally so the right one is 40 N too",
+    "the sign is at rest so the right rope has to hold the weight plus cancel the left one, 90 + 40 = 130 N"
+   ]
+  },
+  "second_2": {
+   "correct": [
+    "nothing happens to it, a = F/m so 2F/2m is still F/m",
+    "The acceleration doesnt change. Doubling the force would make it twice as big but doubling the mass halves it again, since acceleration is force divided by mass, so they cancel out.",
+    "stays the same. both top and bottom of F/m get x2"
+   ],
+   "wrong": [
+    "it doubles because the force is doubled and more force means more acceleration",
+    "it goes down to half because the trolley is heavier now and heavier things accelerate slower"
+   ]
+  },
+  "second_4": {
+   "correct": [
+    "a = (12-0)/6 = 2 m/s^2. F = ma = 1500*2 = 3000 N",
+    "first you find how fast its speeding up, 12 m/s gained over 6 seconds so 2 metres per second squared. then times the mass 1500 and you get 3000 newtons net",
+    "2 m/s2 accel, so force is 3 kN"
+   ],
+   "wrong": [
+    "F = 1500 x 12 = 18000 N",
+    "a = 12/6 = 2 m/s^2, then F = m/a = 1500/2 = 750 N"
+   ]
+  },
+  "second_6": {
+   "correct": [
+    "35 - 10 = 25 N overall, 25 / 5 = 5 m/s^2",
+    "friction takes away 10 of the 35 newtons so theres only 25 N actually accelerating the box. divide by 5 kg and its 5 metres per second squared forward",
+    "net = 25N. a = F/m = 5 m/s/s"
+   ],
+   "wrong": [
+    "a = 35/5 = 7 m/s^2",
+    "net force is 35+10 = 45 N so a = 45/5 = 9 m/s^2"
+   ]
+  },
+  "third_2": {
+   "correct": [
+    "the wall pushes the skater! its the reaction to the skater pushing on the wall, same size opposite direction",
+    "Its not the skaters own push that moves them, that one acts on the wall. The thing that moves them is the force from the wall back on their hands, which is the third law partner of their push.",
+    "force from the wall on the skater, paired w/ the skaters push on the wall (newton 3)"
+   ],
+   "wrong": [
+    "the skaters push makes them move because they're the one using their muscles, the wall cant push since its not alive",
+    "the normal force from the ground pushes them backwards after they push the wall"
+   ]
+  },
+  "third_4": {
+   "correct": [
+    "those two forces dont cancel cuz one is on the cart and one is on the horse. for the cart you only look at forces on the cart, and if the horses pull beats friction it speeds up",
+    "The equal forces act on different things. Whether the cart accelerates depends just on whats acting on the cart itself, the forward pull from the horse and the backward drag, and the pull is bigger so there is a net force forward.",
+    "pair is on 2 different objects so cant cancel each other. cart only cares about the net force on IT"
+   ],
+   "wrong": [
+    "the horse pulls a little bit harder than the cart pulls back, thats why it can speed up",
+    "it cant really, the forces are equal so they cancel. it only speeds up at the start before the cart starts pulling back"
+   ]
+  },
+  "third_6": {
+   "correct": [
+    "same size force on both, opposite directions. the mosquito has basically no mass so it gets a crazy acceleration and splats, the bus is huge so it barely changes",
+    "Newtons third law says the bus hits the mosquito exactly as hard as the mosquito hits the bus. It doesnt feel like it but its true. a = F/m so the tiny bug accelerates massivly and the heavy bus hardly at all.",
+    "forces are equal n opposite. diff outcome is bc of mass: small mass = big accel, big mass = tiny accel"
+   ],
+   "wrong": [
+    "the bus puts a way bigger force on the mosquito because its bigger and moving faster, thats why the mosquito gets squished",
+    "the forces arent different, they are equal and opposite so they cancel, but the mosquito is weaker so it breaks"
+   ]
+  },
+  "fall_2": {
+   "correct": [
+    "velocity is 0 for that instant, acceleration is still 9.8 m/s^2 down",
+    "At the top it stops moving for a split second so v = zero. But gravity doesnt switch off, so its still accelerating downward at g, about 9.8 meters per second squared.",
+    "v=0, a = g (9.81) pointing towards the ground"
+   ],
+   "wrong": [
+    "both are zero because it stops at the top",
+    "velocity is zero and the acceleration is 9.8 upwards at the top before it changes to downwards"
+   ]
+  },
+  "fall_4": {
+   "correct": [
+    "they hit at the same time bc theres no air up there to slow the feather, and gravity gives both the same acceleration",
+    "Both reach the ground together. On earth the feather floats down slowly because of air resistance but the moon has no atmosphere, and the moons gravity accelerates every object equally no matter its mass.",
+    "land together. no air drag, same g for both"
+   ],
+   "wrong": [
+    "they land together because there is no gravity on the moon so they both just float down at the same speed",
+    "the hammer lands first since its heavier so the moons gravity pulls it harder, even with no air"
+   ]
+  },
+  "fall_6": {
+   "correct": [
+    "10 m/s downwards",
+    "v = u - gt = 20 - 10*3 = -10, so its going 10 m/s and the minus means its now coming down",
+    "after 2 sec its at the top with zero speed, then one more second of falling gives 10 m/s, heading down"
+   ],
+   "wrong": [
+    "v = 20 - 30 = -10 m/s, so 10 m/s upwards",
+    "it stops at the top so after 3 s it is 0 m/s... actually gravity slows it so 20 - 10 = 10 m/s upward"
+   ]
+  },
+  "proj_2": {
+   "correct": [
+    "stays right under the plane the whole way. someone on the ground sees a parabola bc it keeps the planes forward speed while falling faster and faster",
+    "From the pilots view the parcel is just dropping straight beneath them, it doesnt lag behind. That's because it still has the same horizontal velocity as the plane. Ground observers see it curve down as it goes forward and accelerates downward.",
+    "directly below the plane. ground sees curved path. horizontal velocity doesnt change"
+   ],
+   "wrong": [
+    "it falls behind the plane because nothing is pushing it forward anymore, and from the ground it looks like a curve",
+    "it stays under the plane, and someone on the ground sees it fall in a straight diagonal line"
+   ]
+  },
+  "proj_4": {
+   "correct": [
+    "same time. the sideways speed doesnt affect the falling at all, both start with no vertical speed and fall the same way",
+    "Neither wins, they tie. B goes way further across but horizontal and vertical motion are independent, and vertically the two marbles are doing exactly the same thing from the same height.",
+    "they land together bc vertical motion is identical for A and B, horizontal motion doesnt matter"
+   ],
+   "wrong": [
+    "A hits first because B has to travel a longer path so it takes more time",
+    "B gets there first because it was fired so it has more speed than a marble that was just dropped"
+   ]
+  },
+  "proj_6": {
+   "correct": [
+    "20 = 5t^2 so t = 2 s. x = 8 x 2 = 16 m",
+    "look at the vertical first: starts at 0 downward speed, falls 20 m with g=10, takes 2 seconds. sideways it keeps doing 8 m/s for those 2 seconds so lands 16 metres out",
+    "time = sqrt(2*20/10) = 2s, distance from building 16m"
+   ],
+   "wrong": [
+    "t = 20/8 = 2.5 s and it lands 20 m away",
+    "20 = 10 t^2 so t = 1.4 s, then 8 x 1.4 = 11.3 m"
+   ]
+  },
+  "friction_2": {
+   "correct": [
+    "20 N, pointing the opposite way to my push",
+    "Friction is only as big as it needs to be. The crate isnt moving so it has to cancel my 20 newtons exactly, so 20 N backwards against the push.",
+    "its not 50, its 20N against the direction im pushing"
+   ],
+   "wrong": [
+    "50 N opposite to the push, thats why it doesnt move",
+    "20 N in the same direction as the push"
+   ]
+  },
+  "friction_4": {
+   "correct": [
+    "friction from the table pushes against the way its sliding so it keeps slowing down till it stops",
+    "The book stops because the table exerts a kinetic friction force on it in the backwards direction. Nothing is pushing it forward after the shove, so that friction is unbalanced and decelerates it.",
+    "table friction acts opposite to its motion = slows it down"
+   ],
+   "wrong": [
+    "the force of the shove gradually runs out and when its all used up the book stops",
+    "it stops because moving things naturally come to rest unless you keep pushing them"
+   ]
+  },
+  "friction_6": {
+   "correct": [
+    "friction, from the road on the tires, pointing forwards",
+    "Its actually friction! The wheels try to push backwards on the ground and the ground pushes the car forward through friction. Without it (like on ice) you'd just spin.",
+    "the road exerts a forward frictional force on the driving wheels"
+   ],
+   "wrong": [
+    "the engine force pushes the car forward, the engine exerts it",
+    "friction from the road, but it acts backwards so really the engines thrust is what moves it forward"
+   ]
+  },
+  "graph_2": {
+   "correct": [
+    "accel = 8/4 = 2 m/s^2, distance = area of triangle = 1/2*4*8 = 16 m",
+    "the gradient gives you acceleration which is 2 metres per sec squared, and then the space under the line is how far it went, thats 16 meters",
+    "a=2 m/s2. d=16m"
+   ],
+   "wrong": [
+    "acceleration is 2 m/s^2 and distance is 8 x 4 = 32 m",
+    "acceleration = 8 m/s^2 and it travels 16 m"
+   ]
+  },
+  "graph_4": {
+   "correct": [
+    "theyre speeding up. the slope of a position time graph is velocity and the slope keeps getting bigger",
+    "The runner is going faster and faster. You can tell because how steep the line is at any point tells you their speed, and its getting steeper as time goes on.",
+    "speed increasing, gradient = velocity and gradient goes up"
+   ],
+   "wrong": [
+    "they are running uphill because the graph gets steeper",
+    "the runner is speeding up because the area under the curve is getting bigger"
+   ]
+  },
+  "graph_6": {
+   "correct": [
+    "it moves forward slowing down, stops at t=3s, then goes backwards getting faster. displacement = 0 cuz the two triangles cancel",
+    "For the first 3 seconds the object is going the positive way but losing speed until its stopped. After that it turns around and speeds up the other direction. It covers +9 m then -9 m so overall displacement is zero.",
+    "slows down to rest at 3 s, reverses, speeds up negative way. areas above and below cancel so displacement 0 m"
+   ],
+   "wrong": [
+    "it slows down the whole 6 seconds since the line is going down, and the displacement is zero",
+    "it slows, stops at 3 s then comes back speeding up, displacement is 18 m"
+   ]
+  }
+ }
+}

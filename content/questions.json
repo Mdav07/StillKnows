@@ -1,0 +1,2125 @@
+[
+ {
+  "id": "inertia_1",
+  "skill_id": "inertia",
+  "kind": "mc",
+  "prompt": "A curling stone has left the thrower's hand and is sliding across very smooth ice. Ignore friction and air. Which forces act on the stone?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Gravity, the ice pushing up, and the force of the throw pushing forwards",
+    "misconception": "impetus"
+   },
+   {
+    "id": "b",
+    "text": "Gravity downwards and the ice pushing up",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "Only the forward force it got from the throw",
+    "misconception": "impetus"
+   },
+   {
+    "id": "d",
+    "text": "None at all, because its velocity is not changing",
+    "misconception": "no_forces_when_balanced"
+   }
+  ],
+  "answer": "b",
+  "explanation": "After release nothing pushes the stone forwards. Gravity and the ice's push act and cancel, so the stone keeps its velocity.",
+  "hints": [
+   "For each force you want to list, name the object that exerts it right now.",
+   "The hand is no longer touching the stone. What is still in contact with it, and what pulls on it from a distance?"
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "inertia_2",
+  "skill_id": "inertia",
+  "kind": "written",
+  "prompt": "A space probe far from every planet and star is moving at 12 km/s when its engine switches off. Describe its motion from then on, and explain why.",
+  "answer": "It keeps a constant velocity: the same speed of 12 km/s in a straight line, because there is no net force on it to change its motion.",
+  "rubric": [
+   "Speed stays the same",
+   "Direction stays the same (straight line)",
+   "Reason: no net force acts"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "constant velocity",
+     "same velocity",
+     "constant speed",
+     "same speed",
+     "steady speed",
+     "at 12 km/s",
+     "keeps moving at"
+    ],
+    [
+     "no net force",
+     "no net forces",
+     "no resultant force",
+     "no force",
+     "no forces",
+     "zero net force",
+     "net force is zero",
+     "nothing pushes",
+     "nothing pushing",
+     "nothing acts",
+     "nothing to slow",
+     "nothing to change"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "will slow down",
+      "gradually slows",
+      "slowly stops",
+      "will eventually stop",
+      "it runs out of",
+      "force runs out",
+      "wears off"
+     ],
+     "misconception": "impetus"
+    }
+   ]
+  },
+  "explanation": "With no net force, velocity cannot change. No engine is needed to keep moving, only to change speed or direction.",
+  "hints": [
+   "Ask what, if anything, is acting on the probe once the engine is off.",
+   "Velocity changes only when something makes it change. Look for that something out there."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "inertia_3",
+  "skill_id": "inertia",
+  "kind": "mc",
+  "prompt": "You are standing on a bus that brakes sharply, and you lurch towards the front. What best explains this?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "A forward force is created on you when the bus brakes",
+    "misconception": "impetus"
+   },
+   {
+    "id": "b",
+    "text": "The bus's forward force is stored in you and is now released",
+    "misconception": "impetus"
+   },
+   {
+    "id": "c",
+    "text": "Your body tends to keep its velocity while the bus slows underneath you",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Gravity tilts towards the front of the bus while it brakes",
+    "misconception": null
+   }
+  ],
+  "answer": "c",
+  "explanation": "Nothing throws you forwards. Your feet are slowed with the bus, while the rest of you carries on until your muscles or a handrail push backwards.",
+  "hints": [
+   "Describe the scene as seen by someone standing on the pavement.",
+   "Compare what happens to the bus's velocity with what happens to yours in the first instant. Which one has something acting to change it?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "inertia_4",
+  "skill_id": "inertia",
+  "kind": "written",
+  "prompt": "A ball on a string is whirling in a circle on a frictionless table, seen from above. The string snaps. What path does the ball follow next, and why?",
+  "answer": "It moves in a straight line along the tangent to the circle at the point where the string broke, at constant speed, because there is no net force on it any more.",
+  "rubric": [
+   "Straight line",
+   "Along the tangent, in the direction it was moving at release",
+   "Reason: the string no longer pulls, so no net horizontal force"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "tangent",
+     "tangential",
+     "straight line",
+     "straight path"
+    ],
+    [
+     "no force",
+     "no forces",
+     "no net force",
+     "no net forces",
+     "no resultant force",
+     "nothing pulls",
+     "nothing is pulling",
+     "no longer pulls",
+     "string no longer",
+     "no inward force",
+     "no longer a force"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "keeps curving",
+      "will curve",
+      "continue in a circle",
+      "keeps going in a circle",
+      "spiral",
+      "spirals"
+     ],
+     "misconception": "outward_or_curved_path"
+    },
+    {
+     "any": [
+      "directly outward",
+      "straight out from the center",
+      "straight out from the centre",
+      "away from the center",
+      "away from the centre"
+     ],
+     "misconception": "outward_or_curved_path"
+    }
+   ]
+  },
+  "explanation": "The string's inward pull was the only thing bending the path. Without it the ball keeps the velocity it had at that instant.",
+  "hints": [
+   "What was the string doing to the ball's direction while it was attached?",
+   "Freeze the moment of the snap and draw an arrow for the ball's velocity. Then ask what is left to turn that arrow."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "inertia_5",
+  "skill_id": "inertia",
+  "kind": "mc",
+  "prompt": "A crate slides across a warehouse floor at a steady 2 m/s in a straight line while a worker pushes it with 40 N. What is the net force on the crate?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "40 N forwards, in the direction of the push",
+    "misconception": "force_gives_speed"
+   },
+   {
+    "id": "b",
+    "text": "A little above zero forwards, or the crate would stop",
+    "misconception": "impetus"
+   },
+   {
+    "id": "c",
+    "text": "It cannot be found without the crate's mass",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Zero",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "Constant velocity means zero net force. Friction must be 40 N backwards, exactly balancing the push.",
+  "hints": [
+   "Start from how the crate is moving, not from the push.",
+   "Is the velocity changing? Recall what that tells you about all the forces taken together."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "inertia_6",
+  "skill_id": "inertia",
+  "kind": "written",
+  "prompt": "A snowmobile tows a loaded sled in a straight line over level snow at a steady 6 m/s. The tow rope pulls the sled forwards with 150 N. How large is the total backward force on the sled, and why?",
+  "answer": "The backward force is 150 N. The sled has constant velocity, so the net force on it is zero and the resistance balances the rope's pull.",
+  "rubric": [
+   "Backward force is 150 N",
+   "Reason: constant velocity means zero net force"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "150",
+     "150n",
+     "equal",
+     "equals",
+     "same size",
+     "same as",
+     "balance",
+     "balanced",
+     "balances",
+     "balancing"
+    ],
+    [
+     "constant velocity",
+     "constant speed",
+     "steady",
+     "no acceleration",
+     "zero acceleration",
+     "not accelerating",
+     "net force is zero",
+     "zero net force",
+     "no net force",
+     "no net forces",
+     "no resultant force"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "less than 150",
+      "less than the pull",
+      "smaller than the pull",
+      "pull is greater than",
+      "pull is bigger than",
+      "rope pulls harder"
+     ],
+     "misconception": "force_gives_speed"
+    }
+   ]
+  },
+  "explanation": "Moving forwards does not require a net forward force. Only speeding up would.",
+  "hints": [
+   "Decide first whether the sled's velocity is changing.",
+   "Direction of travel and direction of net force are different things. What does an unchanging velocity require?"
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "net_1",
+  "skill_id": "net_force",
+  "kind": "mc",
+  "prompt": "Two people push a box from opposite sides: one with 30 N towards the east, the other with 50 N towards the west. What is the net horizontal force from these two pushes?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "80 N towards the west",
+    "misconception": "forces_ignore_direction"
+   },
+   {
+    "id": "b",
+    "text": "50 N towards the west",
+    "misconception": "biggest_force_wins"
+   },
+   {
+    "id": "c",
+    "text": "20 N towards the west",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "20 N towards the east",
+    "misconception": null
+   }
+  ],
+  "answer": "c",
+  "explanation": "Opposite forces subtract: 50 N west minus 30 N east leaves 20 N west.",
+  "hints": [
+   "Draw each push as an arrow from the box.",
+   "Choose one direction as positive and give each force a sign before combining them."
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "net_2",
+  "skill_id": "net_force",
+  "kind": "written",
+  "prompt": "A book lies at rest on a level table. Name the forces acting on the book and state the net force.",
+  "answer": "Gravity (its weight) pulls it down and the table's normal force pushes it up. They balance, so the net force is zero.",
+  "rubric": [
+   "Gravity or weight downwards",
+   "Upward normal force from the table",
+   "Net force zero"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "gravity",
+     "weight"
+    ],
+    [
+     "normal",
+     "table pushes",
+     "table pushing",
+     "support force",
+     "upward force",
+     "pushes up",
+     "pushing up",
+     "from the table"
+    ],
+    [
+     "zero",
+     "0",
+     "0n",
+     "balance",
+     "balanced",
+     "balances",
+     "balancing",
+     "cancel",
+     "cancels",
+     "cancelled",
+     "canceled"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "no forces act",
+      "there are no forces",
+      "no forces on"
+     ],
+     "misconception": "no_forces_when_balanced"
+    }
+   ]
+  },
+  "explanation": "Two real forces act. Being at rest tells you they add to zero, not that they are absent.",
+  "hints": [
+   "List what pulls or touches the book.",
+   "The book is not falling through the table. What must the table be doing, and what does 'stays at rest' say about the total?"
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "net_3",
+  "skill_id": "net_force",
+  "kind": "mc",
+  "prompt": "Two horizontal forces act on a small block: 3 N towards the north and 4 N towards the east. What is the size of the net force?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "5 N",
+    "misconception": null
+   },
+   {
+    "id": "b",
+    "text": "7 N",
+    "misconception": "forces_ignore_direction"
+   },
+   {
+    "id": "c",
+    "text": "4 N",
+    "misconception": "biggest_force_wins"
+   },
+   {
+    "id": "d",
+    "text": "1 N",
+    "misconception": null
+   }
+  ],
+  "answer": "a",
+  "explanation": "Perpendicular forces combine like the sides of a right triangle: the square root of 3 squared plus 4 squared is 5 N.",
+  "hints": [
+   "Sketch the two arrows tip to tail.",
+   "The arrows meet at a right angle. Which rule gives the third side of that triangle?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "net_4",
+  "skill_id": "net_force",
+  "kind": "written",
+  "prompt": "A parachutist of weight 700 N is falling straight down at a constant speed. How large is the air resistance, in which direction does it act, and what is the net force?",
+  "answer": "Air resistance is 700 N upwards, so the forces balance and the net force is zero.",
+  "rubric": [
+   "Air resistance is 700 N",
+   "It acts upwards",
+   "Net force is zero"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "700",
+     "700n"
+    ],
+    [
+     "up",
+     "upward",
+     "upwards"
+    ],
+    [
+     "zero",
+     "0",
+     "0n",
+     "balance",
+     "balanced",
+     "balances",
+     "balancing",
+     "cancel",
+     "cancels",
+     "cancelled",
+     "canceled"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "less than 700",
+      "smaller than 700",
+      "less than the weight",
+      "less than their weight"
+     ],
+     "misconception": "force_gives_speed"
+    }
+   ]
+  },
+  "explanation": "Constant velocity means zero net force, even while moving fast downwards.",
+  "hints": [
+   "What does 'constant speed in a straight line' say about the total force?",
+   "Only two forces matter here. Use what their sum must be to find the one you do not know."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "net_5",
+  "skill_id": "net_force",
+  "kind": "mc",
+  "prompt": "A ring is sliding to the right at 3 m/s on a frictionless table. Three horizontal forces act on it: 6 N to the left, 2 N to the left and 8 N to the right. What does the ring do while these forces act?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Stops immediately, because the forces balance",
+    "misconception": "no_forces_when_balanced"
+   },
+   {
+    "id": "b",
+    "text": "Gradually slows down and stops",
+    "misconception": "impetus"
+   },
+   {
+    "id": "c",
+    "text": "Speeds up to the right, because 8 N is the largest force",
+    "misconception": "biggest_force_wins"
+   },
+   {
+    "id": "d",
+    "text": "Keeps moving to the right at 3 m/s",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "The net force is 8 - 6 - 2 = 0, so the velocity stays as it is.",
+  "hints": [
+   "Combine all three forces before thinking about the motion.",
+   "Once you have the total, ask what that total does to a velocity the ring already has."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "net_6",
+  "skill_id": "net_force",
+  "kind": "written",
+  "prompt": "A sign weighing 90 N hangs at rest from two vertical ropes. The left rope pulls up with 40 N. With what force does the right rope pull? Show your reasoning.",
+  "answer": "The upward forces must add to the 90 N weight because the net force is zero, so the right rope pulls with 90 - 40 = 50 N.",
+  "rubric": [
+   "Uses zero net force at rest",
+   "Upward forces sum to 90 N",
+   "Right rope: 50 N"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "50",
+     "50n",
+     "fifty"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "130"
+     ],
+     "misconception": "forces_ignore_direction"
+    }
+   ]
+  },
+  "explanation": "At rest, up equals down: 40 N + T = 90 N, so T = 50 N. Ropes need not share a load equally.",
+  "hints": [
+   "Separate the forces into those pointing up and those pointing down.",
+   "The sign is not accelerating. Write that as an equation with one unknown."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "second_1",
+  "skill_id": "second_law",
+  "kind": "mc",
+  "prompt": "A net force of 10 N acts on a 2 kg cart. What is the cart's acceleration?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "20 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "b",
+    "text": "0.2 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "5 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "None: it moves at a steady 5 m/s",
+    "misconception": "force_gives_speed"
+   }
+  ],
+  "answer": "c",
+  "explanation": "a = F/m = 10 N / 2 kg = 5 m/s².",
+  "hints": [
+   "Which law links net force, mass and acceleration?",
+   "Rearrange that relation so the unknown is alone, and check that the units make sense."
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "second_2",
+  "skill_id": "second_law",
+  "kind": "written",
+  "prompt": "The net force on a trolley is doubled, and at the same time its mass is doubled by loading it. What happens to its acceleration? Explain.",
+  "answer": "The acceleration stays the same, because a = F/m and doubling both the force and the mass leaves the ratio unchanged.",
+  "rubric": [
+   "Acceleration unchanged",
+   "Reason: a = F/m, both factors double"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "same",
+     "unchanged",
+     "does not change",
+     "doesn't change",
+     "stays",
+     "no change",
+     "not change"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "acceleration doubles",
+      "acceleration will double",
+      "acceleration is doubled"
+     ],
+     "misconception": "only_force_matters"
+    }
+   ]
+  },
+  "explanation": "2F / 2m equals F/m.",
+  "hints": [
+   "Write the acceleration before and after, using symbols.",
+   "Put the factor of two in both places and simplify the fraction."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "second_3",
+  "skill_id": "second_law",
+  "kind": "mc",
+  "prompt": "A constant net force acts on a cart that starts from rest on a long straight track. What happens to the cart's speed while the force acts?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "It quickly reaches one speed set by the size of the force, then stays there",
+    "misconception": "force_gives_speed"
+   },
+   {
+    "id": "b",
+    "text": "It increases by equal amounts in equal times",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "It rises at first, then falls as the force gets used up",
+    "misconception": "impetus"
+   },
+   {
+    "id": "d",
+    "text": "It jumps at once to a constant value",
+    "misconception": "force_gives_speed"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A constant net force on a constant mass gives a constant acceleration, so speed grows steadily.",
+  "hints": [
+   "Think about which quantity of motion a force fixes.",
+   "The force and mass never change. Which quantity must therefore stay constant, and what does that mean for speed second by second?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "second_4",
+  "skill_id": "second_law",
+  "kind": "written",
+  "prompt": "A 1500 kg car speeds up steadily from rest to 12 m/s in 6 s. What net force acts on it? Show your working.",
+  "answer": "The acceleration is 12/6 = 2 m/s², so the net force is 1500 x 2 = 3000 N.",
+  "rubric": [
+   "Acceleration 2 m/s²",
+   "Net force 3000 N"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "3000",
+     "3000n",
+     "3 000",
+     "3 kn",
+     "3kn",
+     "three thousand"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "18000",
+      "18000n",
+      "18 000"
+     ],
+     "misconception": "force_gives_speed"
+    }
+   ]
+  },
+  "explanation": "First a = change in velocity / time = 2 m/s², then F = ma = 3000 N. Force goes with acceleration, not velocity.",
+  "hints": [
+   "You need the acceleration before you can find the force.",
+   "Work out how much the velocity changes each second, then use the second law."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "second_5",
+  "skill_id": "second_law",
+  "kind": "mc",
+  "prompt": "Two sleds sit on frictionless ice. One has mass m, the other 3m. Each is pushed from rest with the same force for the same time. How do their final speeds compare?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "They are equal",
+    "misconception": "only_force_matters"
+   },
+   {
+    "id": "b",
+    "text": "The heavier sled is 3 times as fast",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "The lighter sled is 9 times as fast",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "The lighter sled is 3 times as fast",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "a = F/m, so the light sled has three times the acceleration and, over the same time, three times the speed.",
+  "hints": [
+   "Compare the accelerations first.",
+   "With the force fixed, how does acceleration depend on mass? Then let both sleds accelerate for equal times."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "second_6",
+  "skill_id": "second_law",
+  "kind": "written",
+  "prompt": "A 5 kg box is pushed along a level floor with 35 N while friction pushes back with 10 N. What is the box's acceleration? Show your working.",
+  "answer": "The net force is 35 - 10 = 25 N forwards, so the acceleration is 25/5 = 5 m/s² forwards.",
+  "rubric": [
+   "Net force 25 N",
+   "Acceleration 5 m/s²"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "5 m s",
+     "5 m s2",
+     "5 m s²",
+     "5m s",
+     "5m s2",
+     "5m s²",
+     "5 ms",
+     "5 ms2",
+     "5ms",
+     "5 meters per second",
+     "5 metres per second",
+     "five"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "7 m s",
+      "7 m s2",
+      "7 m s²",
+      "7m s",
+      "7m s2",
+      "7m s²",
+      "7 ms",
+      "7 ms2",
+      "7ms",
+      "7 meters per second",
+      "7 metres per second"
+     ],
+     "misconception": "applied_not_net"
+    },
+    {
+     "any": [
+      "9 m s",
+      "9 m s2",
+      "9 m s²",
+      "9m s",
+      "9m s2",
+      "9m s²",
+      "9 ms",
+      "9 ms2",
+      "9ms",
+      "9 meters per second",
+      "9 metres per second"
+     ],
+     "misconception": "forces_ignore_direction"
+    }
+   ]
+  },
+  "explanation": "Combine the forces first, then divide by mass: 25 N / 5 kg = 5 m/s².",
+  "hints": [
+   "Which force belongs in the second law when more than one acts?",
+   "Friction points the opposite way to the push. Find what is left over before using the mass."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "third_1",
+  "skill_id": "third_law",
+  "kind": "mc",
+  "prompt": "A hammer strikes a nail and drives it into a plank. While they are touching, how does the hammer's force on the nail compare with the nail's force on the hammer?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "The hammer's force on the nail is larger, which is why the nail moves",
+    "misconception": "bigger_pushes_harder"
+   },
+   {
+    "id": "b",
+    "text": "They are equal in size and opposite in direction",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "Only the hammer exerts a force; the nail just receives it",
+    "misconception": "bigger_pushes_harder"
+   },
+   {
+    "id": "d",
+    "text": "The nail's force is larger, because it stops the hammer",
+    "misconception": null
+   }
+  ],
+  "answer": "b",
+  "explanation": "The two forces are one interaction, so they are equal. The nail moves because of all the forces on the nail: the hammer's push beats the wood's grip.",
+  "hints": [
+   "Ask what happens to the hammer's motion during the strike.",
+   "These two forces are partners in a single contact. What does the third law say about partners, whichever object moves?"
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "third_2",
+  "skill_id": "third_law",
+  "kind": "written",
+  "prompt": "A skater stands on frictionless wheels, pushes on a wall and rolls backwards. Which force makes the skater move, and where does it come from?",
+  "answer": "The wall pushes on the skater. It is the third-law partner of the skater's push on the wall and is equal and opposite to it.",
+  "rubric": [
+   "The force on the skater is from the wall",
+   "It pairs with the skater's push on the wall"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "wall pushes",
+     "wall pushing",
+     "push from the wall",
+     "force from the wall",
+     "wall exerts",
+     "force of the wall",
+     "by the wall",
+     "wall on the skater"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "own push moves",
+      "their push moves",
+      "their own force moves",
+      "skater's push moves"
+     ],
+     "misconception": "self_force"
+    }
+   ]
+  },
+  "explanation": "Only forces acting on the skater can move the skater. The skater's push acts on the wall.",
+  "hints": [
+   "List only the forces that act on the skater, not the ones the skater exerts.",
+   "What is touching the skater's hands while they push, and which way does it act on them?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "third_3",
+  "skill_id": "third_law",
+  "kind": "mc",
+  "prompt": "A book rests on a table. Earth pulls the book downwards with gravity. What is the third-law partner of that force?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "The table pushing up on the book",
+    "misconception": "balanced_is_third_law"
+   },
+   {
+    "id": "b",
+    "text": "The book pushing down on the table",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "It has no partner, because the book is not moving",
+    "misconception": "no_forces_when_balanced"
+   },
+   {
+    "id": "d",
+    "text": "The book's gravitational pull upwards on Earth",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "Swap the two objects and keep the kind of force: Earth pulls book, so book pulls Earth.",
+  "hints": [
+   "A partner force involves the same two objects.",
+   "Name who acts on whom in the given force, then reverse the order. Keep the type of force the same."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "third_4",
+  "skill_id": "third_law",
+  "kind": "written",
+  "prompt": "A horse pulls a cart and the cart pulls back on the horse with a force of equal size. How can the cart still speed up?",
+  "answer": "The two forces act on different objects, so they do not cancel. The cart speeds up because the horse's pull on it is larger than the friction on the cart, giving a net force on the cart.",
+  "rubric": [
+   "The pair act on different objects",
+   "The cart's motion depends on the net force on the cart alone"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "different objects",
+     "different bodies",
+     "two different",
+     "separate objects",
+     "different things"
+    ],
+    [
+     "net force",
+     "friction",
+     "unbalanced",
+     "forces on the cart",
+     "force on the cart"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "horse pulls harder",
+      "horse's force is bigger",
+      "horse's force is greater",
+      "horse's pull is greater than the cart's"
+     ],
+     "misconception": "bigger_pushes_harder"
+    },
+    {
+     "any": [
+      "cart cannot speed up",
+      "cart can't speed up",
+      "cart will not move"
+     ],
+     "misconception": "pairs_cancel"
+    }
+   ]
+  },
+  "explanation": "To find how the cart moves, add only the forces on the cart: the horse's pull forwards and resistance backwards.",
+  "hints": [
+   "Ask which object each of the two equal forces acts on.",
+   "Draw the cart alone with every force that acts on it. Is the horse's reaction force in that drawing?"
+  ],
+  "holdout": false,
+  "difficulty": 3
+ },
+ {
+  "id": "third_5",
+  "skill_id": "third_law",
+  "kind": "mc",
+  "prompt": "An 80 kg astronaut pushes against a 320 kg satellite, and both are floating freely. While they are in contact, which statement is correct?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "The forces are equal, so their accelerations are equal",
+    "misconception": "equal_forces_equal_effects"
+   },
+   {
+    "id": "b",
+    "text": "The satellite gets the larger force, because it is heavier",
+    "misconception": "bigger_pushes_harder"
+   },
+   {
+    "id": "c",
+    "text": "The forces are equal and the astronaut has four times the acceleration",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "The astronaut's force is larger, because the astronaut does the pushing",
+    "misconception": "bigger_pushes_harder"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Equal and opposite forces act. With a quarter of the mass, the astronaut gets four times the acceleration.",
+  "hints": [
+   "Treat the force question and the acceleration question separately.",
+   "Settle how the two forces compare, then divide each by its own object's mass."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "third_6",
+  "skill_id": "third_law",
+  "kind": "written",
+  "prompt": "A mosquito hits the windscreen of a moving bus. Compare the force on the mosquito with the force on the bus, and explain why the outcomes are so different.",
+  "answer": "The forces are equal in size and opposite. The mosquito has a tiny mass, so the same force gives it an enormous acceleration, while the massive bus barely accelerates.",
+  "rubric": [
+   "Forces equal and opposite",
+   "Difference in effect comes from mass and acceleration"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "equal",
+     "equals",
+     "same size",
+     "same magnitude",
+     "same force",
+     "as hard as"
+    ],
+    [
+     "mass",
+     "acceleration"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "bus exerts a bigger",
+      "bus exerts a greater",
+      "bus exerts more",
+      "bus hits harder",
+      "force from the bus is bigger",
+      "force from the bus is greater"
+     ],
+     "misconception": "bigger_pushes_harder"
+    }
+   ]
+  },
+  "explanation": "One interaction, two equal forces. What differs is mass, and so acceleration and damage.",
+  "hints": [
+   "Do not judge the forces by the damage.",
+   "Compare the forces using the third law, then use the second law on each body separately."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "fall_1",
+  "skill_id": "free_fall",
+  "kind": "mc",
+  "prompt": "A single brick and a bundle of three identical bricks taped together are released from the same shelf at the same moment. Ignore air resistance. What happens?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "The bundle reaches the floor slightly first",
+    "misconception": "heavy_falls_faster"
+   },
+   {
+    "id": "b",
+    "text": "The bundle gets there in a third of the time",
+    "misconception": "heavy_falls_faster"
+   },
+   {
+    "id": "c",
+    "text": "They reach the floor together",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "The single brick gets there first, having less to move",
+    "misconception": null
+   }
+  ],
+  "answer": "c",
+  "explanation": "The bundle is pulled three times as hard but has three times the mass, so both accelerate at g.",
+  "hints": [
+   "Imagine the three bricks side by side, not taped. Does the tape add anything?",
+   "Write acceleration as force over mass for each, using weight as the force."
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "fall_2",
+  "skill_id": "free_fall",
+  "kind": "written",
+  "prompt": "A ball is thrown straight up. At the very top of its flight, what are its velocity and its acceleration? Ignore air resistance.",
+  "answer": "Its velocity is zero for an instant, but its acceleration is still 9.8 m/s² downwards, because gravity still acts.",
+  "rubric": [
+   "Velocity zero",
+   "Acceleration about 9.8 m/s² (g)",
+   "Acceleration directed downwards"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "9.8",
+     "9.81",
+     "10 m s",
+     "10 m s2",
+     "10 m s²",
+     "equal to g",
+     "is g",
+     "due to gravity",
+     "of gravity"
+    ],
+    [
+     "down",
+     "downward",
+     "downwards"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "acceleration is zero",
+      "acceleration is 0",
+      "acceleration are zero",
+      "both zero",
+      "both are zero",
+      "no acceleration"
+     ],
+     "misconception": "top_means_no_acceleration"
+    }
+   ]
+  },
+  "explanation": "Gravity does not pause at the top. The velocity is passing through zero while changing at the same rate as before.",
+  "hints": [
+   "Treat velocity and acceleration as separate questions.",
+   "What forces act on the ball at that instant, and what would happen next if its velocity stopped changing?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "fall_3",
+  "skill_id": "free_fall",
+  "kind": "mc",
+  "prompt": "A ball tossed straight up is still on its way up. Ignore air resistance. Which forces act on it?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Gravity down and a shrinking upward force from the throw",
+    "misconception": "impetus"
+   },
+   {
+    "id": "b",
+    "text": "Only an upward force from the throw",
+    "misconception": "impetus"
+   },
+   {
+    "id": "c",
+    "text": "No forces until it starts to come down",
+    "misconception": "no_forces_when_balanced"
+   },
+   {
+    "id": "d",
+    "text": "Only gravity, downwards",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "Once the hand lets go, only gravity acts. It rises because it already has upward velocity, which gravity steadily reduces.",
+  "hints": [
+   "Which objects can act on the ball after it leaves the hand?",
+   "Direction of motion need not match direction of force. What would make a rising ball lose speed?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "fall_4",
+  "skill_id": "free_fall",
+  "kind": "written",
+  "prompt": "On the Moon, an astronaut drops a hammer and a feather from the same height at the same moment. What happens, and why?",
+  "answer": "They land at the same time. The Moon has no air to resist the feather, and both have the same acceleration due to the Moon's gravity.",
+  "rubric": [
+   "Land together",
+   "No air resistance",
+   "Same gravitational acceleration for both"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "same time",
+     "together",
+     "simultaneously",
+     "same instant"
+    ],
+    [
+     "no air",
+     "no atmosphere",
+     "no air resistance",
+     "vacuum",
+     "without air"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "hammer lands first",
+      "hammer will land first",
+      "hammer falls faster",
+      "hammer hits first",
+      "hammer will hit first"
+     ],
+     "misconception": "heavy_falls_faster"
+    }
+   ]
+  },
+  "explanation": "Air is why a feather dawdles on Earth. Remove it and mass no longer affects how fast things fall.",
+  "hints": [
+   "What is different about the surroundings compared with your classroom?",
+   "Think about which force normally slows the feather, and whether mass changes the acceleration once that force is gone."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "fall_5",
+  "skill_id": "free_fall",
+  "kind": "mc",
+  "prompt": "A stone is dropped from a high bridge. Ignore air resistance and take g as 10 m/s². Which describes its speed during the fall?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "It is 10 m/s all the way down",
+    "misconception": "force_gives_speed"
+   },
+   {
+    "id": "b",
+    "text": "It grows by 10 m/s during each second",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "It is constant, at a value set by the stone's mass",
+    "misconception": "heavy_falls_faster"
+   },
+   {
+    "id": "d",
+    "text": "It grows by more in each second than in the one before",
+    "misconception": null
+   }
+  ],
+  "answer": "b",
+  "explanation": "g is an acceleration: the speed goes 0, 10, 20, 30 m/s after 0, 1, 2 and 3 seconds.",
+  "hints": [
+   "Look closely at the units of g.",
+   "Read m/s² as 'metres per second, every second' and list the speed at one-second steps."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "fall_6",
+  "skill_id": "free_fall",
+  "kind": "written",
+  "prompt": "A coin is flicked straight up at 20 m/s. Ignore air resistance and take g as 10 m/s². What is its velocity 3 seconds after leaving the hand? Give size and direction.",
+  "answer": "It is 10 m/s downwards: it stops at the top after 2 s, then gains 10 m/s downwards in the next second.",
+  "rubric": [
+   "Size 10 m/s",
+   "Direction downwards"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "10 m s",
+     "10 m s2",
+     "10 m s²",
+     "10m s",
+     "10m s2",
+     "10m s²",
+     "10 ms",
+     "10 ms2",
+     "10ms",
+     "10 meters per second",
+     "10 metres per second",
+     "ten m",
+     "ten meters",
+     "ten metres"
+    ],
+    [
+     "down",
+     "downward",
+     "downwards"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "50 m s",
+      "50 m s2",
+      "50 m s²",
+      "50m s",
+      "50m s2",
+      "50m s²",
+      "50 ms",
+      "50 ms2",
+      "50ms",
+      "50 meters per second",
+      "50 metres per second"
+     ],
+     "misconception": "forces_ignore_direction"
+    }
+   ]
+  },
+  "explanation": "v = 20 - 10 x 3 = -10 m/s, taking up as positive.",
+  "hints": [
+   "Track the velocity one second at a time.",
+   "Pick up as positive. Gravity changes the velocity by the same signed amount every second, including past the top."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "proj_1",
+  "skill_id": "projectile",
+  "kind": "mc",
+  "prompt": "A marble rolls off a level table at 1 m/s. A second marble rolls off the same table at 2 m/s. Ignore air resistance. How do their times to reach the floor compare?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "The faster marble takes longer",
+    "misconception": "sideways_changes_fall"
+   },
+   {
+    "id": "b",
+    "text": "The faster marble takes less time",
+    "misconception": "sideways_changes_fall"
+   },
+   {
+    "id": "c",
+    "text": "It depends on which marble is heavier",
+    "misconception": "heavy_falls_faster"
+   },
+   {
+    "id": "d",
+    "text": "The times are equal",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "Both start with no vertical velocity and fall the same height with the same acceleration. The faster one just lands farther out.",
+  "hints": [
+   "Look at the up-and-down motion on its own.",
+   "What are each marble's starting vertical velocity, vertical acceleration and drop height?"
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "proj_2",
+  "skill_id": "projectile",
+  "kind": "written",
+  "prompt": "A plane flying level at constant velocity releases a parcel. Ignore air resistance. Where is the parcel relative to the plane as it falls, and what path does someone on the ground see?",
+  "answer": "The parcel stays directly below the plane. From the ground it follows a curved, parabolic path, because it keeps the plane's horizontal velocity while accelerating downwards.",
+  "rubric": [
+   "Stays directly below the plane",
+   "Curved (parabolic) path seen from the ground",
+   "Keeps its horizontal velocity"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "below",
+     "under",
+     "beneath"
+    ],
+    [
+     "curve",
+     "curved",
+     "curves",
+     "curving",
+     "curvy",
+     "parabola",
+     "parabolic",
+     "forward",
+     "forwards",
+     "horizontal velocity",
+     "horizontal speed"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "lands behind",
+      "falls behind the plane",
+      "gets left behind",
+      "straight down from where it was released",
+      "straight down from the release"
+     ],
+     "misconception": "released_loses_motion"
+    }
+   ]
+  },
+  "explanation": "Release changes nothing horizontally. Gravity only adds downward velocity.",
+  "hints": [
+   "What velocity does the parcel have at the instant of release?",
+   "Handle sideways and downward motion separately. Which of the two does gravity alter?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "proj_3",
+  "skill_id": "projectile",
+  "kind": "mc",
+  "prompt": "A football is kicked at an angle and is now at the highest point of its flight. Ignore air resistance. Which describes it at that instant?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Velocity zero and acceleration zero",
+    "misconception": "top_means_no_acceleration"
+   },
+   {
+    "id": "b",
+    "text": "Velocity horizontal, acceleration zero",
+    "misconception": "top_means_no_acceleration"
+   },
+   {
+    "id": "c",
+    "text": "Velocity horizontal, acceleration downwards",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Velocity horizontal, with forces acting both forwards and downwards",
+    "misconception": "impetus"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Only the vertical part of the velocity is zero there. Gravity still acts downwards and nothing acts forwards.",
+  "hints": [
+   "Split the velocity into a sideways part and an up-down part.",
+   "Which of those parts is changing sign at the top, and which force is responsible for the change?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "proj_4",
+  "skill_id": "projectile",
+  "kind": "written",
+  "prompt": "Marble A is dropped. At the same instant marble B is fired horizontally from the same height. Ignore air resistance. Which reaches the level floor first, and why?",
+  "answer": "They land at the same time, because both start with zero vertical velocity from the same height and have the same downward acceleration.",
+  "rubric": [
+   "Same landing time",
+   "Vertical motion is identical and independent of horizontal motion"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "same time",
+     "together",
+     "simultaneously",
+     "same instant"
+    ],
+    [
+     "vertical",
+     "vertically",
+     "gravity",
+     "downward acceleration",
+     "same height"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "a lands first",
+      "b lands first",
+      "dropped marble lands first",
+      "fired marble lands first"
+     ],
+     "misconception": "sideways_changes_fall"
+    }
+   ]
+  },
+  "explanation": "B travels farther but no longer in time: its sideways motion does not touch its fall.",
+  "hints": [
+   "Ignore the sideways motion for a moment and compare what is left.",
+   "For each marble, list starting up-down velocity, height and acceleration."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "proj_5",
+  "skill_id": "projectile",
+  "kind": "mc",
+  "prompt": "You walk at a steady speed and let go of your keys without breaking stride. Ignore air resistance. Where do the keys hit the ground?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Behind you, because nothing pushes them forwards after release",
+    "misconception": "released_loses_motion"
+   },
+   {
+    "id": "b",
+    "text": "Directly below your hand, which has moved on since you let go",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "Ahead of your hand, because falling adds forward speed",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Straight below the point where you let go",
+    "misconception": "released_loses_motion"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The keys keep your walking velocity while falling, so they stay under your hand and land ahead of the release point.",
+  "hints": [
+   "How fast are the keys moving sideways just before you let go?",
+   "Ask whether anything horizontal acts on the keys after release, then compare their sideways progress with your hand's."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "proj_6",
+  "skill_id": "projectile",
+  "kind": "written",
+  "prompt": "A ball rolls off a flat roof 20 m high, moving horizontally at 8 m/s. Ignore air resistance and take g as 10 m/s². How long is it in the air, and how far from the base of the building does it land?",
+  "answer": "It falls for 2 s, since 20 = 1/2 x 10 x t². In that time it travels 16 m horizontally, so it lands 16 m from the base.",
+  "rubric": [
+   "Fall time 2 s from the vertical motion",
+   "Horizontal distance 16 m"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "2 s",
+     "2s",
+     "2 sec",
+     "2 secs",
+     "2 seconds",
+     "two seconds"
+    ],
+    [
+     "16 m",
+     "16m",
+     "16 meters",
+     "16 metres",
+     "sixteen"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "160 m",
+      "160m"
+     ],
+     "misconception": "sideways_changes_fall"
+    }
+   ]
+  },
+  "explanation": "The height fixes the time; the sideways speed then fixes the distance.",
+  "hints": [
+   "One direction of motion tells you the time. Which one has a known distance and acceleration?",
+   "Use the drop height with d = half g t squared, then carry that time into the sideways motion."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "friction_1",
+  "skill_id": "friction",
+  "kind": "mc",
+  "prompt": "You start walking forwards on a rough floor. While your back foot pushes off without slipping, which way does friction from the floor act on that foot?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Backwards, because friction opposes motion",
+    "misconception": "friction_opposes_motion"
+   },
+   {
+    "id": "b",
+    "text": "Forwards",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "There is no friction unless the foot slides",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Straight upwards",
+    "misconception": null
+   }
+  ],
+  "answer": "b",
+  "explanation": "The foot tends to slide backwards, so static friction on it points forwards. That is the force that gets you going.",
+  "hints": [
+   "Imagine the same step on very slippery ice.",
+   "Which way would the foot slide with no grip at all? Friction acts to prevent that sliding."
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "friction_2",
+  "skill_id": "friction",
+  "kind": "written",
+  "prompt": "A crate rests on a floor. The most static friction the floor can give it is 50 N. You push horizontally with 20 N and it does not move. What are the size and direction of the friction force?",
+  "answer": "Friction is 20 N, opposite to your push, so the net force is zero.",
+  "rubric": [
+   "Size 20 N",
+   "Direction opposite to the push"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "20",
+     "20n",
+     "twenty"
+    ],
+    [
+     "opposite",
+     "against",
+     "backward",
+     "backwards",
+     "opposes",
+     "oppose",
+     "opposing"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "friction is 50",
+      "friction = 50",
+      "50 n of friction",
+      "50n of friction"
+     ],
+     "misconception": "static_friction_is_max"
+    }
+   ]
+  },
+  "explanation": "Static friction supplies only what is needed to stop sliding. 50 N is its limit, not its value.",
+  "hints": [
+   "The crate stays at rest. What does that say about the horizontal forces?",
+   "Treat 50 N as a ceiling. Find what friction must be for your push to produce no change in motion."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "friction_3",
+  "skill_id": "friction",
+  "kind": "mc",
+  "prompt": "A box sits on the flat bed of a truck. The truck speeds up forwards and the box moves with it without sliding. Which way does friction act on the box?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Backwards, because friction opposes the box's motion",
+    "misconception": "friction_opposes_motion"
+   },
+   {
+    "id": "b",
+    "text": "There is no friction, because the box does not slide",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "There is no friction; a force of motion carries the box forwards",
+    "misconception": "impetus"
+   },
+   {
+    "id": "d",
+    "text": "Forwards",
+    "misconception": null
+   }
+  ],
+  "answer": "d",
+  "explanation": "The box accelerates forwards, so something must push it forwards. The only horizontal contact is friction from the truck bed.",
+  "hints": [
+   "Is the box's velocity changing?",
+   "Find which surface or object could supply the horizontal force the box needs in order to speed up with the truck."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "friction_4",
+  "skill_id": "friction",
+  "kind": "written",
+  "prompt": "A book is given a shove and slides along a table, slowing until it stops. Explain why it stops.",
+  "answer": "Kinetic friction from the table acts backwards, opposite to the sliding. It is the net horizontal force, so the book decelerates until it stops.",
+  "rubric": [
+   "Friction from the table",
+   "It acts opposite to the motion and slows the book"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "friction"
+    ],
+    [
+     "opposite",
+     "against",
+     "backward",
+     "backwards",
+     "opposes",
+     "oppose",
+     "opposing",
+     "decelerate",
+     "decelerates",
+     "decelerating",
+     "deceleration",
+     "slows",
+     "slow",
+     "slowing"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "it runs out of",
+      "force runs out",
+      "ran out of force",
+      "wears off",
+      "force is used up"
+     ],
+     "misconception": "impetus"
+    }
+   ]
+  },
+  "explanation": "The book does not run out of anything. A real backward force changes its velocity.",
+  "hints": [
+   "After your hand leaves, what horizontal force is still present?",
+   "A velocity only changes if something acts. Name that something and the way it points."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "friction_5",
+  "skill_id": "friction",
+  "kind": "mc",
+  "prompt": "A 10 kg block slides across a level floor. The coefficient of kinetic friction is 0.2 and g is 10 m/s². No other horizontal force acts. What are the friction force and the block's deceleration?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "100 N and 10 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "b",
+    "text": "2 N and 0.2 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "c",
+    "text": "20 N and 2 m/s²",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "20 N at first, fading as the block slows, with deceleration fading too",
+    "misconception": "impetus"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Normal force is 100 N, so friction is 0.2 x 100 = 20 N and the deceleration is 20/10 = 2 m/s².",
+  "hints": [
+   "Find how hard the floor pushes up on the block first.",
+   "Kinetic friction is the coefficient times the normal force. Then apply the second law."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ },
+ {
+  "id": "friction_6",
+  "skill_id": "friction",
+  "kind": "written",
+  "prompt": "A car speeds up along a level road without its wheels spinning. Which force on the car pushes it forwards, and what exerts it?",
+  "answer": "Friction from the road on the driven tyres acts forwards. The engine turns the wheels so the tyres push back on the road, and the road pushes the car forwards.",
+  "rubric": [
+   "Friction",
+   "Exerted by the road",
+   "Directed forwards"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "friction"
+    ],
+    [
+     "road",
+     "roads",
+     "ground",
+     "pavement"
+    ],
+    [
+     "forward",
+     "forwards"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "engine pushes the car",
+      "force of the engine pushes",
+      "engine force pushes"
+     ],
+     "misconception": "self_force"
+    },
+    {
+     "any": [
+      "friction acts backward",
+      "friction is backward",
+      "friction pushes it backward"
+     ],
+     "misconception": "friction_opposes_motion"
+    }
+   ]
+  },
+  "explanation": "The engine cannot push its own car. It makes the tyres push back on the road, and static friction from the road pushes forwards.",
+  "hints": [
+   "Which things outside the car are touching it?",
+   "Picture the tyre's surface where it meets the road. Which way is it trying to slip, and what resists that?"
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "graph_1",
+  "skill_id": "motion_graphs",
+  "kind": "mc",
+  "prompt": "On a graph of position against time, an object's line is flat (horizontal) from 2 s to 5 s. What is the object doing then?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Staying at one position",
+    "misconception": null
+   },
+   {
+    "id": "b",
+    "text": "Moving at a constant non-zero velocity",
+    "misconception": "value_vs_rate"
+   },
+   {
+    "id": "c",
+    "text": "Accelerating",
+    "misconception": "value_vs_rate"
+   },
+   {
+    "id": "d",
+    "text": "Moving along level ground",
+    "misconception": "graph_is_picture"
+   }
+  ],
+  "answer": "a",
+  "explanation": "A flat position graph means the position is not changing, so the object is at rest.",
+  "hints": [
+   "Read the two axis labels before looking at the shape.",
+   "Pick two times inside that interval and compare the values on the vertical axis."
+  ],
+  "holdout": false,
+  "difficulty": 1
+ },
+ {
+  "id": "graph_2",
+  "skill_id": "motion_graphs",
+  "kind": "written",
+  "prompt": "On a graph of velocity against time, a straight line rises from 0 m/s at 0 s to 8 m/s at 4 s. What is the acceleration, and how far does the object travel in those 4 s?",
+  "answer": "The acceleration is 2 m/s², the slope. The distance is 16 m, the area under the line.",
+  "rubric": [
+   "Acceleration 2 m/s²",
+   "Distance 16 m"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "2 m s",
+     "2m s",
+     "2 m s2",
+     "2 m s²",
+     "2m s2",
+     "2m s²",
+     "2 ms",
+     "2 ms2",
+     "2ms",
+     "2 meters per second",
+     "2 metres per second"
+    ],
+    [
+     "16 m",
+     "16m",
+     "16 meters",
+     "16 metres",
+     "sixteen"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "32 m",
+      "32m",
+      "32 meters",
+      "32 metres"
+     ],
+     "misconception": "value_vs_rate"
+    }
+   ]
+  },
+  "explanation": "Slope = 8/4 = 2 m/s². Area of the triangle = half of 4 s x 8 m/s = 16 m.",
+  "hints": [
+   "One answer comes from how the line tilts and the other from the space beneath it.",
+   "Change in velocity over change in time gives one. For the other, note the shape enclosed between the line and the time axis."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "graph_3",
+  "skill_id": "motion_graphs",
+  "kind": "mc",
+  "prompt": "Taking east as positive, a cyclist has a negative velocity and a positive acceleration. What is the cyclist doing?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Moving west and speeding up",
+    "misconception": null
+   },
+   {
+    "id": "b",
+    "text": "Moving east and speeding up",
+    "misconception": "negative_means_slowing"
+   },
+   {
+    "id": "c",
+    "text": "Moving west and slowing down",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Moving east and slowing down",
+    "misconception": null
+   }
+  ],
+  "answer": "c",
+  "explanation": "Negative velocity means westward motion. An eastward acceleration opposes it, so the cyclist slows.",
+  "hints": [
+   "Let each sign tell you a direction.",
+   "Draw one arrow for velocity and one for acceleration. What happens to speed when they point like that?"
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "graph_4",
+  "skill_id": "motion_graphs",
+  "kind": "written",
+  "prompt": "A runner's position-time graph is a curve that gets steeper and steeper. What is happening to the runner's speed, and how can you tell from the graph?",
+  "answer": "The runner is speeding up, because the slope of a position-time graph is the velocity and the slope is increasing.",
+  "rubric": [
+   "Speeding up",
+   "Slope of position-time graph gives velocity"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "speeding up",
+     "speeds up",
+     "speed is increasing",
+     "increasing speed",
+     "velocity is increasing",
+     "increasing velocity",
+     "getting faster",
+     "accelerates",
+     "accelerating",
+     "accelerate"
+    ],
+    [
+     "slope",
+     "slopes",
+     "steep",
+     "steeper",
+     "steepness",
+     "steepening",
+     "gradient",
+     "rate of change"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "going uphill",
+      "climbing a hill",
+      "moving up a hill",
+      "running uphill"
+     ],
+     "misconception": "graph_is_picture"
+    }
+   ]
+  },
+  "explanation": "Steeper means more distance covered in each second.",
+  "hints": [
+   "Think about what the tilt of this kind of graph measures.",
+   "Compare how much the position changes in one second early on and in one second later."
+  ],
+  "holdout": false,
+  "difficulty": 2
+ },
+ {
+  "id": "graph_5",
+  "skill_id": "motion_graphs",
+  "kind": "mc",
+  "prompt": "A velocity-time graph for a trolley is a horizontal line at -3 m/s. What is the trolley doing?",
+  "choices": [
+   {
+    "id": "a",
+    "text": "Standing still, since the line is flat",
+    "misconception": "graph_is_picture"
+   },
+   {
+    "id": "b",
+    "text": "Slowing down, since the value is negative",
+    "misconception": "negative_means_slowing"
+   },
+   {
+    "id": "c",
+    "text": "Moving in the negative direction at a steady speed",
+    "misconception": null
+   },
+   {
+    "id": "d",
+    "text": "Accelerating at -3 m/s²",
+    "misconception": "value_vs_rate"
+   }
+  ],
+  "answer": "c",
+  "explanation": "The velocity is always -3 m/s: steady motion in the negative direction, with zero acceleration.",
+  "hints": [
+   "Check which quantity is on the vertical axis.",
+   "Read the value, then read the slope. Each answers a different question."
+  ],
+  "holdout": true,
+  "difficulty": 2
+ },
+ {
+  "id": "graph_6",
+  "skill_id": "motion_graphs",
+  "kind": "written",
+  "prompt": "On a velocity-time graph, a straight line falls from +6 m/s at 0 s to -6 m/s at 6 s. Describe the motion, and give the object's displacement over the 6 s.",
+  "answer": "It slows while moving in the positive direction, stops at 3 s, then reverses and speeds up in the negative direction. The displacement is zero.",
+  "rubric": [
+   "Slows, stops at 3 s",
+   "Reverses and speeds up",
+   "Displacement zero (areas cancel)"
+  ],
+  "keywords": {
+   "required": [
+    [
+     "reverse",
+     "reverses",
+     "reversed",
+     "reversing",
+     "turns around",
+     "turn around",
+     "turns back",
+     "comes back",
+     "changes direction",
+     "backward",
+     "backwards",
+     "opposite direction"
+    ],
+    [
+     "zero",
+     "0",
+     "0m",
+     "back where",
+     "starting point",
+     "where it started",
+     "starting position",
+     "start position"
+    ]
+   ],
+   "wrong": [
+    {
+     "any": [
+      "slows down the whole",
+      "slowing the whole",
+      "displacement is 36",
+      "36 m displacement"
+     ],
+     "misconception": "negative_means_slowing"
+    }
+   ]
+  },
+  "explanation": "The area above the axis (+9 m) and below it (-9 m) cancel. The acceleration is -1 m/s² throughout.",
+  "hints": [
+   "Note where the line crosses the time axis and what the sign means on each side.",
+   "Work out the signed area on each side of the crossing and add them."
+  ],
+  "holdout": true,
+  "difficulty": 3
+ }
+]

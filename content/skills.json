@@ -1,0 +1,88 @@
+[
+ {
+  "id": "inertia",
+  "name": "Motion without a force (first law)",
+  "processes": [
+   "memory_retrieval",
+   "force_reasoning",
+   "inhibit_intuition",
+   "intuitive_physics",
+   "visual_motion"
+  ]
+ },
+ {
+  "id": "net_force",
+  "name": "Adding and balancing forces",
+  "processes": [
+   "force_reasoning",
+   "spatial_imagery",
+   "working_memory",
+   "arithmetic"
+  ]
+ },
+ {
+  "id": "second_law",
+  "name": "Force, mass and acceleration (second law)",
+  "processes": [
+   "arithmetic",
+   "relational_reasoning",
+   "working_memory",
+   "memory_retrieval",
+   "mass_inference"
+  ]
+ },
+ {
+  "id": "third_law",
+  "name": "Interaction pairs (third law)",
+  "processes": [
+   "relational_reasoning",
+   "inhibit_intuition",
+   "causal_perception",
+   "semantic_knowledge",
+   "mass_inference"
+  ]
+ },
+ {
+  "id": "free_fall",
+  "name": "Gravity and free fall",
+  "processes": [
+   "gravity_model",
+   "inhibit_intuition",
+   "memory_retrieval",
+   "intuitive_physics",
+   "arithmetic"
+  ]
+ },
+ {
+  "id": "projectile",
+  "name": "Projectile motion",
+  "processes": [
+   "gravity_model",
+   "spatial_imagery",
+   "visual_motion",
+   "intuitive_physics",
+   "working_memory"
+  ]
+ },
+ {
+  "id": "friction",
+  "name": "Friction",
+  "processes": [
+   "force_reasoning",
+   "causal_perception",
+   "semantic_knowledge",
+   "inhibit_intuition"
+  ]
+ },
+ {
+  "id": "motion_graphs",
+  "name": "Reading motion graphs",
+  "processes": [
+   "spatial_imagery",
+   "arithmetic",
+   "visual_motion",
+   "relational_reasoning",
+   "semantic_knowledge"
+  ]
+ }
+]

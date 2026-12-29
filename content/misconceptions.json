@@ -1,0 +1,112 @@
+[
+ {
+  "id": "impetus",
+  "name": "Moving things carry a force that keeps them going",
+  "confrontation": "Picture a puck drifting across perfectly smooth ice. Name the object that is touching it or pulling it forwards right now. The stick has gone, and a force needs something to exert it. The puck does not need one: keeping the same velocity is what happens when nothing acts. A forward push would make it speed up."
+ },
+ {
+  "id": "force_gives_speed",
+  "name": "A constant force gives a constant speed",
+  "confrontation": "If a steady net force gave a steady speed, a dropped ball (steady pull from gravity) would fall at one speed all the way down. It does not: it keeps getting faster. Net force sets how fast velocity changes, not what the velocity is. Zero net force is what goes with constant velocity."
+ },
+ {
+  "id": "no_forces_when_balanced",
+  "name": "If nothing changes, there are no forces",
+  "confrontation": "Hold a heavy bag perfectly still and your arm still aches: you are pushing up while Earth pulls down. Balanced forces are real forces that add to zero. 'No net force' is not the same as 'no forces'."
+ },
+ {
+  "id": "outward_or_curved_path",
+  "name": "A released object keeps curving or flies straight outwards",
+  "confrontation": "When the string is pulling, it bends the path into a circle. Cut it and nothing bends the path any more, so it cannot keep curving. Nothing pushes it outwards either. It carries on the way it was heading at that instant: along the tangent."
+ },
+ {
+  "id": "forces_ignore_direction",
+  "name": "Forces add as plain numbers",
+  "confrontation": "Two friends pull a rope from opposite ends, equally hard. If forces just added, the rope would get a huge push one way, but which way? It goes nowhere. Direction is part of a force: opposite forces subtract and perpendicular ones combine at an angle."
+ },
+ {
+  "id": "biggest_force_wins",
+  "name": "Only the biggest force matters",
+  "confrontation": "Pull a sledge with 100 N while someone pulls back with 99 N. It does not move as if you alone were pulling with 100 N. Every force on the object counts, and only the leftover after combining them changes its motion."
+ },
+ {
+  "id": "only_force_matters",
+  "name": "The force alone decides the acceleration",
+  "confrontation": "Give an empty trolley and a loaded one the same shove. They do not speed up equally. Acceleration is net force divided by mass, so doubling both changes nothing, and the same force on more mass does less."
+ },
+ {
+  "id": "applied_not_net",
+  "name": "Use the push you apply, not the net force",
+  "confrontation": "Push a wardrobe hard enough only to balance friction and it does not accelerate at all, although your push is not zero. In F = ma, F is what remains after all forces on that object are combined."
+ },
+ {
+  "id": "bigger_pushes_harder",
+  "name": "The bigger, heavier or faster object pushes harder",
+  "confrontation": "Press your palm against a wall or a much smaller object: what you feel is its push on you, and it grows exactly as your push grows. A contact is one interaction with two ends, equal in size. What differs is the effect, because the same force accelerates a small mass far more."
+ },
+ {
+  "id": "pairs_cancel",
+  "name": "Third-law pairs cancel each other",
+  "confrontation": "If action and reaction cancelled, nothing could ever start moving, yet you walk. The two forces act on different objects. Only forces on the same object can cancel."
+ },
+ {
+  "id": "balanced_is_third_law",
+  "name": "Two balancing forces on one object are a third-law pair",
+  "confrontation": "Put a book on a table inside a lift that starts upwards. The table's push now exceeds the book's weight, so those two are not locked equal. A third-law pair is always equal, acts on two different objects and is the same kind of force: Earth pulls book, book pulls Earth."
+ },
+ {
+  "id": "equal_forces_equal_effects",
+  "name": "Equal forces must have equal effects",
+  "confrontation": "A tennis ball and a car bumper feel the same size of force when they touch, but only the ball flies off. Equal forces on unequal masses give unequal accelerations."
+ },
+ {
+  "id": "self_force",
+  "name": "An object can push itself along",
+  "confrontation": "Sit in a wheeled chair and pull hard on your own shirt. You go nowhere. To speed up, something outside must push on you: the wall, the floor or the road. Your effort matters because it makes that outside thing push back."
+ },
+ {
+  "id": "heavy_falls_faster",
+  "name": "Heavier objects fall faster",
+  "confrontation": "Tie a heavy stone to a light one. If light things fall slower, the light one should drag and slow the pair, yet the pair is heavier and should fall faster. Both cannot be true. Without air, gravity's pull grows in step with mass, so every object gets the same acceleration."
+ },
+ {
+  "id": "top_means_no_acceleration",
+  "name": "Zero velocity means zero acceleration",
+  "confrontation": "If the acceleration were zero at the top, the velocity would not change, so a ball stopped at the top would hang there. It comes down at once. Velocity is zero for an instant while it is still changing at the usual rate."
+ },
+ {
+  "id": "sideways_changes_fall",
+  "name": "Sideways speed changes how long something takes to fall",
+  "confrontation": "Film a ball dropped beside one flicked sideways off the same table and go frame by frame: they are at the same height in every frame. Gravity changes only the vertical motion, and that started the same for both."
+ },
+ {
+  "id": "released_loses_motion",
+  "name": "A released object forgets the motion of its carrier",
+  "confrontation": "Toss a coin straight up on a smoothly moving train. It lands back in your hand, not at the back of the carriage. On release it already has the train's velocity and keeps it, since nothing horizontal acts (ignoring air)."
+ },
+ {
+  "id": "friction_opposes_motion",
+  "name": "Friction always points against the object's motion",
+  "confrontation": "Try walking on wet ice. With no friction your foot slips backwards and you go nowhere, so on a good floor friction on your foot must point forwards. Friction opposes sliding between the surfaces, which can mean it drives the object's motion."
+ },
+ {
+  "id": "static_friction_is_max",
+  "name": "Static friction is always at its maximum",
+  "confrontation": "If friction on a resting box were always its maximum of 50 N, a 5 N tap would leave 45 N pushing the box backwards, and it would shoot off towards you. Static friction takes only the size needed to prevent sliding, up to a limit."
+ },
+ {
+  "id": "graph_is_picture",
+  "name": "A motion graph is a picture of the path",
+  "confrontation": "Walk back and forth along a straight corridor and plot position against time. You get hills and valleys although the floor is flat. The vertical axis is a quantity, not height in the room."
+ },
+ {
+  "id": "value_vs_rate",
+  "name": "Confusing a graph's value with its rate of change",
+  "confrontation": "A car can be far away and parked, or at your side and very fast. Where a graph is tells you the value; how steeply it tilts tells you how quickly that value is changing."
+ },
+ {
+  "id": "negative_means_slowing",
+  "name": "Positive acceleration means speeding up, negative means slowing",
+  "confrontation": "Reverse a car and then brake: velocity is negative while acceleration is positive, and the car slows. Signs give direction. Speed grows when velocity and acceleration point the same way and shrinks when they point opposite ways."
+ }
+]
