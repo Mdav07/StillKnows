@@ -30,6 +30,10 @@ A gradebook records whether an answer was right today, not whether it will be ri
 
 A view-only copy is at https://rajarshi51382.github.io/StillKnows/. It plays one recorded session of a scripted sample student, labelled as sample data. Answering questions yourself and the what-if explorer need the server, so run the app locally for those. The copy is the `site/` folder, rebuilt with `python scripts/build_pages.py site`.
 
+## Host the full app
+
+`render.yaml` describes the whole app (server and pages) as one free Render web service in demo mode: [deploy it to Render](https://render.com/deploy?repo=https://github.com/rajarshi51382/StillKnows). On the free plan the first visit after a quiet spell takes about a minute to wake up, the database is erased on every restart, and the simulated clock is shared by all visitors, so use it for demos only.
+
 ## Run it
 
 You need 64-bit Python 3.11 or newer. The first run creates `.venv` and installs the requirements.

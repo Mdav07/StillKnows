@@ -1,0 +1,17 @@
+# Render blueprint: the full app (server and web pages) as one free web service.
+# Demo mode is on so visitors get "View the simulation" and the simulated clock.
+# Do not use this configuration for a real study: the demo clock is shared by all visitors
+# and the database is erased whenever the service restarts.
+services:
+  - type: web
+    name: stillknows
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m stillknows.server --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/config
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: STILLKNOWS_DEMO
+        value: "1"
