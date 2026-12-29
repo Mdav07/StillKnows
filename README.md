@@ -26,6 +26,10 @@ A gradebook records whether an answer was right today, not whether it will be ri
 
 ![3D average brain with memory-retrieval regions lit](docs/screenshots/brain.png)
 
+## See it without installing
+
+A view-only copy is at https://rajarshi51382.github.io/StillKnows/. It plays one recorded session of a scripted sample student, labelled as sample data. Answering questions yourself and the what-if explorer need the server, so run the app locally for those. The copy is the `site/` folder, rebuilt with `python scripts/build_pages.py site`.
+
 ## Run it
 
 You need 64-bit Python 3.11 or newer. The first run creates `.venv` and installs the requirements.

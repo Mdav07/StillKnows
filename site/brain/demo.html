@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StillKnows brain viewer demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1c1216; color: #f3ece8; font: 14px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { padding: 8px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #viewer { flex: 1; min-height: 360px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Viewer demo (sample highlights, not a student's results)</strong>
+  <button id="memory" type="button">Memory retrieval (left)</button>
+  <button id="clear" type="button">Clear</button>
+  <button id="dispose" type="button">Dispose</button>
+  <span id="status" role="status">Loading…</span>
+</header>
+<div id="viewer"></div>
+<script type="module">
+  import { createBrainViewer } from "./viewer.js";
+
+  const url = "https://doi.org/10.1002/hipo.22387";
+  const memory = [
+    ["L_posteriorcingulate", "Left posterior cingulate"],
+    ["L_inferiorparietal", "Left inferior parietal"],
+    ["L_precuneus", "Left precuneus"],
+    ["Lhippo", "Left hippocampus"],
+  ].map(([region_id, label]) => ({ region_id, label, evidence_url: url, strength: "strong" }));
+
+  const status = document.getElementById("status");
+  try {
+    const viewer = await createBrainViewer(document.getElementById("viewer"), { assetsBase: "./assets/" });
+    viewer.highlight(memory);
+    document.getElementById("memory").onclick = () => viewer.highlight(memory);
+    document.getElementById("clear").onclick = () => viewer.highlight([]);
+    document.getElementById("dispose").onclick = () => viewer.dispose();
+    window.brainViewer = viewer;
+    status.textContent = "Ready";
+  } catch (err) {
+    status.textContent = "The 3D view could not start: " + err.message;
+  }
+</script>
+</body>
+</html>
